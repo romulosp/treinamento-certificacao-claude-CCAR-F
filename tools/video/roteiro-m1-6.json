@@ -1,0 +1,230 @@
+{
+ "cena-0-p-0": [
+  [
+   "Prompt chaining",
+   "Sequência definida: cada chamada usa a anterior, com verificações entre elas",
+   ""
+  ],
+  [
+   "Decomposição adaptativa",
+   "As próximas subtarefas nascem do que foi descoberto",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "A pergunta",
+   "Dá para escrever os passos antes de ver o material?",
+   ""
+  ],
+  [
+   "Sim",
+   "Encadeie",
+   "bom"
+  ],
+  [
+   "Não",
+   "Deixe o plano se adaptar",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Bons casos",
+   "Revisão por aspectos conhecidos<br>Extrair e validar<br>Gerar e traduzir",
+   "bom"
+  ],
+  [
+   "Tradeoff",
+   "Mais qualidade e depuração, mais latência",
+   ""
+  ],
+  [
+   "Opção errada",
+   "Bug de causa desconhecida: a cadeia não muda de rumo",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Etapa",
+   "Produz uma saída",
+   ""
+  ],
+  [
+   "Verificação em código",
+   "Ex.: o formato esperado veio completo?",
+   ""
+  ],
+  [
+   "Barrar o inválido",
+   "Antes que contamine as etapas seguintes",
+   "bom"
+  ],
+  [
+   "Em paralelo",
+   "Não: cada etapa usa o resultado da anterior",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Passe único",
+   "Atenção diluída: profundidade desigual e julgamentos contraditórios",
+   "ruim"
+  ],
+  [
+   "Passe local",
+   "Um por arquivo",
+   ""
+  ],
+  [
+   "Passe de integração",
+   "Só o que cruza arquivos: contratos, fluxo de dados, efeitos",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Resumo padronizado",
+   "Interfaces, dependências e achados de cada parte",
+   "bom"
+  ],
+  [
+   "Só aprovado/reprovado",
+   "Não permite comparar nada",
+   "ruim"
+  ],
+  [
+   "Texto livre",
+   "Formatos diferentes dificultam comparar",
+   "ruim"
+  ],
+  [
+   "Repassar tudo",
+   "Traz de volta a diluição",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Passe local e depois integração",
+   "<pre>achados = [revisar_arquivo(a) for a in alterados]      # local\ncruzados = revisar_integracao(interfaces(alterados), achados)</pre>",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Mapear",
+   "A estrutura do sistema legado",
+   ""
+  ],
+  [
+   "Priorizar",
+   "Áreas muito usadas, que mudam muito, sem cobertura",
+   ""
+  ],
+  [
+   "Revisar o plano",
+   "Quando surgirem dependências escondidas",
+   "bom"
+  ],
+  [
+   "Pela ordem da lista",
+   "Gasta esforço onde não importa",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Planejar tudo antes de ler",
+   "É planejar sem informação",
+   "ruim"
+  ],
+  [
+   "Um único teste ponta a ponta",
+   "Frágil e diz pouco sobre onde está a falha",
+   "ruim"
+  ],
+  [
+   "Mapa incompleto",
+   "É esperado: atualize o plano, sem recomeçar",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Cadeia",
+   "Previsível, barata de observar, rígida",
+   ""
+  ],
+  [
+   "Adaptativa",
+   "Cobre o inesperado; custa mais, pode dispersar, exige parada",
+   ""
+  ],
+  [
+   "Tarefa simples",
+   "Uma chamada resolve",
+   "bom"
+  ],
+  [
+   "Complexidade",
+   "Só quando melhora um resultado medido",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Cadeia de prompts",
+    "Decomposição adaptativa",
+    "Como escolher entre as duas"
+   ],
+   "chave": "Escolha pelo grau de previsibilidade da tarefa.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Onde a cadeia brilha",
+    "Onde ela falha",
+    "Verificar entre etapas"
+   ],
+   "chave": "Passos conhecidos pedem cadeia com verificação em código.",
+   "fluxo": [
+    "cena-1-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Atenção diluída no passe único",
+    "Passe local e de integração",
+    "Resumo em formato padronizado"
+   ],
+   "chave": "Revise por arquivo e depois o que cruza arquivos.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Mapear antes de testar",
+    "Priorizar o alto impacto",
+    "Atualizar o plano"
+   ],
+   "chave": "O plano muda com o que se descobre.",
+   "fluxo": [
+    "cena-3-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Custos de cada abordagem",
+    "Quando nenhuma é precisa",
+    "Quando aumentar a complexidade"
+   ],
+   "chave": "Só complique quando melhorar um resultado medido.",
+   "fluxo": []
+  }
+ ]
+}

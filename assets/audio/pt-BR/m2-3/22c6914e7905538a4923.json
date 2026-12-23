@@ -1,0 +1,1 @@
+{"audio": "22c6914e7905538a4923.mp3", "marcas": [{"id": "na-documentacao", "inicio": 0.0, "fim": 17.43546485260771, "texto": "Na documentação atual. Claude Fable 5.1 e 5.2, Mythos 5.1 e 5.2, Opus 5.5 e 5.6 e Sonnet 5.5 e 5.6 retornam 400 para tool_choice any e tool. Há também a opção none. No exame, valem auto, any e forçado."}], "duracao": 17.43546485260771}

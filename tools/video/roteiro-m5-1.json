@@ -1,0 +1,369 @@
+{
+ "cena-0-p-0": [
+  [
+   "Seu código envia",
+   "O histórico inteiro em <u>messages</u>, a cada requisição",
+   "bom"
+  ],
+  [
+   "Blocos",
+   "<u>tool_use</u> e <u>tool_result</u> voltam exatamente como vieram",
+   ""
+  ],
+  [
+   "Só a última pergunta",
+   "O Claude responde como se a conversa tivesse começado agora",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Ocupa a janela",
+   "System prompt<br>Definições de tools<br>Mensagens<br>Resultados de tools<br>A resposta",
+   ""
+  ],
+  [
+   "Antes do usuário falar",
+   "40 tools com descrições longas já consomem espaço",
+   "ruim"
+  ],
+  [
+   "Context rot",
+   "O volume cresce e a precisão <u>cai</u>",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "max_tokens",
+   "Limita só o tamanho da resposta.<br>Não dá memória ao modelo.",
+   "ruim"
+  ],
+  [
+   "metadata",
+   "Identificador opaco do usuário, útil para detectar abuso",
+   ""
+  ],
+  [
+   "Conversas anteriores",
+   "Nenhum identificador seu faz a Messages API recuperá-las",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-3": [
+  [
+   "Vai em toda requisição",
+   "Nome, descrição e schema de cada tool, <u>mesmo sem uso</u>",
+   ""
+  ],
+  [
+   "Onde está o peso",
+   "Nas descrições e nos schemas",
+   ""
+  ],
+  [
+   "Encurtar nomes",
+   "Economiza quase nada e atrapalha a escolha",
+   "ruim"
+  ],
+  [
+   "O que funciona",
+   "Expor em cada fluxo só as tools que ele usa",
+   "bom"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Uma requisição",
+   "<pre>{\n  \"system\": \"...regras + fatos do caso...\",\n  \"tools\": [ \"...cada definição...\" ],\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"...\" },\n    { \"role\": \"assistant\", \"content\": [tool_use] },\n    { \"role\": \"user\", \"content\": [tool_result] }\n  ]\n}</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Antes do resumo",
+   "“R$ 1.249,90 cobrados em 03/11, cliente espera estorno até sexta”",
+   "bom"
+  ],
+  [
+   "Depois do resumo",
+   "“Cliente reclama de cobrança”",
+   "ruim"
+  ],
+  [
+   "Somem primeiro",
+   "Valores, percentuais, datas, identificadores e o que o cliente espera",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Extrair",
+   "Os fatos do caso vão para uma estrutura própria",
+   ""
+  ],
+  [
+   "Atualizar",
+   "O <u>seu código</u> mantém o bloco em dia",
+   ""
+  ],
+  [
+   "Injetar",
+   "Em toda requisição, fora do histórico resumido",
+   "bom"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Compaction",
+   "Troca o histórico antigo por um resumo; dados exatos podem sumir",
+   "ruim"
+  ],
+  [
+   "Proteção",
+   "Arquivo de notas, fora do histórico, relido quando preciso",
+   "bom"
+  ],
+  [
+   "Não protege",
+   "Citar o dado uma vez numa mensagem longa<br>Trocar por um modelo mais rápido",
+   "ruim"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Bloco de fatos do caso",
+   "<pre>&lt;fatos_do_caso&gt;\n  &lt;pedido id=\"8812\" valor=\"1249.90\"\n    cobrado_em=\"2026-11-03\"\n    status=\"pago_em_duplicidade\"/&gt;\n  &lt;expectativa_do_cliente&gt;\n    estorno até sexta-feira\n  &lt;/expectativa_do_cliente&gt;\n&lt;/fatos_do_caso&gt;</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Um atendimento",
+   "Estorno<br>Troca<br>Endereço errado",
+   ""
+  ],
+  [
+   "Narrativa única",
+   "Mistura valores e status",
+   "ruim"
+  ],
+  [
+   "Um registro por problema",
+   "order id, valor, status e próxima ação, persistidos pela aplicação",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Custo",
+   "Manter um extrator e um schema",
+   ""
+  ],
+  [
+   "Chatbot de perguntas avulsas",
+   "É exagero",
+   ""
+  ],
+  [
+   "Agente que movimenta dinheiro",
+   "Impede aplicar o valor do pedido A no pedido B",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "lookup_order",
+   "Devolve 40 campos; a decisão usa 5",
+   "ruim"
+  ],
+  [
+   "A cada turno",
+   "O resultado fica no histórico e é <u>reenviado</u>",
+   "ruim"
+  ],
+  [
+   "Filtre antes de entrar",
+   "Na própria tool<br>No servidor MCP<br>Em um hook PostToolUse",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Sliding window",
+   "Mantém só os últimos N turnos ou resultados",
+   ""
+  ],
+  [
+   "Limite",
+   "Barata e previsível, mas descarta por <u>idade</u>, não por importância",
+   "ruim"
+  ],
+  [
+   "Combine",
+   "Com o bloco de fatos, para o número do pedido não sair da janela",
+   "bom"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Só os campos da devolução",
+   "<pre>CAMPOS_DEVOLUCAO = (\n    \"order_id\", \"status\", \"delivered_at\",\n    \"total\", \"return_window_ends\",\n)\n\ndef enxugar(pedido: dict) -&gt; dict:\n    return {k: pedido[k]\n            for k in CAMPOS_DEVOLUCAO if k in pedido}</pre>",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Começo e fim",
+   "Usados com mais confiabilidade",
+   "bom"
+  ],
+  [
+   "Meio",
+   "Usado com menos confiabilidade",
+   "ruim"
+  ],
+  [
+   "Ao juntar fontes",
+   "Resumo dos achados primeiro; depois seções com cabeçalhos ou tags XML",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Topo",
+   "Os documentos longos",
+   ""
+  ],
+  [
+   "Final",
+   "A pergunta ou instrução",
+   ""
+  ],
+  [
+   "Evite",
+   "Achado decisivo sem rótulo, enterrado num despejo de texto",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "temperature",
+   "Controla a aleatoriedade das palavras, não a atenção à entrada",
+   "ruim"
+  ],
+  [
+   "Embaralhar fontes",
+   "Só muda quem fica no meio",
+   "ruim"
+  ],
+  [
+   "O que resolve",
+   "Estrutura: resumo no início e seções identificadas",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Síntese com orçamento curto",
+   "O problema se resolve <u>rio acima</u>, nos subagentes",
+   ""
+  ],
+  [
+   "Evite",
+   "Páginas de texto com o raciocínio junto",
+   "ruim"
+  ],
+  [
+   "Peça estruturado",
+   "Fato, citação, fonte, data, método e score de relevância",
+   "bom"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Sem data",
+   "Números de anos diferentes parecem contradição",
+   "ruim"
+  ],
+  [
+   "Sem localização",
+   "O relatório final não consegue citar",
+   "ruim"
+  ],
+  [
+   "Custo",
+   "Contrato de saída mais rígido em cada subagente",
+   ""
+  ]
+ ],
+ "cena-5-codigo": [
+  [
+   "Um achado com metadados",
+   "<pre>{\n  \"findings\": [\n    { \"claim\": \"Adoção subiu de 18% para 31%\",\n      \"source\": \"relatorio-setorial.pdf, p. 12\",\n      \"published\": \"2026-03\",\n      \"method\": \"survey, n=412\",\n      \"relevance\": 0.9 }\n  ]\n}</pre>",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O que o código envia a cada chamada",
+    "O que ocupa a janela de contexto",
+    "O que não resolve o esquecimento"
+   ],
+   "chave": "A API é stateless: a memória é o histórico que o seu código envia.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que o resumo apaga",
+    "O bloco de fatos do caso",
+    "Como proteger na compaction"
+   ],
+   "chave": "O histórico pode encolher; o bloco de fatos não.",
+   "fluxo": [
+    "cena-1-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Vários problemas no mesmo atendimento",
+    "Um registro por problema",
+    "Quando vale o custo"
+   ],
+   "chave": "Cada problema com seu order id, valor, status e próxima ação.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "O custo de um retorno inchado",
+    "Onde filtrar",
+    "O limite da sliding window"
+   ],
+   "chave": "Filtre o resultado antes que ele entre no histórico.",
+   "fluxo": [
+    "cena-3-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "O que se perde no meio",
+    "Onde colocar documentos e pergunta",
+    "O que não corrige o efeito"
+   ],
+   "chave": "Resumo no início, seções identificadas e pergunta no fim.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Resolver rio acima",
+    "Saída estruturada com metadados",
+    "Por que data e fonte importam"
+   ],
+   "chave": "Peça fatos com fonte e data, não páginas de raciocínio.",
+   "fluxo": []
+  }
+ ]
+}

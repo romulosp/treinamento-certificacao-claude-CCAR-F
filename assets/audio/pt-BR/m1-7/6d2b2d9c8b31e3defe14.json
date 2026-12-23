@@ -1,0 +1,1 @@
+{"audio": "6d2b2d9c8b31e3defe14.mp3", "marcas": [{"id": "na-documentacao", "inicio": 0.0, "fim": 11.804625850340136, "texto": "Na documentação atual. Na CLI o fork é --fork-session (com --resume ou --continue); no SDK, fork_session/forkSession junto de resume. Há também --continue para a sessão mais recente do diretório."}], "duracao": 11.804625850340136}

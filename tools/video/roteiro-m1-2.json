@@ -1,0 +1,338 @@
+{
+ "cena-0-p-0": [
+  [
+   "Coordenador",
+   "Recebe o objetivo, decompõe e delega",
+   ""
+  ],
+  [
+   "Subagentes",
+   "Especializados; <u>não conversam</u> entre si",
+   ""
+  ],
+  [
+   "Coordenador",
+   "Agrega os resultados e decide o que falta",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Um ponto central",
+   "Observar, registrar, tratar erros e controlar o que segue para quem",
+   "bom"
+  ],
+  [
+   "Custo",
+   "Latência e tokens a mais; coordenador vira gargalo",
+   "ruim"
+  ],
+  [
+   "Tarefa sequencial e pequena",
+   "Um agente só é melhor",
+   ""
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Frentes independentes",
+   "Podem andar em paralelo",
+   "bom"
+  ],
+  [
+   "Exploração volumosa",
+   "Não precisa ficar no contexto principal",
+   "bom"
+  ],
+  [
+   "Especialidades",
+   "Partes do trabalho pedem perfis diferentes",
+   "bom"
+  ],
+  [
+   "Coordenador",
+   "Decompor<br>Delegar<br>Agregar<br>Julgar se atende ao objetivo",
+   ""
+  ]
+ ],
+ "cena-0-p-3": [
+  [
+   "Primeiro",
+   "Delegue a busca das fontes",
+   ""
+  ],
+  [
+   "Depois",
+   "Delegue a análise, com os achados escritos no prompt",
+   ""
+  ],
+  [
+   "Não resolve",
+   "Pedir que espere ou dar mais turnos: um subagente não vê o outro",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Começa com",
+   "System prompt próprio<br>Prompt de delegação<br>Ferramentas<br>CLAUDE.md, conforme a configuração",
+   ""
+  ],
+  [
+   "Não recebe",
+   "O histórico do coordenador",
+   "ruim"
+  ],
+  [
+   "Regra",
+   "O que ele precisa saber vai escrito na delegação",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "O que volta",
+   "Só o relatório final",
+   ""
+  ],
+  [
+   "Vantagem",
+   "A exploração ruidosa não polui o contexto principal",
+   "bom"
+  ],
+  [
+   "Risco",
+   "O que não for relatado se perde",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Memória compartilhada",
+   "Não existe",
+   "ruim"
+  ],
+  [
+   "Visão parcial da conversa",
+   "Também não existe",
+   "ruim"
+  ],
+  [
+   "Arquivos",
+   "Contexto isolado não isola arquivos: por padrão, o diretório é o mesmo",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Analisar o pedido",
+   "Acionar somente o necessário",
+   "bom"
+  ],
+  [
+   "Pipeline completo sempre",
+   "Buscar → analisar → sintetizar → redigir, quando bastava consultar um documento",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Distinto para cada um",
+   "Subtema ou tipo de fonte próprio",
+   ""
+  ],
+  [
+   "Exemplo",
+   "Um: artigos acadêmicos<br>Outro: documentação de fornecedores",
+   ""
+  ],
+  [
+   "Limites",
+   "Diga o que fica fora do escopo de cada um",
+   "bom"
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "Acompanha",
+   "A complexidade do pedido e as frentes independentes",
+   "bom"
+  ],
+  [
+   "Não é",
+   "Número fixo<br>O máximo da plataforma<br>Um por ferramenta registrada",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Pedido",
+   "Um tema amplo",
+   ""
+  ],
+  [
+   "Plano",
+   "Poucas fatias parecidas",
+   "ruim"
+  ],
+  [
+   "Resultado",
+   "Cada parte bem feita, relatório cego para áreas inteiras",
+   "ruim"
+  ],
+  [
+   "Onde está o defeito",
+   "No <u>plano</u>, não em quem executou",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Enumerar",
+   "Primeiro, as dimensões do tema",
+   ""
+  ],
+  [
+   "Distribuir",
+   "Depois, entre os subagentes",
+   ""
+  ],
+  [
+   "Declarar",
+   "O que não será coberto",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Avaliar",
+   "Lacunas contra os critérios do pedido",
+   ""
+  ],
+  [
+   "Buscar",
+   "Delegar buscas direcionadas",
+   ""
+  ],
+  [
+   "Sintetizar",
+   "Pedir nova síntese",
+   ""
+  ],
+  [
+   "Parar",
+   "Critério de cobertura suficiente e limite de rodadas",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Lacuna",
+   "Se fecha com busca",
+   "bom"
+  ],
+  [
+   "Memória do modelo",
+   "Gera afirmações sem fonte, inaceitáveis num relatório que cita",
+   "ruim"
+  ],
+  [
+   "Repetir o pipeline",
+   "Com as mesmas instruções, repete a mesma omissão",
+   "ruim"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Refinamento com rede de segurança",
+   "<pre>rascunho = sintetizar(achados)\nfor rodada in range(MAX_RODADAS):\n    lacunas = coordenador.avaliar(rascunho, criterios)\n    if not lacunas:\n        break\n    achados += delegar(consultas_dirigidas(lacunas))\n    rascunho = sintetizar(achados)</pre>",
+   ""
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Pelo coordenador",
+   "Registrar cada delegação",
+   "bom"
+  ],
+  [
+   "Mesma política de erro",
+   "Repetir<br>Trocar de estratégia<br>Seguir com parcial",
+   "bom"
+  ],
+  [
+   "Filtro",
+   "Decidir o que repassar",
+   "bom"
+  ],
+  [
+   "Canal direto",
+   "Fluxo invisível e falhas difíceis de reproduzir",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O papel do coordenador",
+    "Ganhos e custos do modelo",
+    "Quando vale dividir"
+   ],
+   "chave": "Tudo passa pelo centro: subagentes não conversam entre si.",
+   "fluxo": [
+    "cena-0-p-0",
+    "cena-0-p-3"
+   ]
+  },
+  {
+   "pontos": [
+    "Com o que o subagente começa",
+    "O que volta ao coordenador",
+    "Contexto isolado, arquivos não"
+   ],
+   "chave": "O que o subagente precisa saber tem de estar na delegação.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Acionar só o necessário",
+    "Dividir sem sobrepor",
+    "Quantos subagentes usar"
+   ],
+   "chave": "A quantidade acompanha a complexidade do pedido.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O plano estreito demais",
+    "Onde está o defeito",
+    "Como decompor melhor"
+   ],
+   "chave": "Enumere as dimensões antes de distribuir o trabalho.",
+   "fluxo": [
+    "cena-3-p-0",
+    "cena-3-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Avaliar lacunas da síntese",
+    "Fechar lacunas com busca",
+    "O ciclo em código"
+   ],
+   "chave": "Lacuna se fecha com busca, não com memória do modelo.",
+   "fluxo": [
+    "cena-4-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Comunicação centralizada",
+    "Política de erro única",
+    "O problema dos canais diretos"
+   ],
+   "chave": "Passar pelo coordenador torna o fluxo visível e reproduzível.",
+   "fluxo": []
+  }
+ ]
+}

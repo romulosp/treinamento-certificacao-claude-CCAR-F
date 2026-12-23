@@ -1,0 +1,245 @@
+{
+ "cena-0-p-0": [
+  [
+   "Guarda",
+   "Prompts, chamadas de ferramentas, resultados e respostas, em disco",
+   ""
+  ],
+  [
+   "Não guarda",
+   "O sistema de arquivos",
+   "ruim"
+  ],
+  [
+   "Efeito",
+   "Um Read antigo mostra o conteúdo antigo, mesmo que o arquivo tenha mudado",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Na CLI",
+   "Dê um nome à sessão",
+   ""
+  ],
+  [
+   "Depois",
+   "Retome: útil em investigações de vários dias",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "--resume",
+   "Nome ou identificador: volta exatamente àquela conversa",
+   "bom"
+  ],
+  [
+   "--continue",
+   "Reabre a mais recente do diretório, qualquer assunto",
+   ""
+  ],
+  [
+   "Dois terminais",
+   "Mesmo histórico: conversas se confundem e mensagens podem se perder",
+   "ruim"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Nomear, retomar e ramificar",
+   "<pre>claude -n investiga-vazamento\nclaude --resume investiga-vazamento\nclaude --resume investiga-vazamento --fork-session</pre>",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "fork_session",
+   "Sessão nova com cópia do histórico; a original segue intacta",
+   "bom"
+  ],
+  [
+   "Para quê",
+   "Comparar duas estratégias a partir da mesma análise",
+   ""
+  ],
+  [
+   "Vão editar código?",
+   "Isole os arquivos com worktrees: o fork não faz isso",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "O fork",
+   "Identificador próprio; nada volta para a original",
+   ""
+  ],
+  [
+   "CLI",
+   "--resume ou --continue<br>+ --fork-session",
+   ""
+  ],
+  [
+   "Agent SDK",
+   "resume = id da sessão<br>+ fork_session",
+   ""
+  ],
+  [
+   "Só continue",
+   "Apenas estende a sessão mais recente",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "Worktree",
+   "Recurso do git: outra pasta de trabalho do mesmo repositório",
+   ""
+  ],
+  [
+   "Para quê",
+   "Cada ramo edita seus próprios arquivos, sem atropelo",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Retomar",
+   "O histórico ainda é majoritariamente verdadeiro",
+   "bom"
+  ],
+  [
+   "Recomeçar",
+   "Muita coisa mudou: use um resumo estruturado",
+   ""
+  ],
+  [
+   "Risco",
+   "Raciocinar sobre código que não existe mais",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Entra no resumo",
+   "Objetivo e decisões<br>Achados confirmados<br>Hipóteses descartadas",
+   "bom"
+  ],
+  [
+   "Também entra",
+   "Arquivos relevantes<br>Próximos passos",
+   "bom"
+  ],
+  [
+   "Fica fora",
+   "Os dumps brutos",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "Só tamanho",
+   "Conclusões válidas e código igual, mas saídas volumosas",
+   ""
+  ],
+  [
+   "/compact",
+   "Retome e troque o histórico antigo por um resumo",
+   "bom"
+  ],
+  [
+   "Fork",
+   "Não ajuda: copia o histórico inteiro",
+   "ruim"
+  ],
+  [
+   "Para isolar",
+   "Compactar não serve: o anterior continua, resumido",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-3": [
+  [
+   "Dado que muda",
+   "Status de um pedido ou de uma entrega",
+   ""
+  ],
+  [
+   "Consulte de novo",
+   "Na fonte, mesmo que já apareça no histórico ou no resumo",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Avise",
+   "Quais arquivos e o que mudou; releia só eles",
+   "bom"
+  ],
+  [
+   "Sem aviso",
+   "O agente confia na leitura antiga",
+   "ruim"
+  ],
+  [
+   "Reexplorar tudo",
+   "Desperdiça tempo e contexto",
+   "ruim"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Aviso ao retomar",
+   "<pre>Desde a última sessão:\n- src/auth/token.ts: validação movida para\n  middleware/jwt.ts\n- tests/auth: 2 testes removidos\nReleia esses arquivos antes de continuar;\no resto não mudou.</pre>",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O que entra no histórico",
+    "O que fica de fora",
+    "O risco da leitura antiga"
+   ],
+   "chave": "A sessão guarda a conversa, não o sistema de arquivos.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Nomear e retomar",
+    "--resume ou --continue",
+    "Um terminal por sessão"
+   ],
+   "chave": "--resume volta à sessão escolhida; --continue, à mais recente.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Copiar o histórico em um ramo novo",
+    "Como ativar na CLI e no SDK",
+    "Isolar arquivos com worktree"
+   ],
+   "chave": "O fork preserva a original, mas não separa os arquivos.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Retomar ou recomeçar",
+    "Compactar quando é só tamanho",
+    "Reconsultar dados que mudam"
+   ],
+   "chave": "Retome se o histórico ainda é verdadeiro.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Dizer o que mudou",
+    "Reler apenas o necessário",
+    "Exemplo de aviso"
+   ],
+   "chave": "Informe os arquivos alterados em vez de reexplorar tudo.",
+   "fluxo": []
+  }
+ ]
+}

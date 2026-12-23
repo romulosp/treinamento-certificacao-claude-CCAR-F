@@ -1,0 +1,484 @@
+{
+ "cena-0-p-0": [
+  [
+   "O que é medido",
+   "Julgamento de arquitetura:<br>escolher entre alternativas plausíveis",
+   ""
+  ],
+  [
+   "Onde",
+   "Claude API<br>Claude Agent SDK<br>Claude Code<br>MCP",
+   ""
+  ],
+  [
+   "O que decide",
+   "O <u>tradeoff</u>:<br>garantia × flexibilidade<br>custo × latência<br>simplicidade × cobertura",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Agentic Architecture &amp; Orchestration",
+   "<u>27%</u>",
+   ""
+  ],
+  [
+   "Claude Code Config · Prompt Engineering",
+   "<u>20%</u> cada um",
+   ""
+  ],
+  [
+   "Tool Design &amp; MCP Integration",
+   "<u>18%</u>",
+   ""
+  ],
+  [
+   "Context Management &amp; Reliability",
+   "<u>15%</u>",
+   ""
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Perfil esperado",
+   "Solution architect com cerca de 6 meses ou mais de prática",
+   ""
+  ],
+  [
+   "Este curso",
+   "Preparatório e <u>não oficial</u><br>Questões originais, não reproduzem a prova",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Questões",
+   "<u>60</u> de múltipla escolha, baseadas em cenários",
+   ""
+  ],
+  [
+   "Tempo",
+   "<u>120</u> minutos<br>2 minutos por questão",
+   ""
+  ],
+  [
+   "Cenários",
+   "<u>4</u> sorteados de um conjunto de 6",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Atendimento e código",
+   "Customer Support Resolution Agent<br>Code Generation with Claude Code",
+   ""
+  ],
+  [
+   "Pesquisa e produtividade",
+   "Multi-Agent Research System<br>Developer Productivity with Claude",
+   ""
+  ],
+  [
+   "Integração e extração",
+   "Claude Code for Continuous Integration<br>Structured Data Extraction",
+   ""
+  ],
+  [
+   "Estratégia",
+   "O sorteio é desconhecido: <u>prepare os seis</u>",
+   "bom"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Supervisionada",
+   "Online ou em centro de testes, pela Pearson VUE",
+   ""
+  ],
+  [
+   "Identificação",
+   "Documento oficial com foto",
+   ""
+  ],
+  [
+   "Taxa",
+   "US$ 125 no guia<br>Sujeita a descontos de parceiro e a mudanças",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Escala",
+   "De 100 a 1.000<br>Corte oficial: <u>720</u>",
+   ""
+  ],
+  [
+   "Relatório",
+   "Aprovado ou reprovado<br>Nota escalada<br>Percentual por domínio",
+   ""
+  ],
+  [
+   "Por domínio",
+   "Serve de diagnóstico; não decide a aprovação",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Conversão",
+   "A Anthropic não publica como acertos viram a nota",
+   ""
+  ],
+  [
+   "Leitura errada",
+   "720 = 72% de acertos",
+   "ruim"
+  ],
+  [
+   "Na prática",
+   "Qualquer conta desse tipo é aproximação",
+   ""
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "Validade",
+   "A credencial vale <u>12 meses</u>",
+   ""
+  ],
+  [
+   "Renovou em dia",
+   "Avaliação gratuita e não supervisionada no Anthropic Partner Academy",
+   "bom"
+  ],
+  [
+   "Venceu",
+   "Refazer o exame completo e pagar a taxa",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-3": [
+  [
+   "Após a 1ª reprovação",
+   "Espera de <u>14</u> dias",
+   ""
+  ],
+  [
+   "Após a 2ª",
+   "Espera de <u>30</u> dias",
+   ""
+  ],
+  [
+   "Após a 3ª",
+   "Espera de <u>90</u> dias",
+   ""
+  ],
+  [
+   "Limite",
+   "Até 4 tentativas em 12 meses<br>Taxa cobrada em cada uma",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "E-mail de parceiro",
+   "Corporativo, de empresa da Claude Partner Network. Pessoal não serve.",
+   ""
+  ],
+  [
+   "Partner Academy",
+   "Entre no Anthropic Partner Academy",
+   ""
+  ],
+  [
+   "Registro",
+   "Registre-se no exame",
+   ""
+  ],
+  [
+   "Agendamento",
+   "Siga para a Pearson VUE",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Nome do cadastro",
+   "Precisa ser <u>igual</u> ao do documento apresentado",
+   ""
+  ],
+  [
+   "Antes de agendar",
+   "Confira: a troca de nome é limitada",
+   "bom"
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "Idiomas",
+   "Considere inglês e japonês, <u>sem português</u>",
+   ""
+  ],
+  [
+   "Neste curso",
+   "Termos técnicos mantidos em inglês",
+   ""
+  ],
+  [
+   "Antes de pagar",
+   "Confirme no FAQ oficial:<br>anthropic-partners.skilljar.com/<br>page/faq-certifications",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "T1 e T2",
+   "Prompt e saída estruturada<br>Ferramentas e MCP",
+   ""
+  ],
+  [
+   "T3 e T4",
+   "Arquitetura agêntica<br>Contexto e confiabilidade",
+   ""
+  ],
+  [
+   "T5 e T6",
+   "Claude Code<br>Os seis cenários",
+   ""
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Módulo",
+   "Cenas, armadilhas, cartões e teste de 5 questões",
+   ""
+  ],
+  [
+   "Fim da trilha",
+   "Simulado de 20 questões",
+   ""
+  ],
+  [
+   "Depois da T3",
+   "Cumulativo de 30 questões",
+   ""
+  ],
+  [
+   "Prova final",
+   "60 questões, 120 min, 4 cenários<br>Abre com os simulados aprovados",
+   ""
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "Caderno de erros",
+   "A questão volta em <u>1, 3 e 7 dias</u>",
+   ""
+  ],
+  [
+   "Justificativas",
+   "Leia todas as alternativas, inclusive quando acertar",
+   "bom"
+  ],
+  [
+   "Progresso",
+   "Fica só no navegador: exporte um backup de vez em quando",
+   ""
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Régua do curso",
+   "<u>792</u> em 1.000<br>720 + 10%",
+   ""
+  ],
+  [
+   "Teste e simulado",
+   "4 de 5 no teste<br>16 de 20 no simulado",
+   ""
+  ],
+  [
+   "Cumulativo e final",
+   "24 de 30 no cumulativo<br>48 de 60 na prova final",
+   ""
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "A conta",
+   "Proporção direta entre acertos e nota",
+   ""
+  ],
+  [
+   "O que é",
+   "Aproximação nossa, não a fórmula da Anthropic",
+   ""
+  ],
+  [
+   "Para que serve",
+   "Margem de segurança, não garantia de aprovação",
+   ""
+  ]
+ ],
+ "cena-6-p-0": [
+  [
+   "Ciclo e parada",
+   "<u>agentic loop</u>: ciclo de agente<br><u>stop_reason</u>: motivo de parada<br><u>tool use</u>: uso de ferramenta",
+   ""
+  ],
+  [
+   "Quem atua",
+   "<u>coordinator</u>: coordenador<br><u>subagent</u>: subagente",
+   ""
+  ],
+  [
+   "Controle",
+   "<u>hook</u>: gancho determinístico<br><u>handoff</u>: passagem, em geral para um humano",
+   ""
+  ]
+ ],
+ "cena-6-p-1": [
+  [
+   "Atendimento e sessão",
+   "<u>escalation</u>: escalonamento<br><u>session</u>: sessão<br><u>resume</u>: retomar<br><u>fork</u>: ramificar",
+   ""
+  ],
+  [
+   "Decomposição",
+   "<u>prompt chaining</u>: encadeamento de prompts<br><u>task decomposition</u>: decomposição de tarefa",
+   ""
+  ],
+  [
+   "Proteção",
+   "<u>guardrail</u>: barreira de proteção",
+   ""
+  ]
+ ],
+ "cena-7-p-0": [
+  [
+   "Ferramentas",
+   "<u>tool description</u>: descrição<br><u>tool_choice</u>: controle de escolha",
+   ""
+  ],
+  [
+   "Saída",
+   "<u>structured output</u>: saída estruturada<br><u>JSON schema</u>: define o formato",
+   ""
+  ],
+  [
+   "Prompt e erro",
+   "<u>few-shot</u>: poucos exemplos<br><u>false positive</u>: falso positivo",
+   ""
+  ],
+  [
+   "Execução",
+   "<u>batch</u>: processamento em lote<br><u>retry</u>: nova tentativa",
+   ""
+  ]
+ ],
+ "cena-7-p-1": [
+  [
+   "Contexto",
+   "<u>context window</u>: janela<br><u>progressive summarization</u>: resumo<br><u>scratchpad</u>: rascunho",
+   ""
+  ],
+  [
+   "Confiança",
+   "<u>provenance</u>: origem de cada afirmação<br><u>confidence calibration</u>: calibrar",
+   ""
+  ],
+  [
+   "Controle",
+   "<u>human-in-the-loop</u>: humano no circuito<br><u>plan mode</u>: planejamento",
+   ""
+  ],
+  [
+   "Regras",
+   "<u>path-specific rules</u>: regras por caminho de arquivo",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O que o CCAR-F avalia",
+    "Os cinco domínios e seus pesos",
+    "Para quem é a prova e o curso"
+   ],
+   "chave": "O que decide a questão é o tradeoff.",
+   "fluxo": [
+    "cena-0-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Questões, tempo e cenários",
+    "Os seis cenários possíveis",
+    "Como a prova é aplicada"
+   ],
+   "chave": "60 questões, 120 minutos, 4 cenários sorteados de 6.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Nota escalada e corte",
+    "Validade e renovação",
+    "Esperas para nova tentativa"
+   ],
+   "chave": "Corte 720 na escala de 100 a 1.000; isso não é 72% de acertos.",
+   "fluxo": [
+    "cena-2-p-3"
+   ]
+  },
+  {
+   "pontos": [
+    "Quem pode se inscrever",
+    "Nome igual ao do documento",
+    "Idiomas e onde confirmar"
+   ],
+   "chave": "E-mail corporativo de parceiro e nome conferido antes de agendar.",
+   "fluxo": [
+    "cena-3-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "A ordem das trilhas",
+    "Testes, simulados e prova final",
+    "O que fazer quando errar"
+   ],
+   "chave": "A ordem vai do alicerce para a composição.",
+   "fluxo": [
+    "cena-4-p-0",
+    "cena-4-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "O corte usado neste curso",
+    "O que isso dá em cada avaliação",
+    "Os limites dessa conta"
+   ],
+   "chave": "Régua do curso: 792, margem de segurança e não garantia.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Ciclo do agente",
+    "Coordenação e controle",
+    "Sessão e decomposição"
+   ],
+   "chave": "Os termos ficam em inglês; a tradução ajuda a fixar.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Termos de ferramentas e saída",
+    "Termos de contexto",
+    "Termos de controle e regras"
+   ],
+   "chave": "Reconheça cada termo em inglês: é assim que ele aparece no curso.",
+   "fluxo": []
+  }
+ ]
+}

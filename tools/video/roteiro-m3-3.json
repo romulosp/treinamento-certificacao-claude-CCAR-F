@@ -1,0 +1,309 @@
+{
+ "cena-0-p-0": [
+  [
+   "Regra",
+   "Arquivo em .claude/rules/<br>com o campo <u>paths</u>",
+   ""
+  ],
+  [
+   "Alcance",
+   "Só os arquivos que casam com os globs",
+   "bom"
+  ],
+  [
+   "Base dos padrões",
+   "A pasta do projeto que contém o .claude",
+   ""
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Onde vale",
+   "<pre>---\npaths:\n  - \"terraform/**/*\"\n---</pre>",
+   ""
+  ],
+  [
+   "O que pede",
+   "<pre>- Todo recurso precisa das tags\n  owner e cost-center.\n- Nunca fixe credenciais;\n  use variáveis.</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Sem paths",
+   "Carrega no início da sessão",
+   ""
+  ],
+  [
+   "Com paths",
+   "Carrega ao trabalhar com um arquivo correspondente",
+   "bom"
+  ],
+  [
+   "Ganho",
+   "Menos tokens<br>Regra de frontend não interfere na infraestrutura",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Antes de tocar o arquivo",
+   "A regra com paths <u>não está</u> presente",
+   "ruim"
+  ],
+  [
+   "Exemplo",
+   "Decidir onde criar um módulo",
+   ""
+  ],
+  [
+   "Então",
+   "Essa orientação vai no CLAUDE.md",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "CLAUDE.md por pasta",
+   "*.spec.ts em dezenas de pastas: dezenas de cópias",
+   "ruim"
+  ],
+  [
+   "Uma regra com glob",
+   "Um arquivo cobre todas as pastas",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Um único diretório",
+   "A convenção vale só ali",
+   ""
+  ],
+  [
+   "Basta",
+   "Um CLAUDE.md na pasta: mais fácil de achar",
+   "bom"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Testes TypeScript",
+   "<pre>paths:\n  - \"**/*.spec.ts\"\n  - \"**/*.spec.tsx\"</pre>",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "**/*.sql",
+   ".sql em qualquer nível",
+   ""
+  ],
+  [
+   "src/api/**/*",
+   "Tudo sob src/api",
+   ""
+  ],
+  [
+   "**/*.{ts,tsx}",
+   "As chaves expandem: .ts e .tsx",
+   ""
+  ],
+  [
+   "Teste o padrão",
+   "Abra um arquivo que deveria casar e confira o que carregou",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "YAML inválido",
+   "O frontmatter não é lido",
+   "ruim"
+  ],
+  [
+   "Efeito",
+   "A regra carrega como se <u>não tivesse paths</u>",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Decide",
+   "Somente o campo <u>paths</u>",
+   "bom"
+  ],
+  [
+   "Não decidem",
+   "Nome do arquivo<br>Título<br>Frase no corpo",
+   "ruim"
+  ],
+  [
+   "Por quê",
+   "Quando o modelo lê a frase, o texto já está no contexto",
+   ""
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Descoberta automática",
+   "Sem @, sem registro no settings.json, sem comando",
+   "bom"
+  ],
+  [
+   "Sempre entra",
+   "CLAUDE.md da raiz e o que ele importa com @",
+   ""
+  ],
+  [
+   "Depois do /compact",
+   "A regra condicional pode sair do contexto",
+   ""
+  ],
+  [
+   "Ela volta",
+   "Ao trabalhar de novo com um arquivo correspondente",
+   "bom"
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "tests/*.py",
+   "Só a pasta tests na raiz; não desce em subpastas",
+   "ruim"
+  ],
+  [
+   "**/ no começo",
+   "Qualquer profundidade; filtre por sufixo ou prefixo",
+   "bom"
+  ],
+  [
+   "Lista de arquivos",
+   "Quebra a cada arquivo novo",
+   "ruim"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Qualquer pasta migrations",
+   "<pre>paths:\n  - \"**/migrations/*.sql\"</pre>",
+   "bom"
+  ],
+  [
+   "Tudo sob src/jobs",
+   "<pre>paths:\n  - \"src/jobs/**/*\"</pre>",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   ".claude/rules/",
+   "Versionadas: chegam ao time",
+   "bom"
+  ],
+  [
+   "~/.claude/rules/",
+   "Pessoais: fora do git",
+   ""
+  ],
+  [
+   ".claude/commands/",
+   "Guarda comandos, não convenção por caminho",
+   "ruim"
+  ],
+  [
+   ".mcp.json",
+   "Configura servidores de ferramentas externas",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Hook",
+   "Complexidade demais para uma convenção textual",
+   "ruim"
+  ],
+  [
+   "Comando no início",
+   "Depende de alguém lembrar",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Regra",
+   "<u>Orienta</u>, mesmo carregada na hora da edição",
+   ""
+  ],
+  [
+   "Bloqueio",
+   "permissions.deny com Edit no caminho, aplicado pelo Claude Code",
+   "bom"
+  ]
+ ],
+ "cena-5-codigo": [
+  [
+   "settings.json: impede editar terceiros/",
+   "<pre>{ \"permissions\": {\n    \"deny\": [\"Edit(./terceiros/**)\"]\n} }</pre>",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O campo paths",
+    "Padrões glob relativos ao projeto",
+    "Exemplo para Terraform"
+   ],
+   "chave": "paths torna a regra válida só para os arquivos que casam.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Carga no início ou sob demanda",
+    "O ganho em contexto",
+    "Quando a regra ainda não está lá"
+   ],
+   "chave": "Orientação necessária antes de abrir arquivo vai no CLAUDE.md.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "CLAUDE.md é preso à pasta",
+    "Glob vale por tipo de arquivo",
+    "Quando a pasta basta"
+   ],
+   "chave": "Tipo de arquivo espalhado pede glob; um diretório, CLAUDE.md.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Padrões mais usados",
+    "Como testar o glob",
+    "O erro de YAML"
+   ],
+   "chave": "Teste o glob: abra um arquivo e confira o que carregou.",
+   "fluxo": [
+    "cena-3-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Só paths decide a carga",
+    "Descoberta automática",
+    "O alcance de cada padrão"
+   ],
+   "chave": "Comece com **/ para alcançar qualquer profundidade.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Regra do time e regra pessoal",
+    "O que não usar",
+    "Orientar não é impedir"
+   ],
+   "chave": "Para impedir edição, use permissions.deny.",
+   "fluxo": []
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "cena-0-p-0": [
+  [
+   "-p (--print)",
+   "Execução não interativa",
+   ""
+  ],
+  [
+   "JSON com schema",
+   "Permite publicar comentários por código",
+   "bom"
+  ],
+  [
+   "Limites",
+   "De turnos e de gasto: param execuções que não convergem",
+   "bom"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Fonte",
+   "Arquivos de instrução do repositório",
+   ""
+  ],
+  [
+   "Trazem",
+   "Padrões de teste<br>Critérios de revisão",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Pedir cautela",
+   "Funciona pior",
+   "ruim"
+  ],
+  [
+   "Critério categórico",
+   "O que reportar e o que ignorar",
+   "bom"
+  ],
+  [
+   "Exemplos curtos",
+   "Fixam o formato e os casos ambíguos",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Muito falso positivo",
+   "Desligue a categoria",
+   "ruim"
+  ],
+  [
+   "Enquanto isso",
+   "Melhore o prompt dela",
+   ""
+  ],
+  [
+   "Ganho",
+   "Preserva a confiança no resto",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Mesma sessão",
+   "Quem escreveu não revisa bem",
+   "ruim"
+  ],
+  [
+   "Instância independente",
+   "Faz a revisão",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Muitos arquivos",
+   "Uma passada por arquivo",
+   ""
+  ],
+  [
+   "Depois",
+   "Outra de integração",
+   ""
+  ],
+  [
+   "Nova execução",
+   "Inclua os achados anteriores para não repetir comentários",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Bloqueia o merge",
+   "Chamada síncrona",
+   "bom"
+  ],
+  [
+   "Relatório noturno",
+   "Aceita a Message Batches API",
+   ""
+  ],
+  [
+   "Message Batches",
+   "Mais barata, sem garantia de prazo curto",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Modo não interativo",
+    "Saída estruturada e limites",
+    "Contexto vindo do repositório"
+   ],
+   "chave": "Em automação: -p, saída com schema e limites.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Critério categórico",
+    "Exemplos curtos",
+    "Categoria com falso positivo"
+   ],
+   "chave": "Diga o que reportar e o que ignorar.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Revisor independente",
+    "Passadas por arquivo e integração",
+    "Achados anteriores na reexecução"
+   ],
+   "chave": "Quem escreveu não é o melhor revisor do próprio trabalho.",
+   "fluxo": [
+    "cena-2-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Quando alguém está esperando",
+    "Quando pode esperar",
+    "Custo e prazo do lote"
+   ],
+   "chave": "Bloqueia o merge? Síncrono. Pode esperar? Lote.",
+   "fluxo": []
+  }
+ ]
+}

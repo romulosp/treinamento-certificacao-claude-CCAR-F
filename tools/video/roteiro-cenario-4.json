@@ -1,0 +1,135 @@
+{
+ "cena-0-p-0": [
+  [
+   "Grep",
+   "Procurar <u>dentro</u> dos arquivos",
+   ""
+  ],
+  [
+   "Glob",
+   "Procurar arquivos pelo <u>nome</u>",
+   ""
+  ],
+  [
+   "Edit",
+   "Alteração pontual por trecho único",
+   ""
+  ],
+  [
+   "Read + Write",
+   "Quando não há trecho único",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Comece",
+   "Ache os pontos de entrada",
+   "bom"
+  ],
+  [
+   "Avance",
+   "Siga as dependências",
+   "bom"
+  ],
+  [
+   "Evite",
+   "Ler tudo de uma vez",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Servidor do time",
+   "Configuração do projeto",
+   "bom"
+  ],
+  [
+   "Segredos",
+   "Por variável de ambiente",
+   "bom"
+  ],
+  [
+   "Experimento pessoal",
+   "Configuração do usuário",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Descrição pobre",
+   "O agente pode preferir uma ferramenta nativa menos capaz",
+   "ruim"
+  ],
+  [
+   "Descrição rica",
+   "Ajuda a escolher a ferramenta MCP",
+   "bom"
+  ],
+  [
+   "Catálogos como recursos",
+   "Poupam chamadas de exploração",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Investigação aberta",
+   "Plano que se adapta ao que aparece",
+   ""
+  ],
+  [
+   "Revisão previsível",
+   "Etapas fixas",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Retomar",
+   "Quando o contexto ainda vale",
+   "bom"
+  ],
+  [
+   "Começar com resumo",
+   "Quando os arquivos mudaram muito",
+   ""
+  ],
+  [
+   "Fork",
+   "Comparar caminhos a partir da mesma base",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Grep, Glob, Edit, Read e Write",
+    "Uma ferramenta para cada tarefa",
+    "Exploração incremental"
+   ],
+   "chave": "Grep busca no conteúdo; Glob busca pelo nome.",
+   "fluxo": [
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Escopo do servidor MCP",
+    "Segredos fora do arquivo",
+    "Descrições e recursos"
+   ],
+   "chave": "Time no projeto, experimento no usuário.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Plano adaptável ou etapas fixas",
+    "Retomar ou recomeçar",
+    "Quando usar fork"
+   ],
+   "chave": "A forma do trabalho decide o plano e a sessão.",
+   "fluxo": []
+  }
+ ]
+}

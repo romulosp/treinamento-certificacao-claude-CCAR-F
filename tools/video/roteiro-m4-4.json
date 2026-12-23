@@ -1,0 +1,83 @@
+{
+ "cena-0-p-0": [
+  ["Erro de schema", "JSON malformado ou tipo errado:<br>em grande parte eliminado por <u>tool use estrito</u>", "bom"],
+  ["Erro semântico: o que sobra", "Soma que não bate<br>Entrega anterior ao pedido<br>Fornecedor no campo do comprador", "ruim"],
+  ["Quem pega", "Só o <u>seu código</u>, com regras de negócio", ""]
+ ],
+ "cena-0-p-1": [
+  ["Verificador determinístico", "Pydantic<br>zod<br>Funções próprias", "bom"],
+  ["Pergunta ao mesmo modelo", "“Confira se está certo”, sem critério: mais fraco que uma conta em código", "ruim"]
+ ],
+ "cena-0-codigo": [
+  ["Soma e compara", "<pre>soma = round(sum(i[\"valor\"]\n  for i in f[\"itens\"]), 2)\nif soma != f[\"total_declarado\"]:</pre>", ""],
+  ["Acumula a mensagem", "<pre>erros.append(\n  f\"itens somam {soma}, \"\n  f\"total_declarado é ...\")\nreturn erros</pre>", ""],
+  ["Para que serve", "A mensagem de erro pode <u>orientar a correção</u> da extração", "bom"]
+ ],
+ "cena-1-p-0": [
+  ["Repetir igual", "O mesmo pedido de novo: é torcer por sorte", "ruim"],
+  ["Retry útil: três envios", "1. Documento original<br>2. Extração que falhou<br>3. Erros específicos", "bom"],
+  ["Efeito", "Corrige o ponto apontado, em vez de refazer às cegas", "bom"],
+  ["Limite", "Tentativas com teto; o restante vai para <u>revisão humana</u>", ""]
+ ],
+ "cena-1-p-1": [
+  ["Retry resolve", "Data em formato errado<br>Valor no campo trocado<br>Item esquecido que está no texto", "bom"],
+  ["Retry não resolve", "Número do contrato em anexo não enviado: insistir aumenta a chance de invenção", "ruim"],
+  ["Ação certa", "Devolver <u>null</u> e sinalizar, ou buscar o anexo", ""]
+ ],
+ "cena-1-codigo": [
+  ["O que volta ao modelo", "<pre>&lt;documento&gt;...&lt;/documento&gt;\n&lt;extracao_anterior&gt;{\"total_declarado\": 1200, \"itens\": [...]}&lt;/extracao_anterior&gt;\n&lt;erros&gt;itens somam 1080.0, total_declarado é 1200&lt;/erros&gt;</pre>", ""],
+  ["A instrução", "<pre>Corrija a extração. Se o documento não permitir resolver, mantenha os\nvalores como aparecem e marque conflict_detected = true.</pre>", "bom"]
+ ],
+ "cena-2-p-0": [
+  ["stated_total", "O que o documento diz", ""],
+  ["calculated_total", "O que os itens somam", ""],
+  ["Divergiram?", "O <u>código</u> sinaliza", "bom"],
+  ["conflict_detected", "Booleano para fontes que se contradizem, como dois endereços de entrega no mesmo pedido", ""]
+ ],
+ "cena-2-p-1": [
+  ["“Conserte o total”", "Apaga o erro real do documento", "ruim"],
+  ["Erro visível", "O documento chega ao humano como está", "bom"],
+  ["Roteamento", "A soma que decide é refeita em <u>código</u>", "bom"]
+ ],
+ "cena-2-codigo": [
+  ["Dois totais separados", "<pre>\"stated_total\": 1200.00,\n\"calculated_total\": 1080.00</pre>", ""],
+  ["Conflito e explicação", "<pre>\"conflict_detected\": true,\n\"conflict_note\":\n  \"rodapé e tabela divergem\"</pre>", "bom"]
+ ],
+ "cena-3-p-0": [
+  ["Sem estrutura", "Descartes chegam, e você só sabe que “o bot erra”", "ruim"],
+  ["Em cada achado", "<u>detected_pattern</u>: o tipo de construção que disparou o achado", ""],
+  ["Agrupar descartes (exemplo)", "80% das rejeições vêm de acesso opcional encadeado", ""],
+  ["Agir e medir", "Ajustar o critério ou acrescentar contraexemplo, e medir de novo", "bom"]
+ ],
+ "cena-3-codigo": [
+  ["O alerta", "<pre>\"arquivo\": \"api/pedidos.ts\",\n\"linha\": 88,\n\"severidade\": \"major\",\n\"problema\": \"possível acesso nulo\"</pre>", ""],
+  ["O padrão que o disparou", "<pre>\"detected_pattern\":\n  \"optional_chaining_sem_fallback\"</pre><br>Permite agrupar falsos positivos e corrigir a regra", "bom"]
+ ],
+ "cena-4-p-0": [
+  ["A pergunta que decide", "A resposta pode ser obtida <u>do que foi enviado</u>?", ""],
+  ["Sim: corrigível", "Formato errado<br>Papel trocado entre nomes<br>Linha que não existe<br>Data relativa com referência", "bom"],
+  ["O que devolver", "Material original + saída anterior + erro específico", "bom"],
+  ["Não: busque ou registre nulo", "Está em anexo, página ou sistema não recebido: buscar a fonte, ou nulo com o motivo", "ruim"]
+ ],
+ "cena-4-p-1": [
+  ["Retry fraco", "Pedido igual<br>Só “está errado”<br>Erro sem o material original", "ruim"],
+  ["Não criam a informação", "Trocar de modelo<br>Mais ênfase<br>Zero, estimativa ou dado parecido<br>Renomear o campo", "ruim"]
+ ],
+ "cena-4-p-2": [
+  ["Limite esgotado", "O caso segue para uma pessoa", ""],
+  ["O que vai junto", "Documento<br>Extração<br>Erros pendentes", "bom"],
+  ["Não faça", "Gravar como válido<br>Afrouxar a regra<br>Repetir sem fim<br>Descartar o lote todo", "ruim"]
+ ],
+ "cena-4-p-3": [
+  ["Contradição", "Não escolher em silêncio: guardar os dois valores e marcar o conflito", "bom"],
+  ["Não mostra a causa", "Contar achados<br>Nota geral<br>Justificativas longas em prosa", "ruim"],
+  ["Campo padronizado", "Curto, como <u>detected_pattern</u>: pode ser agrupado e medido", "bom"]
+ ],
+ "cenas": [
+  {"pontos": ["Erro de schema e erro semântico", "Validar com código determinístico", "Um validador de soma"], "chave": "Schema estrito cuida da forma; o significado é o seu código que valida.", "fluxo": []},
+  {"pontos": ["O que enviar num retry", "O que o retry resolve e o que não", "O formato do pedido de correção"], "chave": "Retry informado corrige o que está na fonte; não cria o que falta.", "fluxo": ["cena-1-p-0"]},
+  {"pontos": ["Total declarado e total calculado", "Por que não consertar o total", "O conflito registrado no resultado"], "chave": "Exponha a divergência no schema em vez de escondê-la.", "fluxo": []},
+  {"pontos": ["Quando só se sabe que “o bot erra”", "O campo detected_pattern", "Agrupar, ajustar e medir"], "chave": "Registre o padrão que disparou cada achado para analisar os descartes.", "fluxo": ["cena-3-p-0"]},
+  {"pontos": ["Corrigível ou não corrigível", "O que torna um retry fraco", "O que fazer no limite de tentativas"], "chave": "Só tente de novo se a resposta está no que foi enviado.", "fluxo": []}
+ ]
+}

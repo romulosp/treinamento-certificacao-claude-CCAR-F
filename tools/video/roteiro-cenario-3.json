@@ -1,0 +1,173 @@
+{
+ "cena-0-p-0": [
+  [
+   "Sintoma",
+   "Relatório incompleto",
+   "ruim"
+  ],
+  [
+   "Subagentes",
+   "Fizeram bem a sua parte",
+   "bom"
+  ],
+  [
+   "Suspeita",
+   "Decomposição estreita no coordenador",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Escolhe",
+   "Quem chamar, conforme a pergunta",
+   ""
+  ],
+  [
+   "Divide",
+   "O escopo, sem sobreposição",
+   ""
+  ],
+  [
+   "Sintetiza",
+   "E procura lacunas",
+   ""
+  ],
+  [
+   "Delega de novo",
+   "Quando há lacunas",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Não herda",
+   "A conversa do coordenador",
+   "ruim"
+  ],
+  [
+   "Vai no prompt",
+   "Os achados",
+   "bom"
+  ],
+  [
+   "Separados",
+   "Conteúdo de um lado, metadados de outro",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Condição",
+   "Subtarefas independentes",
+   ""
+  ],
+  [
+   "Disparo",
+   "Juntas, na mesma resposta",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Falha estruturada",
+   "Tipo<br>O que foi tentado<br>Resultados parciais<br>Alternativas",
+   "bom"
+  ],
+  [
+   "Vazio",
+   "Busca que funcionou e nada achou <u>não é erro</u>",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Regra",
+   "Só as ferramentas do seu papel",
+   "bom"
+  ],
+  [
+   "Exceção",
+   "Estreita, quando a necessidade é frequente",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Fonte",
+   "De onde veio",
+   ""
+  ],
+  [
+   "Trecho",
+   "O que sustenta",
+   ""
+  ],
+  [
+   "Data",
+   "De quando é",
+   ""
+  ],
+  [
+   "Até o fim",
+   "Segue com a afirmação até o relatório final",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Consenso",
+   "Separado das divergências",
+   "bom"
+  ],
+  [
+   "Divergência",
+   "As duas versões, com a origem",
+   ""
+  ],
+  [
+   "Lacunas",
+   "Cobertura que faltou, declarada",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Relatório incompleto",
+    "O papel do coordenador",
+    "Voltar a delegar"
+   ],
+   "chave": "A cobertura do relatório é decidida pelo coordenador.",
+   "fluxo": [
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Subagente não herda a conversa",
+    "Conteúdo e metadados",
+    "Disparo em paralelo"
+   ],
+   "chave": "O que o subagente precisa saber vai no prompt.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Falha estruturada",
+    "Vazio não é erro",
+    "Ferramentas por papel"
+   ],
+   "chave": "Informe a falha com contexto e limite as ferramentas.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Fonte, trecho e data",
+    "Fontes que discordam",
+    "Lacunas declaradas"
+   ],
+   "chave": "Nenhuma afirmação sem origem até o relatório final.",
+   "fluxo": []
+  }
+ ]
+}

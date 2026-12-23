@@ -1,0 +1,396 @@
+{
+ "cena-0-p-0": [
+  [
+   "Usuário",
+   "~/.claude/CLAUDE.md<br>Todos os seus projetos<br><u>Fora do git</u>",
+   ""
+  ],
+  [
+   "Projeto",
+   "CLAUDE.md na raiz ou .claude/CLAUDE.md<br>Versionado: <u>o time todo</u> recebe",
+   "bom"
+  ],
+  [
+   "Diretório",
+   "CLAUDE.md em subpasta<br>Entra ao trabalhar com arquivos dali",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Soma",
+   "Usuário + projeto + diretório<br>Um <u>não apaga</u> o outro",
+   ""
+  ],
+  [
+   "Outros arquivos",
+   "CLAUDE.local.md: pessoal, no .gitignore<br>Gerenciado: da organização",
+   ""
+  ],
+  [
+   "Contradição",
+   "“Use tabs” em um e “use espaços” em outro: qualquer um pode vencer",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Você",
+   "<pre>~/.claude/CLAUDE.md</pre>",
+   ""
+  ],
+  [
+   "Time (git)",
+   "<pre>repo/CLAUDE.md</pre>",
+   "bom"
+  ],
+  [
+   "Ao mexer em billing/",
+   "<pre>repo/billing/CLAUDE.md</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Sintoma",
+   "Dev antigo: segue a convenção<br>Colega novo: não segue",
+   "ruim"
+  ],
+  [
+   "Causa provável",
+   "A regra está em ~/.claude/CLAUDE.md de quem a escreveu",
+   ""
+  ],
+  [
+   "Correção",
+   "Mover para o CLAUDE.md do projeto e fazer commit",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "/memory",
+   "Lista e abre os arquivos de memória de usuário e projeto",
+   ""
+  ],
+  [
+   "/context",
+   "Mostra o que <u>de fato entrou</u> na sessão",
+   ""
+  ],
+  [
+   "Suspeite primeiro",
+   "Sessões que se comportam diferente: compare os arquivos carregados",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Importar",
+   "@caminho<br>Relativo ao arquivo que importa",
+   ""
+  ],
+  [
+   "Cadeia",
+   "CLAUDE.md → A → B → C → D<br>Até <u>quatro saltos</u>",
+   ""
+  ],
+  [
+   "Monorepo",
+   "Cada pacote importa só os padrões que se aplicam a ele",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Ganho",
+   "Organização: um padrão por arquivo, reaproveitado",
+   "bom"
+  ],
+  [
+   "Não ganha",
+   "Contexto: o conteúdo importado <u>entra junto</u> na carga",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "repo/packages/api/CLAUDE.md",
+   "<pre>@../../docs/padroes/http.md\n@../../docs/padroes/seguranca.md</pre>",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Antes",
+   "Um CLAUDE.md com centenas de linhas",
+   "ruim"
+  ],
+  [
+   "Depois",
+   ".claude/rules/<br>testing.md<br>api-conventions.md<br>deployment.md",
+   "bom"
+  ],
+  [
+   "Sem paths",
+   "Carrega <u>sempre</u>",
+   ""
+  ],
+  [
+   "Com paths",
+   "Carrega só com arquivo correspondente (3.3)",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Meta por arquivo",
+   "Menos de cerca de <u>200 linhas</u> em cada CLAUDE.md",
+   "bom"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Estrutura",
+   "<pre>.claude/\n  CLAUDE.md\n  rules/\n    testing.md\n    api-conventions.md\n    deployment.md</pre>",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Preferência",
+   "CLAUDE.md<br>O modelo tenta seguir, <u>sem garantia</u>",
+   ""
+  ],
+  [
+   "Proibição",
+   "permissions.deny em settings.json<br>Aplicada pelo cliente",
+   "ruim"
+  ],
+  [
+   "Ação obrigatória",
+   "Hook<br>Ex.: formatar após editar",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Regra de Bash",
+   "Casa o <u>texto</u> do comando: não é barreira absoluta",
+   "ruim"
+  ],
+  [
+   "Para reforçar",
+   "Hook que inspeciona a chamada<br>Sandbox",
+   "bom"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Proíbe",
+   "<pre>\"deny\": [\n  \"Read(./.env)\",\n  \"Edit(./migrations/**)\",\n  \"Bash(git push *)\"\n]</pre>",
+   "ruim"
+  ],
+  [
+   "Executa",
+   "<pre>\"PostToolUse\": [{\n  \"matcher\": \"Edit|Write\",\n  \"hooks\": [{\n    \"type\": \"command\",\n    \"command\":\n      \"./scripts/format.sh\"\n  }]\n}]</pre>",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "settings.json",
+   "No repositório, compartilhado com o time",
+   "bom"
+  ],
+  [
+   "settings.local.json",
+   "Sua variação pessoal",
+   ""
+  ],
+  [
+   "deny",
+   "Bloqueia a ação",
+   "ruim"
+  ],
+  [
+   "allow",
+   "Só dispensa a confirmação. Não faz acontecer nem ensina convenção",
+   ""
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Hook",
+   "O Claude Code executa no evento, sem depender da memória do modelo",
+   "bom"
+  ],
+  [
+   "Quando e onde",
+   "PostToolUse: depois da ferramenta<br>matcher: Edit e Write",
+   ""
+  ],
+  [
+   "Comando ou skill",
+   "Alguém precisa <u>lembrar</u> de chamar",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Read em deny",
+   "Vale para as ferramentas de arquivo, inclusive edição no mesmo caminho",
+   "bom"
+  ],
+  [
+   ".env sem regra",
+   "Ser arquivo oculto <u>não protege</u>",
+   "ruim"
+  ],
+  [
+   "Texto em CLAUDE.md ou rules/",
+   "Explicar o risco é contexto, não bloqueio",
+   "ruim"
+  ],
+  [
+   "MAIÚSCULAS",
+   "“NUNCA LEIA O .env” continua sendo só um pedido",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-3": [
+  [
+   "Não vai para arquivo versionado",
+   "“Responda-me sempre em tópicos”<br>Todo colega receberia",
+   "ruim"
+  ],
+  [
+   "Arquivos compartilhados",
+   "settings.json<br>CLAUDE.md<br>.claude/rules/",
+   ""
+  ]
+ ],
+ "cena-6-p-0": [
+  [
+   "/compact",
+   "Resume a conversa. <u>Não traz</u> arquivos de outra máquina",
+   ""
+  ],
+  [
+   "Quem criou o repo",
+   "Não importa. Importa <u>onde</u> o arquivo está",
+   ""
+  ],
+  [
+   "Arquivo longo",
+   "Carrega inteiro, mas a aderência tende a cair",
+   "ruim"
+  ],
+  [
+   "Janela maior",
+   "Mais espaço. Conflito e texto irrelevante continuam",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-1": [
+  [
+   "Arquivo pessoal",
+   "Não existe na máquina do colega nem no executor de CI",
+   "ruim"
+  ],
+  [
+   "Copiar à mão",
+   "Gera versões divergentes",
+   "ruim"
+  ],
+  [
+   "/memory",
+   "Mostra e abre arquivos locais. Não sincroniza",
+   ""
+  ]
+ ],
+ "cena-6-p-2": [
+  [
+   "Memória automática",
+   "Notas que o Claude grava a partir das suas correções",
+   ""
+  ],
+  [
+   "Alcance",
+   "Fica na sua pasta de usuário. <u>Não vai</u> pelo git",
+   "ruim"
+  ],
+  [
+   "Padrão de equipe",
+   "Escreva no CLAUDE.md do projeto",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Usuário, projeto e diretório",
+    "Os arquivos se somam",
+    "O risco da contradição"
+   ],
+   "chave": "O lugar do arquivo decide quem recebe a instrução.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "A regra que o novato não recebe",
+    "Mover para o projeto",
+    "Diagnosticar com /memory e /context"
+   ],
+   "chave": "Padrão de time vai no CLAUDE.md do projeto, com commit.",
+   "fluxo": [
+    "cena-1-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Puxar arquivos com @caminho",
+    "Cada pacote importa o seu",
+    "O custo que não muda"
+   ],
+   "chave": "@import organiza, mas não economiza contexto.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O arquivo gigante",
+    "Um assunto por regra",
+    "Tamanho recomendado"
+   ],
+   "chave": "Quebre por assunto em .claude/rules/.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Três tipos de requisito",
+    "O limite das regras de Bash",
+    "Configuração de exemplo"
+   ],
+   "chave": "Preferência: CLAUDE.md. Proibição: permissions. Obrigação: hook.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "deny bloqueia, allow só autoriza",
+    "Hooks não dependem de lembrança",
+    "O que é contexto e o que é bloqueio"
+   ],
+   "chave": "Texto orienta. Quem bloqueia é o deny; quem executa é o hook.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que não conserta instruções",
+    "Arquivo pessoal não se espalha",
+    "Memória automática é local"
+   ],
+   "chave": "Para valer para todos, a instrução precisa estar no repositório.",
+   "fluxo": []
+  }
+ ]
+}

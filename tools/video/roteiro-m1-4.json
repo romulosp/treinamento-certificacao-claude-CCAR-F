@@ -1,0 +1,293 @@
+{
+ "cena-0-p-0": [
+  [
+   "Instrução no system prompt",
+   "Aumenta a chance da ordem certa: <u>probabilística</u>",
+   ""
+  ],
+  [
+   "Pré-requisito no código",
+   "Torna o passo errado impossível: <u>determinístico</u>",
+   "bom"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "A pergunta",
+   "E se falhar uma vez em mil?",
+   ""
+  ],
+  [
+   "Imponha por código",
+   "Dinheiro, segurança, privacidade ou obrigação legal",
+   "bom"
+  ],
+  [
+   "O prompt basta",
+   "Preferência de estilo ou ordem recomendável",
+   ""
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Ainda é orientação",
+   "Descrição da ferramenta<br>Exemplos few-shot<br>Mensagens repetidas<br>Arquivo de regras",
+   "ruim"
+  ],
+  [
+   "Não é leitura",
+   "O system prompt vai em cada requisição e o modelo entende",
+   ""
+  ],
+  [
+   "O problema",
+   "Entender não garante cumprir todas as vezes",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Onde vive",
+   "Fora do modelo",
+   ""
+  ],
+  [
+   "O que faz",
+   "Verifica o estado da sessão antes de executar a ferramenta",
+   ""
+  ],
+  [
+   "Se faltar",
+   "Devolve erro explicativo para o agente se corrigir",
+   "bom"
+  ],
+  [
+   "Implementação",
+   "Hook PreToolUse ou a camada que executa a ferramenta",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Fonte do estado",
+   "Resultados reais de ferramentas",
+   "bom"
+  ],
+  [
+   "Nunca",
+   "O que o modelo afirma",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Autodeclaração",
+   "Campo preenchido pelo modelo: “requisito cumprido”",
+   "ruim"
+  ],
+  [
+   "Segundo caminho",
+   "Outra ferramenta com o mesmo efeito, sem verificação",
+   "ruim"
+  ],
+  [
+   "Gate completo",
+   "Cobre todas as ferramentas capazes do mesmo efeito",
+   "bom"
+  ]
+ ],
+ "cena-1-p-3": [
+  [
+   "Conteúdo específico",
+   "O registro aponta para aquela versão",
+   ""
+  ],
+  [
+   "Como",
+   "Identificador calculado a partir do conteúdo",
+   ""
+  ],
+  [
+   "Conteúdo mudou",
+   "O registro antigo não vale: verifique de novo",
+   "ruim"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Gate antes do crédito",
+   "<pre>def emitir_credito(sessao, args):\n    if args[\"conta_id\"] not in sessao.contratos_conferidos:\n        return {\"is_error\": True,\n                \"content\": \"Confira o contrato desta conta \"\n                           \"antes do crédito.\"}\n    return billing.creditar(**args)</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Mensagem do cliente",
+   "Cobrança duplicada<br>Mudança de endereço<br>Dúvida de garantia",
+   ""
+  ],
+  [
+   "Listar",
+   "Cada item, explicitamente",
+   ""
+  ],
+  [
+   "Investigar",
+   "Em paralelo o independente, reaproveitando cliente e conta",
+   ""
+  ],
+  [
+   "Responder",
+   "De forma unificada, com o estado de cada item",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Sem decompor",
+   "Resolve o primeiro item e esquece os demais",
+   "ruim"
+  ],
+  [
+   "Há dependência",
+   "Reembolso que muda conforme a troca: não vai em paralelo",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "O humano",
+   "Não lê a conversa: o resumo se sustenta sozinho",
+   ""
+  ],
+  [
+   "Quem e o quê",
+   "Cliente, pedido, causa apurada e valores",
+   ""
+  ],
+  [
+   "Andamento",
+   "O que já foi feito",
+   ""
+  ],
+  [
+   "Decisão",
+   "Ação recomendada e por que escalou",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Causa com evidências",
+   "O humano pode discordar com fundamento",
+   "bom"
+  ],
+  [
+   "Transcrição bruta",
+   "Obriga a garimpar",
+   "ruim"
+  ],
+  [
+   "Só o ID da sessão",
+   "Não ajuda quem não tem acesso à conversa",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Handoff que se sustenta sozinho",
+   "<pre>{\n  \"cliente_id\": \"C-2291\",\n  \"causa_raiz\": \"cobrança duplicada por reenvio do gateway\",\n  \"valor\": 340.00,\n  \"ja_feito\": [\"identidade verificada\", \"duplicidade confirmada\"],\n  \"acao_recomendada\": \"estornar a segunda cobrança\",\n  \"motivo_escalonamento\": \"valor acima da alçada do agente\"\n}</pre>",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Prompt",
+   "Flexível e barato; falha às vezes",
+   ""
+  ],
+  [
+   "Gate ou hook",
+   "Garantido no que inspeciona; exige código, testes e saída para o caso legítimo",
+   ""
+  ],
+  [
+   "Sem rota alternativa",
+   "Troca um erro por um beco sem saída",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Bloqueio repetido",
+   "Explique o pré-requisito que falta e como cumpri-lo",
+   "bom"
+  ],
+  [
+   "Fingir sucesso",
+   "Engana agente e cliente",
+   "ruim"
+  ],
+  [
+   "Desligar o gate",
+   "Desfaz a garantia sob pressão",
+   "ruim"
+  ],
+  [
+   "Ignorar a chamada",
+   "tool_use sem resultado quebra o loop",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Probabilística ou determinística",
+    "A pergunta que decide",
+    "Onde o prompt não garante"
+   ],
+   "chave": "Se não pode falhar nem uma vez em mil, imponha por código.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O gate fora do modelo",
+    "De onde vem o estado",
+    "Cobrir todos os caminhos"
+   ],
+   "chave": "O gate confia em resultados de ferramentas, não no modelo.",
+   "fluxo": [
+    "cena-1-p-3"
+   ]
+  },
+  {
+   "pontos": [
+    "Listar cada item do pedido",
+    "Paralelizar o independente",
+    "Responder de forma unificada"
+   ],
+   "chave": "Decomponha o pedido para nenhum item ser esquecido.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Resumo autossuficiente",
+    "Causa com evidências",
+    "Exemplo de handoff"
+   ],
+   "chave": "O humano não lê a conversa: o resumo precisa bastar.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O custo de cada mecanismo",
+    "Sempre dar uma saída",
+    "Como reagir ao bloqueio"
+   ],
+   "chave": "Gate precisa de rota alternativa para o caso legítimo.",
+   "fluxo": []
+  }
+ ]
+}

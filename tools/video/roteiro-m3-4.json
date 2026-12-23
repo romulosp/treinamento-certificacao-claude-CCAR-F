@@ -1,0 +1,358 @@
+{
+ "cena-0-p-0": [
+  [
+   "Investiga",
+   "Lê e busca, descobre dependências",
+   ""
+  ],
+  [
+   "Propõe",
+   "Um plano, comparando abordagens",
+   ""
+  ],
+  [
+   "Você aprova",
+   "Só depois os fontes são editados",
+   "bom"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Na sessão",
+   "Shift+Tab",
+   ""
+  ],
+  [
+   "No pedido",
+   "/plan antes do texto",
+   ""
+  ],
+  [
+   "Ao iniciar",
+   "Com a flag",
+   ""
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Iniciar já em plan mode",
+   "<pre>claude --permission-mode plan</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Separar um serviço",
+   "Muitos arquivos, decisão de arquitetura",
+   ""
+  ],
+  [
+   "Migrar uma biblioteca",
+   "Usada em dezenas de arquivos",
+   ""
+  ],
+  [
+   "Fila ou webhook?",
+   "Impactos de infraestrutura diferentes",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Enunciado",
+   "“Migre a autenticação de todos os serviços”",
+   ""
+  ],
+  [
+   "Esperar",
+   "Começar editando até aparecer algo difícil",
+   "ruim"
+  ],
+  [
+   "Planejar já",
+   "A complexidade está no pedido",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Bug",
+   "Stack trace aponta a linha",
+   "bom"
+  ],
+  [
+   "Validação",
+   "Adicionar uma validação de data",
+   "bom"
+  ],
+  [
+   "Mensagem",
+   "Ajustar um texto",
+   "bom"
+  ],
+  [
+   "Planejar isso",
+   "Gasta tempo e não muda o resultado",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Pergunte",
+   "Consigo descrever o diff em uma frase?",
+   ""
+  ],
+  [
+   "Sim",
+   "Execute direto",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Descoberta",
+   "Muita leitura enche a janela",
+   "ruim"
+  ],
+  [
+   "Explore",
+   "Somente leitura, no contexto dele",
+   ""
+  ],
+  [
+   "Retorno",
+   "Um resumo. A janela fica para as próximas fases",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Plan mode",
+   "Mapear e decidir",
+   ""
+  ],
+  [
+   "Aprovação",
+   "Você confere o plano",
+   ""
+  ],
+  [
+   "Execução",
+   "Seguir o plano, testando a cada passo",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Em etapas",
+   "Cada uma verificável",
+   ""
+  ],
+  [
+   "Em arquivo",
+   "O plano fica salvo",
+   ""
+  ],
+  [
+   "Contexto novo",
+   "O plano continua disponível",
+   "bom"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "1. Pedir o plano",
+   "<pre>/plan migre o cliente HTTP\nantigo para o novo; liste\narquivos, riscos e ordem</pre>",
+   ""
+  ],
+  [
+   "2. Aprovar",
+   "<pre>(aprovar)</pre>",
+   ""
+  ],
+  [
+   "3. Executar uma etapa",
+   "<pre>Execute a etapa 1 e rode os\ntestes antes de seguir.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Sinal mais forte",
+   "Há <u>decisão em aberto</u>",
+   ""
+  ],
+  [
+   "Muitos arquivos + escolhas",
+   "Planeje",
+   ""
+  ],
+  [
+   "Muitos arquivos, repetitivo",
+   "Com exemplo aplicado e testes: execute, apontando o exemplo",
+   "bom"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Multi-tenancy",
+   "Como isolar os dados de vários clientes na mesma aplicação?",
+   ""
+  ],
+  [
+   "Webhook",
+   "O outro sistema avisa quando algo acontece",
+   ""
+  ],
+  [
+   "Polling",
+   "O seu sistema pergunta de tempos em tempos",
+   ""
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Codemod",
+   "Troca a sintaxe; diferença de comportamento passa, até pelo compilador",
+   "ruim"
+  ],
+  [
+   "Editar primeiro",
+   "As descobertas chegam depois",
+   "ruim"
+  ],
+  [
+   "Fazer todas as opções",
+   "Trabalho repetido só para comparar",
+   "ruim"
+  ],
+  [
+   "Sessões paralelas",
+   "Cada uma decide por si: incoerência",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-3": [
+  [
+   "Tarefa localizada",
+   "Execute",
+   "bom"
+  ],
+  [
+   "Dispensa",
+   "Entrevista<br>Exploração ampla<br>Sessão só para planejar",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-0": [
+  [
+   "Libera a janela",
+   "Delegar a leitura volumosa ao Explore, que não edita",
+   "bom"
+  ],
+  [
+   "Não libera",
+   "Pedir para esquecer<br>Dividir ou reordenar a saída<br>Mais turnos",
+   "ruim"
+  ],
+  [
+   "Skill com fork",
+   "Não melhora uma mudança simples",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-1": [
+  [
+   "Plano aprovado",
+   "Saia do plan mode e execute, conferindo cada etapa",
+   "bom"
+  ],
+  [
+   "Joga decisões fora",
+   "Replanejar, reexplorar, descartar ou abrir sessão sem o plano",
+   "ruim"
+  ],
+  [
+   "/clear",
+   "<u>Salve o plano</u> em arquivo antes: a conversa se apaga",
+   ""
+  ],
+  [
+   "Meta no CLAUDE.md",
+   "Não substitui escolher o desenho",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Ler e propor sem editar",
+    "Para que serve",
+    "Três formas de entrar"
+   ],
+   "chave": "Em plan mode nada é editado até a sua aprovação.",
+   "fluxo": [
+    "cena-0-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Muitos arquivos e abordagens",
+    "Decisões de arquitetura",
+    "Planejar desde o início"
+   ],
+   "chave": "Complexidade no enunciado já pede plano.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Escopo claro e conhecido",
+    "Quando planejar não muda nada",
+    "Um critério prático"
+   ],
+   "chave": "Diff descrito em uma frase: execute.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Descoberta gera muita leitura",
+    "Subagente somente leitura",
+    "Só o resumo volta"
+   ],
+   "chave": "O Explore preserva a janela para as fases seguintes.",
+   "fluxo": [
+    "cena-3-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Mapear, aprovar, executar",
+    "Etapas verificáveis",
+    "Plano salvo em arquivo"
+   ],
+   "chave": "Planeje para decidir; execute seguindo o plano e testando.",
+   "fluxo": [
+    "cena-4-p-0",
+    "cena-4-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Decisão em aberto",
+    "Exemplos de decisão",
+    "Atalhos que saem caro"
+   ],
+   "chave": "O que pede plano é a decisão, não a quantidade de arquivos.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Poupar contexto na descoberta",
+    "Executar o plano aprovado",
+    "Cuidado com o /clear"
+   ],
+   "chave": "O arquivo do plano sobrevive; a conversa não.",
+   "fluxo": []
+  }
+ ]
+}

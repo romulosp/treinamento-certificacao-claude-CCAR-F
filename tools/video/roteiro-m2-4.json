@@ -1,0 +1,296 @@
+{
+ "cena-0-p-0": [
+  [
+   "Do time",
+   ".mcp.json na raiz, versionado: quem clona recebe",
+   "bom"
+  ],
+  [
+   "Pessoal ou experimental",
+   "~/.claude.json, em todos os seus projetos",
+   ""
+  ],
+  [
+   "Aprovação",
+   "Sessão interativa pede antes de usar servidor de projeto",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Registra",
+   "Arquivo de configuração<br>ou claude mcp add",
+   "bom"
+  ],
+  [
+   "Não conecta",
+   "Endereço do servidor escrito no CLAUDE.md",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Time",
+   "<pre>claude mcp add --transport http jira\n  --scope project\n  https://mcp.exemplo.com/jira</pre>",
+   ""
+  ],
+  [
+   "Só você",
+   "<pre>claude mcp add --transport stdio rascunho\n  --scope user\n  -- node ~/mcp/rascunho.js</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Expansão",
+   "<pre>${VAR}\n${VAR:-padrão}</pre>",
+   "bom"
+  ],
+  [
+   "Onde vale",
+   "command, args, env, url e headers",
+   ""
+  ],
+  [
+   "Quem fornece",
+   "O arquivo cita o nome; pessoa e CI dão o valor",
+   "bom"
+  ],
+  [
+   "Token colado",
+   "Vazamento, mesmo em repositório privado",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "base64",
+   "Qualquer pessoa decodifica",
+   "ruim"
+  ],
+  [
+   "CLAUDE.md",
+   "É versionado junto com o projeto",
+   "ruim"
+  ],
+  [
+   "Prompt",
+   "Entra no contexto e pode aparecer em registros",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Sem valor nem padrão",
+   "Carrega, avisa e usa o texto sem expandir: a conexão falha",
+   "ruim"
+  ],
+  [
+   "Correção",
+   "<pre>Defina no pipeline\nou ${VAR:-valor}</pre>",
+   "bom"
+  ],
+  [
+   "Nome do arquivo",
+   "Só .mcp.json é lido; cópia com outro nome, não",
+   ""
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "URL",
+   "<pre>\"url\": \"${GITHUB_MCP_URL:-\nhttps://api.githubcopilot.com/mcp/}\"</pre>",
+   ""
+  ],
+  [
+   "Cabeçalho",
+   "<pre>\"Authorization\":\n\"Bearer ${GITHUB_TOKEN}\"</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Na conexão",
+   "Ferramentas de todos os servidores são descobertas juntas",
+   ""
+  ],
+  [
+   "Ganho",
+   "Composição: ler o ticket e consultar o banco",
+   "bom"
+  ],
+  [
+   "Custo",
+   "Concorrência entre ferramentas parecidas",
+   "ruim"
+  ],
+  [
+   "Regra",
+   "Configure só o que o projeto usa",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Sintoma",
+   "Insiste no Grep, apesar da busca semântica no MCP",
+   "ruim"
+  ],
+  [
+   "Causa provável",
+   "Description fraca",
+   ""
+  ],
+  [
+   "Correção",
+   "O que devolve a mais<br>Quando preferir<br>Exemplos",
+   "bom"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "search_code: o que faz",
+   "<pre>Busca referências por símbolo\nem todos os repositórios,\nresolvendo aliases e re-exports.</pre>",
+   ""
+  ],
+  [
+   "Retorno",
+   "<pre>Arquivo, linha\ne quem chama.</pre>",
+   ""
+  ],
+  [
+   "Quando preferir o outro",
+   "<pre>Busca textual apenas para\nstrings literais no\nrepositório atual.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Sem mapa",
+   "Chamadas só para descobrir o que existe",
+   "ruim"
+  ],
+  [
+   "Resources",
+   "Resumo de issues<br>Árvore de documentação<br>Schema do banco",
+   "bom"
+  ],
+  [
+   "Divisão",
+   "Resource traz o mapa; ferramenta faz a ação",
+   ""
+  ],
+  [
+   "No Claude Code",
+   "@servidor:protocolo://caminho",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Resource é",
+   "Conteúdo para contexto",
+   "bom"
+  ],
+  [
+   "Não use para",
+   "Operações com efeito",
+   "ruim"
+  ],
+  [
+   "Não publique",
+   "Catálogo gigante que ocupa a janela",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Schema do banco",
+   "<pre>@db:schema://vendas</pre>",
+   ""
+  ],
+  [
+   "Documentação",
+   "<pre>@docs:file://api/pedidos</pre>",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Padrão: adote",
+   "Jira, GitHub, Slack: servidor existente e mantido",
+   "bom"
+  ],
+  [
+   "Avalie",
+   "Origem e permissões: roda com seus dados",
+   ""
+  ],
+  [
+   "Construa",
+   "Fluxo do time, como publicar no seu portal de releases",
+   ""
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Compatível",
+   "Claude Code e Agent SDK, sem reescrever",
+   "bom"
+  ],
+  [
+   "Não justifica",
+   "Servidor que só repete Read e Grep",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Escopo de projeto e de usuário",
+    "O que registra um servidor",
+    "Os dois comandos"
+   ],
+   "chave": "Do time: .mcp.json. Só seu: escopo de usuário.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Variáveis de ambiente",
+    "Onde não pôr segredo",
+    "Variável ausente"
+   ],
+   "chave": "O arquivo versionado cita o nome, nunca o valor.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Ferramentas juntas",
+    "Quando o Grep vence o MCP",
+    "Description que orienta"
+   ],
+   "chave": "Description forte mostra quando preferir a ferramenta.",
+   "fluxo": [
+    "cena-2-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "O agente sem mapa",
+    "Resources como catálogo",
+    "Limites dos resources"
+   ],
+   "chave": "Resource é o mapa; ferramenta é a ação.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Adotar o padrão",
+    "Construir o específico",
+    "Compatibilidade MCP"
+   ],
+   "chave": "Construa só o que é específico do time.",
+   "fluxo": []
+  }
+ ]
+}

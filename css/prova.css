@@ -1,0 +1,132 @@
+/* Prova cronometrada e resultado (adaptado do treinamento-qa, MIT). */
+.previa-prova { max-width:660px;margin:4vh auto;justify-items:start }
+.previa-prova > * { margin:0 }
+.previa-prova label { cursor:pointer }
+.prova-topo { margin-bottom:24px;gap:15px;padding:16px 20px }
+.prova-topo h1 { font-size:1.05rem;line-height:1.5;margin:0 auto 0 0;letter-spacing:-.022em }
+.prova-topo .botao,.prova-cartao .botao { font-size:.8125rem }
+.prova-progresso,.prova-tempo { background:var(--sutil);border:1px solid var(--linha);border-radius:24px;
+ color:var(--texto-suave);font-size:.75rem;padding:5px 12px }
+.prova-progresso .barra { height:3px;margin-top:3px }
+.prova-tempo { display:inline-flex;align-items:center;gap:6px }
+.prova-tempo .relogio { font-size:inherit;font-weight:500 }
+.prova-tempo .relogio[data-urgente="true"] { color:var(--vermelho) }
+.prova-layout { display:grid;grid-template-columns:minmax(0,2.2fr) minmax(368px,1fr);grid-template-rows:auto 1fr;gap:18px 24px }
+.prova-cartao { grid-row:1/3;grid-column:1;display:flex;flex-direction:column;padding:0;min-height:min(56vh,580px) }
+.prova-cab,.prova-rod { padding:16px 20px }
+.prova-cab { border-bottom:1px solid var(--linha) }
+.prova-cab h2 { margin:0 }
+.prova-cab h2:focus { outline:0 }
+.prova { flex:1;padding:24px 20px }
+.prova-rod { border-top:1px solid var(--linha) }
+.prova-rod .sinalizar,.prova-cartao .sinalizar[aria-pressed="true"] { color:var(--ambar);border-color:var(--ambar) }
+.prova-cartao .sinalizar[aria-pressed="true"] { background:color-mix(in srgb,var(--ambar) 12%,transparent) }
+.prova-rod > :last-child { margin-left:auto }
+.atalhos-prova { margin-left:auto;font-size:.75rem }
+.atalhos-prova kbd { display:inline-block;background:var(--sutil);color:var(--texto-suave);padding:0 4px;
+ border:1px solid var(--linha);border-radius:4px }
+.prova-status,.prova-matriz { padding:18px;grid-column:2 }
+.prova-layout .matriz-abrir { display:none }
+.prova-status h2,.prova-matriz h2 { margin:0;font-size:1rem }
+.prova-status h2::before { content:'';display:inline-block;border-radius:50%;width:9px;height:9px;background:var(--muted);margin-right:9px }
+.prova-metricas { display:flex;align-items:flex-start;justify-content:space-between;gap:7px;font-size:.75rem;margin-top:17px }
+.prova-metricas strong { display:block;font-size:1.35rem;line-height:1.4 }
+.qtd-respondidas { color:var(--verde) }
+.qtd-revisar { color:var(--ambar) }
+.qtd-minimo { color:var(--acento) }
+.prova-matriz { align-self:start }
+.prova-matriz .linha>.mono { margin-left:auto;font-size:.8rem }
+.prova-ajuda { display:grid;place-items:center;font:500 .8125rem var(--mono);border-radius:50%;width:24px;height:24px;
+ color:var(--texto-suave);border:1px solid var(--borda) }
+.matriz-filtros { gap:4px;margin:10px 0 }
+.matriz-filtro { font-size:.8rem;color:var(--muted);padding:6px 9px;border-radius:6px }
+.matriz-filtro[aria-pressed="true"] { color:var(--acento);background:var(--sutil);font-weight:650 }
+@media (hover:hover) and (pointer:fine){.matriz-filtro:hover,.prova-ajuda:hover { background:var(--hover) }}
+.matriz-grade { display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px }
+.matriz-item { border-radius:7px;position:relative;background:var(--sutil);border:1px solid var(--borda);
+ color:var(--texto-suave);min-height:37px;font-size:.875rem;font-weight:500 }
+.matriz-item.feita { background:color-mix(in srgb,var(--verde) 12%,transparent);color:var(--verde);
+ border-color:color-mix(in srgb,var(--verde) 55%,transparent) }
+.matriz-item.feita::after { content:'✓';position:absolute;bottom:0;left:2px;font:700 10px/1 var(--mono) }
+.matriz-item[aria-current="step"] { color:var(--acao-texto);background:var(--acao);border-color:var(--texto);font-weight:700 }
+.matriz-item.marcada::before { content:'';position:absolute;top:0;right:0;border:5px solid transparent;border-right-color:var(--ambar);
+ border-top-color:var(--ambar);border-radius:0 6px 0 0 }
+@media (hover:hover) and (pointer:fine){.matriz-item:hover { border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) }}
+.matriz-legenda { font-size:.728rem;gap:7px;color:var(--texto-suave);justify-content:space-between;margin-top:15px }
+.matriz-legenda>span::before { display:inline-block;content:'';width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:5px }
+.matriz-legenda>.leg-respondida::before { background:var(--verde) }
+.matriz-legenda>.leg-atual::before { background:var(--acento) }
+.matriz-legenda>.leg-revisar::before { background:var(--ambar) }
+.matriz-local { display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);background:var(--sutil);
+ border-radius:6px;padding:7px;margin-top:14px }
+.prova-matriz p:empty { display:none }
+
+/* Questão de escolha única. */
+.questao { min-inline-size:0;margin:0;padding:0;border:0 }
+.questao legend { font-size:1.125rem;line-height:1.5;font-weight:600;max-width:100%;padding:0;margin-bottom:20px }
+.questao .opcao,.questao .ordenar li { display:flex;align-items:center;gap:12px;margin-bottom:10px;cursor:pointer;
+ background:var(--sutil);color:var(--texto-suave);border:1px solid var(--borda);border-radius:8px;padding:13px 15px }
+@media (hover:hover) and (pointer:fine){.questao .opcao:hover { background:var(--hover) }}
+.questao .opcao:has(:checked) { border-color:var(--acento);color:var(--texto);background:color-mix(in srgb,var(--acao) 12%,transparent) }
+.questao .opcao input { flex:none;margin:0;width:17px;height:17px }
+.questao .letra { display:grid;place-items:center;flex:none;border:1px solid var(--borda);border-radius:6px;
+ color:var(--texto);width:26px;height:26px;font-size:.8125rem }
+.questao input:checked+.letra { background:var(--acao);color:var(--acao-texto);border-color:var(--acao) }
+.questao-vf { display:grid;grid-template-columns:1fr 1fr;gap:12px }
+.questao .ordenar { padding:0 }
+.questao .ordenar li { cursor:default }
+.questao .ordenar span { margin-right:auto }
+.questao .ordenar button { font-size:1.2rem;flex:0 0 36px;height:36px;border-radius:7px;border:1px solid var(--borda) }
+.questao .ordenar button:disabled { opacity:.45 }
+@media (hover:hover) and (pointer:fine){.questao .ordenar button:enabled:hover { background:var(--hover) }}
+.ordem-ok { color:var(--verde) }
+.questao-lacunas select { color:var(--acento);margin:4px;vertical-align:baseline }
+.questao-associar p { display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center }
+.resposta-escrita { display:flex;margin:9px 0;align-items:stretch;max-width:100% }
+.resposta-escrita input { flex:1 }
+.questao-numerica .resposta-escrita { max-width:310px;font-family:var(--mono) }
+.resposta-escrita input:not(:last-child) { border-radius:8px 0 0 8px }
+.resposta-escrita span { display:flex;align-items:center;padding:0 13px;background:var(--hover);
+ color:var(--texto-suave);border:1px solid var(--borda);border-left:0;border-radius:0 8px 8px 0 }
+.resultado .nota { color:var(--texto);font-size:1.15rem }
+.resultado .nota strong:first-child { color:var(--acento);font:700 1.6rem var(--mono) }
+.resultado h3,.resultado .acoes,.resultado details { margin-top:24px }
+.resultado .acoes { display:flex;flex-wrap:wrap;gap:12px;align-items:center }
+.resultado summary { font-weight:600;color:var(--acento) }
+.resultado .explicada { background:var(--fundo);margin-top:15px }
+.explicacao li { margin:0 0 10px;color:var(--texto-suave) }
+@media (max-width:1150px) {
+  .atalhos-prova { display:none }
+  .prova-layout { gap:16px }
+}
+@media (max-width:970px) {
+  .prova-topo h1 { flex:1 0 100% }
+  .prova-topo .botao { margin-left:auto }
+  .prova-layout { display:flex;flex-direction:column;gap:12px }
+  .prova-cartao { min-height:340px }
+  .prova-layout .matriz-abrir { display:inline-flex }
+  .prova-matriz { width:100% }
+  .prova-matriz:not([data-aberta="true"]) { display:none }
+  .prova-metricas { margin-top:7px }
+  .prova-status { padding:12px 16px }
+  .prova-status h2 { font-size:.875rem }
+}
+@media (max-width:630px) {
+  .prova-topo { margin-bottom:12px;padding:14px;gap:8px }
+  .prova-topo h1 { font-size:.95rem }
+  .prova-matriz { padding:14px }
+  .prova-cab,.prova-rod,.prova { padding:14px }
+  .prova-rod { display:grid;grid-template-columns:1fr 1fr;gap:8px }
+  .prova-rod > :last-child { margin:0 }
+  .prova-rod .sinalizar { grid-area:2/1/3/-1 }
+  .prova-rod .botao { padding:8px 6px }
+  .prova-metricas strong { font-size:1.125rem }
+  .questao legend { font-size:1rem }
+  .questao-associar p { grid-template-columns:minmax(0,1fr) }
+  .questao .opcao,.questao .ordenar li { padding:10px;gap:8px }
+}
+@media (max-width:390px) {
+  .matriz-grade { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .prova-metricas { display:grid;grid-template-columns:repeat(2,1fr) }
+  .questao-vf { grid-template-columns:1fr }
+}

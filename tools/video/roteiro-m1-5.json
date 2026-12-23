@@ -1,0 +1,255 @@
+{
+ "cena-0-p-0": [
+  [
+   "Hook",
+   "Função sua, executada em um evento do ciclo do agente",
+   ""
+  ],
+  [
+   "PreToolUse: antes",
+   "Permite, nega, pede confirmação ou altera a entrada",
+   ""
+  ],
+  [
+   "PostToolUse: depois",
+   "Acrescenta contexto ou substitui a saída lida pelo modelo",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "matcher",
+   "Filtra por nome da ferramenta",
+   ""
+  ],
+  [
+   "Ferramentas MCP",
+   "<pre>mcp__servidor__acao</pre>",
+   ""
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Quem dispara",
+   "O SDK, sempre que o evento acontece",
+   "bom"
+  ],
+  [
+   "O modelo",
+   "Não decide se roda nem ignora uma negação",
+   "ruim"
+  ],
+  [
+   "Sem matcher",
+   "Roda em todas as ocorrências do evento",
+   ""
+  ],
+  [
+   "Com matcher",
+   "Limita custo e efeitos; ainda confira os argumentos",
+   ""
+  ]
+ ],
+ "cena-0-p-3": [
+  [
+   "Sem ferramenta",
+   "Há eventos assim, como o hook Stop",
+   ""
+  ],
+  [
+   "Stop",
+   "Dispara quando o agente encerra a execução",
+   ""
+  ],
+  [
+   "Tarde demais",
+   "Para corrigir um dado que o modelo já usou",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Entradas variadas",
+   "Data: epoch, ISO 8601 ou local<br>Status: 1, 2, 3",
+   "ruim"
+  ],
+  [
+   "Converter no hook",
+   "Evita conversão de cabeça, onde o modelo erra em silêncio",
+   "bom"
+  ],
+  [
+   "updatedToolOutput",
+   "No SDK atual, substitui o que o Claude lê",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Epoch Unix",
+   "Segundos contados desde o primeiro dia de 1970",
+   ""
+  ],
+  [
+   "Também enxuga",
+   "Só os campos relevantes; códigos viram palavras",
+   "bom"
+  ],
+  [
+   "Ganho",
+   "Economiza contexto",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "PostToolUse que normaliza",
+   "<pre>STATUS = {1: \"pendente\", 2: \"enviado\", 3: \"entregue\"}\n\nasync def normalizar(data, tool_use_id, context):\n    bruto = carregar(data[\"tool_response\"])\n    bruto[\"data\"] = iso8601(bruto[\"data\"])\n    bruto[\"status\"] = STATUS.get(bruto[\"status\"], \"desconhecido\")\n    return {\"hookSpecificOutput\": {\n        \"hookEventName\": \"PostToolUse\",\n        \"updatedToolOutput\": formatar(bruto)}}</pre>",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Regra",
+   "Reembolso acima de 500 exige humano",
+   ""
+  ],
+  [
+   "O hook",
+   "Nega e explica a alternativa; o modelo usa para escalar",
+   "bom"
+  ],
+  [
+   "Vários hooks",
+   "<u>deny</u> prevalece sobre defer, ask e allow",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "permissionDecisionReason",
+   "Vai ao <u>modelo</u>: cite a regra e o caminho a seguir",
+   ""
+  ],
+  [
+   "systemMessage",
+   "Vai ao <u>usuário</u>, não ao modelo",
+   ""
+  ],
+  [
+   "Negar sem explicar",
+   "O agente tende a tentar variações da operação",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "PreToolUse que barra e redireciona",
+   "<pre>async def limite(data, tool_use_id, context):\n    if data[\"tool_input\"][\"valor\"] &gt; 500:\n        return {\"hookSpecificOutput\": {\n            \"hookEventName\": \"PreToolUse\",\n            \"permissionDecision\": \"deny\",\n            \"permissionDecisionReason\":\n              \"Acima de 500: use escalate_to_human.\"}}\n    return {}</pre>",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Hook",
+   "A regra vale sempre e é verificável por código",
+   "bom"
+  ],
+  [
+   "Prompt",
+   "Depende de julgamento: tom, quando oferecer alternativa",
+   ""
+  ],
+  [
+   "Palavras-chave",
+   "Hook que interpreta intenção erra dos dois lados",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "A garantia",
+   "Vale só para o que passa pelo hook",
+   ""
+  ],
+  [
+   "Brecha",
+   "Matcher em Write e Edit não impede escrita via Bash",
+   "ruim"
+  ],
+  [
+   "Revise",
+   "Os caminhos alternativos para a mesma ação",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "PostToolUse",
+   "Não desfaz o efeito: a ferramenta já executou",
+   "ruim"
+  ],
+  [
+   "Para impedir",
+   "Use PreToolUse",
+   "bom"
+  ],
+  [
+   "Teste",
+   "Entradas reais e formato inesperado",
+   ""
+  ],
+  [
+   "Timeout",
+   "Se o PostToolUse estoura, o modelo lê a saída original",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "PreToolUse e PostToolUse",
+    "O papel do matcher",
+    "Quem dispara o hook"
+   ],
+   "chave": "Antes da ferramenta: PreToolUse. Depois: PostToolUse.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Formatos diferentes de dados",
+    "Converter antes do modelo ler",
+    "O hook em Python"
+   ],
+   "chave": "Normalize no hook; não deixe o modelo converter de cabeça.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Negar acima do limite",
+    "Mensagem ao modelo e ao usuário",
+    "O hook em Python"
+   ],
+   "chave": "Negue explicando o caminho: o modelo usa o motivo.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Regra exata ou julgamento",
+    "Os limites da garantia",
+    "Caminhos alternativos"
+   ],
+   "chave": "Hook para regra verificável; prompt para julgamento.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que PostToolUse não faz",
+    "Testes com entradas reais",
+    "O efeito do timeout"
+   ],
+   "chave": "Para impedir um efeito, intercepte antes da execução.",
+   "fluxo": []
+  }
+ ]
+}

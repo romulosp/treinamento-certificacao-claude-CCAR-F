@@ -1,0 +1,171 @@
+{
+ "cena-0-p-0": [
+  [
+   "A pergunta",
+   "Uma pessoa, o projeto ou parte dos arquivos?",
+   ""
+  ],
+  [
+   "O time precisa",
+   "Vai no repositório",
+   "bom"
+  ],
+  [
+   "É pessoal",
+   "Fica na pasta do usuário",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Situação",
+   "Convenção por tipo de arquivo, espalhado por várias pastas",
+   ""
+  ],
+  [
+   "Onde",
+   "Regra por caminho em<br>.claude/rules/",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Sempre",
+   "CLAUDE.md: padrões gerais",
+   ""
+  ],
+  [
+   "Sob demanda",
+   "Skills e comandos, quando chamados",
+   ""
+  ],
+  [
+   "Contexto isolado",
+   "Saída longa não polui a conversa",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Não pode acontecer",
+   "Permissões",
+   "ruim"
+  ],
+  [
+   "Precisa rodar sempre",
+   "Hook",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Grande",
+   "Várias abordagens ou decisão de arquitetura",
+   ""
+  ],
+  [
+   "Então",
+   "Plan mode",
+   "bom"
+  ],
+  [
+   "Pequena e clara",
+   "Vai direto",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Exploração verbosa",
+   "Enche a conversa principal",
+   "ruim"
+  ],
+  [
+   "Subagente",
+   "Explora e devolve só o resumo",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Exemplos",
+   "De entrada e saída",
+   "bom"
+  ],
+  [
+   "Testes",
+   "Escritos antes",
+   "bom"
+  ],
+  [
+   "Perguntas",
+   "Do Claude, antes de implementar",
+   "bom"
+  ],
+  [
+   "Efeito",
+   "Menos interpretações erradas",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Sessão longa",
+   "Saída de exploração toma espaço",
+   ""
+  ],
+  [
+   "Anote",
+   "Achados em um arquivo de rascunho",
+   "bom"
+  ],
+  [
+   "Compacte",
+   "O contexto",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Escopo: pessoa, projeto ou parte",
+    "Repositório x pasta do usuário",
+    "Regras por caminho"
+   ],
+   "chave": "Pergunte sempre: para quem e para quais arquivos vale?",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que carrega sempre",
+    "O que entra sob demanda",
+    "O que é obrigatório"
+   ],
+   "chave": "Proibir: permissões. Sempre rodar: hook.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Quando usar plan mode",
+    "Quando ir direto",
+    "Exploração em subagente"
+   ],
+   "chave": "O tamanho da decisão define se vale planejar.",
+   "fluxo": [
+    "cena-2-p-0",
+    "cena-2-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Reduzir interpretações erradas",
+    "Anotar os achados",
+    "Compactar o contexto"
+   ],
+   "chave": "Alinhe antes de implementar e registre o que descobrir.",
+   "fluxo": [
+    "cena-3-p-1"
+   ]
+  }
+ ]
+}

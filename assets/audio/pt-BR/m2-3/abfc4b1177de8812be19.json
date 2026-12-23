@@ -1,0 +1,1 @@
+{"audio": "abfc4b1177de8812be19.mp3", "marcas": [{"id": "confira-2-resposta", "inicio": 0.0, "fim": 6.6381859410430835, "texto": "Pedir a ferramenta na mensagem do usuário, usar strict: true nos argumentos e verificar no código se o tool_use veio."}], "duracao": 6.6381859410430835}

@@ -1,0 +1,1 @@
+{"audio": "3acf9aef19dd4b3ef92e.mp3", "marcas": [{"id": "cena-1-codigo", "inicio": 0.0, "fim": 9.424580498866213, "texto": "A função recebe um endereço e verifica se ele usa o prefixo do portal interno antes de continuar com o download. Caso a verificação falhe, retorna um erro de validação."}], "duracao": 9.424580498866213}

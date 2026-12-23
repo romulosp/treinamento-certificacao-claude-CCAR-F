@@ -1,0 +1,333 @@
+{
+ "cena-0-p-0": [
+  [
+   "Subagente",
+   "Roda em contexto próprio",
+   ""
+  ],
+  [
+   "Devolve",
+   "“Busca indisponível”",
+   "ruim"
+  ],
+  [
+   "Coordenador fica sem saber",
+   "Repetir?<br>Mudar a consulta?<br>Outra fonte?<br>Seguir sem o dado?",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Tipo de falha",
+   "O que aconteceu",
+   "bom"
+  ],
+  [
+   "O que foi tentado",
+   "A operação ou consulta feita",
+   "bom"
+  ],
+  [
+   "O que já se obteve",
+   "Os resultados parciais",
+   "bom"
+  ],
+  [
+   "Alternativas",
+   "Caminhos para continuar",
+   "bom"
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Fluxo único",
+   "O coordenador entrega a tarefa e o subagente devolve a ele",
+   ""
+  ],
+  [
+   "Entre subagentes",
+   "Não há conversa: o que não vier na resposta não chega a ninguém",
+   "ruim"
+  ],
+  [
+   "Só status genérico",
+   "Mesma reação a todas as falhas, com qualquer modelo ou quantidade",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Erro que permite decidir",
+   "<pre>{\n  \"status\": \"error\",\n  \"failure_type\": \"timeout\",\n  \"attempted_query\": \"regulação de IA saúde...\",\n  \"partial_results\": [ { \"title\": \"...\" } ],\n  \"alternatives\": [ \"restringir a 2025-2026\",\n                    \"consultar base legislativa\" ],\n  \"retryable\": true\n}</pre>",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Vazio válido",
+   "A consulta rodou e não há correspondências: é informação",
+   "bom"
+  ],
+  [
+   "Falha de acesso",
+   "Timeout, 503 ou permissão negada: <u>ninguém sabe</u> se há",
+   "ruim"
+  ],
+  [
+   "Regra",
+   "Os dois casos precisam de status diferentes",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "A fonte",
+   "Nem foi consultada",
+   "ruim"
+  ],
+  [
+   "O relatório",
+   "Afirma que não existe nada",
+   "ruim"
+  ],
+  [
+   "Resultado",
+   "O pior tipo de defeito",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Timeout ou indisponível",
+   "Costuma ser transitório: admite nova tentativa",
+   ""
+  ],
+  [
+   "Acesso negado (403)",
+   "Repetir não muda: corrija a permissão ou use outra fonte",
+   "ruim"
+  ],
+  [
+   "Erro de validação",
+   "Corrija os parâmetros enviados",
+   "ruim"
+  ],
+  [
+   "Sem correspondência",
+   "Sucesso vazio com o que foi pesquisado, sem inventar",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Rodou e não achou",
+   "<pre>{ \"status\": \"ok\",\n  \"results\": [],\n  \"searched\": \"contratos ativos\n               do CNPJ informado\" }</pre>",
+   "bom"
+  ],
+  [
+   "Não chegou a buscar",
+   "<pre>{ \"status\": \"error\",\n  \"failure_type\":\n    \"permission_denied\",\n  \"searched\": null }</pre>",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Falha transitória",
+   "Resolve-se onde aconteceu",
+   ""
+  ],
+  [
+   "Como",
+   "Poucas tentativas com backoff, no subagente ou na tool",
+   "bom"
+  ],
+  [
+   "Coordenador",
+   "Não precisa saber de cada soluço de rede",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Não resolveu",
+   "Sobe ao coordenador",
+   ""
+  ],
+  [
+   "Leva junto",
+   "O que foi tentado e os resultados parciais",
+   "bom"
+  ],
+  [
+   "Retry ilimitado",
+   "Queima orçamento e esconde a falha",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "Declare o parcial",
+   "O obtido, o não consultado, o motivo e como completar",
+   "bom"
+  ],
+  [
+   "Soma incompleta",
+   "Apresentar as partes que responderam como total",
+   "ruim"
+  ],
+  [
+   "Valor antigo como atual",
+   "Engana quem decide",
+   "ruim"
+  ],
+  [
+   "Dado antigo útil",
+   "Diga que é antigo e que a situação atual não foi verificada",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Suprimir",
+   "Exceção vira lista vazia com sucesso: pipeline verde, resultado errado",
+   "ruim"
+  ],
+  [
+   "Abortar",
+   "Uma fonte entre seis falha e todo o trabalho pronto é jogado fora",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Degradar declarando",
+   "O coordenador decide repetir, redirecionar ou seguir",
+   "bom"
+  ],
+  [
+   "No produto",
+   "A decisão aparece",
+   "bom"
+  ],
+  [
+   "Dado obrigatório",
+   "Sem verificar identidade, o pagamento para",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "A síntese diz",
+   "O que está bem sustentado e o que ficou com lacuna",
+   "bom"
+  ],
+  [
+   "O leitor",
+   "Decide se a lacuna importa",
+   ""
+  ],
+  [
+   "Sem anotação",
+   "Ele nem sabe que a lacuna existe",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Tabela de cobertura",
+   "Curta, por tema: custa pouco",
+   "bom"
+  ],
+  [
+   "Falha auditável",
+   "Fica registrado onde faltou",
+   ""
+  ],
+  [
+   "Sistemas longos",
+   "Checkpoints retomam do ponto da falha",
+   "bom"
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "Checkpoint",
+   "Estado de cada etapa salvo fora da conversa",
+   ""
+  ],
+  [
+   "Lacuna",
+   "Não preencha com conhecimento geral: mistura suposição e apuração",
+   "ruim"
+  ],
+  [
+   "Não basta",
+   "Aviso genérico de erro<br>Omitir o tema fraco",
+   "ruim"
+  ],
+  [
+   "Diga",
+   "Qual tema, com que sustentação e por quê",
+   "bom"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Cobertura por tema",
+   "<pre>| Tema      | Cobertura      | Observação\n|-----------|----------------|-------------\n| Mercado   | boa (4 fontes) |\n| Regulação | parcial        | base legislativa com timeout;\n|           |                | dados até 2025</pre>",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O que se perde com erro genérico",
+    "O que um erro útil traz",
+    "Por que só a resposta chega"
+   ],
+   "chave": "O coordenador só decide com o que o subagente devolve.",
+   "fluxo": [
+    "cena-0-p-2"
+   ]
+  },
+  {
+   "pontos": [
+    "Vazio válido e falha de acesso",
+    "O risco de confundir os dois",
+    "Cada tipo de falha pede uma ação"
+   ],
+   "chave": "Zero resultados é informação; falha de acesso é desconhecimento.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que resolver no local",
+    "O que sobe ao coordenador",
+    "Como apresentar o parcial"
+   ],
+   "chave": "Retry limitado no local; o que sobrar sobe com contexto.",
+   "fluxo": [
+    "cena-2-p-0",
+    "cena-2-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Suprimir o erro",
+    "Abortar o fluxo inteiro",
+    "Degradar de forma declarada"
+   ],
+   "chave": "Nem esconder a falha, nem derrubar tudo: declare e decida.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Sustentado e com lacuna",
+    "Tabela de cobertura e checkpoints",
+    "O que não preenche a lacuna"
+   ],
+   "chave": "Toda lacuna aparece na síntese, com tema e motivo.",
+   "fluxo": []
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "cena-0-p-0": [
+  [
+   "Acerto global",
+   "97%",
+   "bom"
+  ],
+  [
+   "Escondido nele",
+   "60% em um tipo raro de documento ou campo específico",
+   "ruim"
+  ],
+  [
+   "Por quê",
+   "A média é dominada pelo que é volumoso e fácil",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Quebre a métrica",
+   "Por tipo de documento e por campo",
+   ""
+  ],
+  [
+   "Sustenta o nível",
+   "Automatize o segmento",
+   "bom"
+  ],
+  [
+   "Não sustenta",
+   "Mantenha a revisão",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Acerto por segmento",
+   "<pre>tipo         campo          n     acerto\nnota_fiscal  valor_total  4200    99,4%\ncontrato     vigencia_fim  180    71,0%   &lt;- não automatizar</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Risco",
+   "Erro com alta confiança não aparece se ninguém olha",
+   "ruim"
+  ],
+  [
+   "Estratos",
+   "Tipo, campo, faixa de confiança e origem",
+   ""
+  ],
+  [
+   "Amostra contínua",
+   "Sorteio dentro de cada estrato, revisado às cegas",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Aleatória simples",
+   "Quase não pega os estratos pequenos",
+   "ruim"
+  ],
+  [
+   "Estratificada",
+   "Mede o erro onde importa",
+   "bom"
+  ],
+  [
+   "Revela",
+   "Padrões novos, como um layout que o fornecedor mudou",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Peça",
+   "Uma confiança <u>por campo</u>, não por documento",
+   ""
+  ],
+  [
+   "Compare",
+   "O número cru não é probabilidade: use um conjunto rotulado",
+   ""
+  ],
+  [
+   "Defina o limiar",
+   "O que entrega a taxa de erro aceitável em cada campo",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Recalibre ao mudar",
+   "Modelo<br>Prompt<br>Mix de documentos",
+   ""
+  ],
+  [
+   "Confiança calibrada",
+   "Validada em conjunto rotulado",
+   "bom"
+  ],
+  [
+   "Sem validação",
+   "Autodeclaração como gatilho de escalação",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "No schema, por campo",
+   "Valor, confiança e, na dúvida, o motivo",
+   "bom"
+  ],
+  [
+   "Para o revisor",
+   "Vai direto ao ponto duvidoso",
+   "bom"
+  ],
+  [
+   "Não dizem o que conferir",
+   "Nota única<br>Sim ou não de dificuldade<br>Tokens gastos",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Confiança e motivo por campo",
+   "<pre>{ \"valor_total\":\n    { \"value\": 1890.5, \"confidence\": 0.97 },\n  \"vigencia_fim\":\n    { \"value\": null, \"confidence\": 0.20,\n      \"reason\": \"data ilegível na p. 3\" } }</pre>",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Vai para a fila",
+   "Confiança abaixo do limiar<br>Fonte ambígua ou contraditória",
+   ""
+  ],
+  [
+   "Primeiro",
+   "Campo que dispara pagamento",
+   "bom"
+  ],
+  [
+   "Depois",
+   "Campo descritivo",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Revisor corrige",
+   "A correção é registrada",
+   ""
+  ],
+  [
+   "Recalibrar",
+   "Vira dado rotulado",
+   "bom"
+  ],
+  [
+   "Ajustar",
+   "Vira evidência para melhorar o prompt",
+   "bom"
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "Documento se contradiz",
+   "O pipeline não decide sozinho",
+   ""
+  ],
+  [
+   "Registre",
+   "Os dois valores, com o local de cada um",
+   "bom"
+  ],
+  [
+   "Encaminhe",
+   "Marque o conflito e envie à revisão",
+   "bom"
+  ],
+  [
+   "Apaga a divergência",
+   "Escolher um, tirar média ou aprovar o campo vazio",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O que a média esconde",
+    "Quebrar por tipo e por campo",
+    "O que automatizar"
+   ],
+   "chave": "Automatize por segmento, não pela média global.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Revisar também o que parece certo",
+    "Sorteio dentro de cada estrato",
+    "Por que estratificar"
+   ],
+   "chave": "Amostre cada estrato continuamente e revise às cegas.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Confiança por campo",
+    "Calibração com conjunto rotulado",
+    "O que o schema deve trazer"
+   ],
+   "chave": "Confiança só orienta a decisão depois de calibrada.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "O que vai para a fila humana",
+    "O ciclo de correção",
+    "Contradição no mesmo documento"
+   ],
+   "chave": "Revisor é recurso limitado: priorize por risco.",
+   "fluxo": [
+    "cena-3-p-1"
+   ]
+  }
+ ]
+}

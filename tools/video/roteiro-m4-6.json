@@ -1,0 +1,77 @@
+{
+ "cena-0-p-0": [
+  ["Mesma sessão", "O Claude gera um módulo e recebe o pedido: “revise”", ""],
+  ["O que continua no contexto", "As premissas e o raciocínio que levaram àquelas decisões", "ruim"],
+  ["Resultado", "Tende a <u>confirmar</u>: fica pouco inclinado a questionar", "ruim"]
+ ],
+ "cena-0-p-1": [
+  ["Segunda instância", "Sem o histórico: recebe código, requisitos e critérios", "bom"],
+  ["O que costuma achar", "Problemas sutis que autorrevisão ou mais extended thinking na mesma conversa não acham", "bom"],
+  ["Envie", "O necessário para julgar:<br>especificação e convenções", "bom"],
+  ["Não envie", "A justificativa do autor", "ruim"]
+ ],
+ "cena-0-codigo": [
+  ["Execução 1: implementa", "<pre>claude -p \"Implemente o estorno\nparcial conforme docs/estorno.md\"</pre>", ""],
+  ["Execução 2: contexto novo", "<pre>git diff main | claude -p \"Revise\neste diff contra docs/estorno.md.\nReporte só bugs de lógica e\nsegurança.\"</pre>", "bom"]
+ ],
+ "cena-1-p-0": [
+  ["Uma passada só", "Muitos arquivos revisados de uma vez", ""],
+  ["Profundidade desigual", "Detalhe em uns arquivos, superfície em outros", "ruim"],
+  ["Veredictos contraditórios", "Sobre o mesmo padrão", "ruim"],
+  ["Diagnóstico", "<u>Diluição de atenção</u>: janela de contexto maior não resolve", ""]
+ ],
+ "cena-1-p-1": [
+  ["Passada por arquivo", "Problemas locais", "bom"],
+  ["Passada de integração", "Contratos<br>Fluxo de dados<br>Ordem de chamadas<br>Transações", "bom"],
+  ["Sem integração", "Perdem-se justamente os bugs entre módulos", "ruim"],
+  ["PR de duas linhas", "Dividir é custo sem ganho", ""]
+ ],
+ "cena-1-codigo": [
+  ["Um arquivo por vez", "<pre>for f in $(git diff\n  --name-only main); do\n  git diff main -- \"$f\" |\n  claude -p \"Problemas locais\n  em $f\" &gt; \"rev/...md\"\ndone</pre>", ""],
+  ["Depois, a integração", "<pre>claude -p \"Com os diffs e\nrev/*.md, verifique só a\nintegração: tipos trocados\nentre camadas, chamadas não\natualizadas, transações.\"</pre>", "bom"]
+ ],
+ "cena-2-p-0": [
+  ["Verificação", "Reavalia cada achado e anexa confiança e evidência", ""],
+  ["Alta confiança e severidade alta", "Direto ao autor", "bom"],
+  ["Dúvida", "Fila de triagem humana", ""]
+ ],
+ "cena-2-p-1": [
+  ["Cuidado", "Confiança autodeclarada não é calibrada por si só", "ruim"],
+  ["Limiares", "Definidos medindo contra achados já julgados", "bom"],
+  ["Precisão", "Não é o único filtro: esse papel continua com os <u>critérios explícitos</u>", ""]
+ ],
+ "cena-2-codigo": [
+  ["O achado", "<pre>\"achado\":\n  \"saldo lido fora da transação\"</pre>", ""],
+  ["A evidência", "<pre>\"evidencia\": \"conta.ts:31 lê\n  antes do BEGIN em conta.ts:35\"</pre>", "bom"],
+  ["Campos separados", "<pre>\"severidade\": \"critical\",\n\"confianca\": 0.9</pre>", ""]
+ ],
+ "cena-3-p-0": [
+  ["O que dá independência", "O <u>contexto limpo</u>, não o esforço", "bom"],
+  ["Na mesma sessão", "Extended thinking (raciocinar mais antes), rigor, releitura ou nota: mesmas premissas", "ruim"],
+  ["Não é essa a causa", "Bloqueio técnico<br>Qualidade após o 1º turno<br>Falta de tokens de saída", ""],
+  ["A causa", "O raciocínio anterior continua ali", "ruim"]
+ ],
+ "cena-3-p-1": [
+  ["Texto", "Conferido contra as fontes, por instância que não viu o raciocínio", "bom"],
+  ["Extração", "Conferida contra o documento original, do mesmo modo", "bom"],
+  ["Confere só a forma", "Ortografia<br>Tamanho<br>JSON segue o schema", "ruim"],
+  ["Também não é revisar", "Refazer o trabalho e aceitar o novo sem comparar", "ruim"]
+ ],
+ "cena-3-p-2": [
+  ["Contrato", "Combinado entre produtor e consumidor: formato, unidade, nomes e ordem das chamadas", ""],
+  ["Entrada da integração", "Contratos alterados + achados locais", ""],
+  ["O que ela faz", "Compara os dois lados e resolve veredictos opostos com um critério único", "bom"],
+  ["Passada por arquivo", "Vê um lado só e não conhece as outras", "ruim"]
+ ],
+ "cena-3-p-3": [
+  ["Calibrar", "Comparar o número do modelo com a taxa de acerto observada em achados já julgados", "bom"],
+  ["Sem comparação", "Nenhum ponto de corte, alto ou baixo, garante o que promete", "ruim"],
+  ["Lembre", "Confiança é <u>texto gerado</u> pelo modelo, como o resto da resposta", ""]
+ ],
+ "cenas": [
+  {"pontos": ["Por que o autor tende a aprovar", "O que a segunda instância recebe", "Implementar e revisar em separado"], "chave": "Revise em uma instância nova, sem o raciocínio de quem gerou.", "fluxo": ["cena-0-p-0", "cena-0-codigo"]},
+  {"pontos": ["Os sintomas de uma passada única", "Passada por arquivo e de integração", "Como montar as duas no terminal"], "chave": "Divida: problemas locais por arquivo, depois a integração.", "fluxo": ["cena-1-codigo"]},
+  {"pontos": ["Confiança e evidência por achado", "Como rotear sem confiar cegamente", "O registro de um achado"], "chave": "Confiança roteia a revisão, com limiares calibrados.", "fluxo": []},
+  {"pontos": ["Contexto limpo, não esforço", "Revisar conteúdo, não só a forma", "Contratos e calibração"], "chave": "Independência vem do contexto limpo; calibração vem de medir.", "fluxo": []}
+ ]
+}

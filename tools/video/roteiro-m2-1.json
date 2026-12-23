@@ -1,0 +1,403 @@
+{
+ "cena-0-p-0": [
+  [
+   "Ferramenta A",
+   "<pre>analyze_content:\n\"Analisa conteúdo\"</pre>",
+   "ruim"
+  ],
+  [
+   "Ferramenta B",
+   "<pre>analyze_document:\n\"Analisa um documento\"</pre>",
+   "ruim"
+  ],
+  [
+   "O que o modelo vê",
+   "Nome<br>Description<br>Schema",
+   ""
+  ],
+  [
+   "Resultado",
+   "<u>Misrouting</u>: o agente alterna entre as duas",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Imagine o leitor",
+   "Um integrador que não pode perguntar nada",
+   ""
+  ],
+  [
+   "Escreva como",
+   "Documentação de API para esse integrador",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Contrato",
+   "O que faz<br>O que retorna<br>Formatos aceitos",
+   ""
+  ],
+  [
+   "Uso",
+   "Exemplos de pedidos atendidos<br>Casos de borda",
+   ""
+  ],
+  [
+   "Fronteira",
+   "Quando <u>não</u> usar, e qual é a alternativa",
+   "bom"
+  ],
+  [
+   "Efeito",
+   "Frases bem escritas rendem mais que um classificador de roteamento",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Custo",
+   "Tokens de definição em toda chamada",
+   ""
+  ],
+  [
+   "Custo maior",
+   "Uma chamada errada",
+   "ruim"
+  ],
+  [
+   "Critério de corte",
+   "Sai o que não ajuda a decidir",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Escopo",
+   "<u>Um</u> pedido, pelo número PED-000000",
+   ""
+  ],
+  [
+   "Retorno",
+   "Status, itens, valor e datas",
+   ""
+  ],
+  [
+   "Exemplos",
+   "“Onde está meu pedido”<br>“O que comprei no PED-123456”",
+   "bom"
+  ],
+  [
+   "Fronteira e borda",
+   "Cadastro: get_customer<br>Inexistente: lista vazia, não erro",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Sobreposta",
+   "analyze_content",
+   "ruim"
+  ],
+  [
+   "Novo contrato",
+   "extract_web_results<br>description específica de web",
+   "bom"
+  ],
+  [
+   "Genérica demais",
+   "Três funções conforme o prompt",
+   "ruim"
+  ],
+  [
+   "Dividida",
+   "extract_data_points<br>summarize_content<br>verify_claim_against_source",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Separe",
+   "Quando contratos e propósitos diferem",
+   "bom"
+  ],
+  [
+   "Consolide",
+   "Quando só muda um verbo sobre o mesmo recurso",
+   "bom"
+  ],
+  [
+   "Evite",
+   "Dividir por reflexo",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Entrada",
+   "<pre>claim: string\nsource_url: uri</pre>",
+   ""
+  ],
+  [
+   "Saída",
+   "<pre>verdict: \"supports\" |\n  \"contradicts\" |\n  \"not_found\"\nexcerpt</pre>",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Linha no system prompt",
+   "“Sempre que o usuário mencionar conta, verifique o cadastro”",
+   "ruim"
+  ],
+  [
+   "Pedido",
+   "“Quanto veio na conta deste pedido?”",
+   ""
+  ],
+  [
+   "Desvio",
+   "A palavra “conta” puxa para o cadastro, apesar da description",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Gatilho por palavra",
+   "“mencionar conta”",
+   "ruim"
+  ],
+  [
+   "Por intenção",
+   "“quando precisar de dados cadastrais”",
+   "bom"
+  ],
+  [
+   "Teste",
+   "Pedidos ambíguos, <u>antes e depois</u>",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Vago",
+   "data: texto",
+   "ruim"
+  ],
+  [
+   "Formato e exemplo",
+   "Ano, mês e dia<br>ex.: 2025-03-14",
+   "bom"
+  ],
+  [
+   "Relativos",
+   "Dizer o que fazer com “amanhã”",
+   "bom"
+  ],
+  [
+   "Se o servidor adivinha",
+   "O erro passa calado",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Texto livre",
+   "O modelo inventa valores e a saída fica sem formato",
+   "ruim"
+  ],
+  [
+   "enum",
+   "Lista fechada de valores",
+   "bom"
+  ],
+  [
+   "Obrigatório",
+   "Se omitir custa caro; diga quanto custa cada opção",
+   "bom"
+  ],
+  [
+   "Não é contrato",
+   "Reduzir tempo limite ou pedir economia",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "Veredito + trecho",
+   "apoia<br>contradiz<br>não encontrado",
+   "bom"
+  ],
+  [
+   "Parágrafo de opinião",
+   "Difícil de consumir",
+   "ruim"
+  ],
+  [
+   "Sim ou não",
+   "Mistura contradição com ausência",
+   "ruim"
+  ],
+  [
+   "Página inteira",
+   "Só enche o contexto",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-3": [
+  [
+   "Tudo em uma",
+   "Extrai → confere → grava<br>Sem lugar para revisar",
+   "ruim"
+  ],
+  [
+   "Em etapas",
+   "Código ou pessoa inspeciona antes de mudar dados",
+   "bom"
+  ],
+  [
+   "Não cria controle",
+   "Simulação opcional ou pedir para pensar antes",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Vai na description",
+   "Lista vazia = não encontrado<br>Custo e tamanho do retorno",
+   "bom"
+  ],
+  [
+   "Não orienta a escolha",
+   "Comentário no código<br>README<br>Nome comprido",
+   "ruim"
+  ],
+  [
+   "Vale para",
+   "Ferramentas da API e de servidor MCP",
+   ""
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Description ampla",
+   "A ferramenta nova captura pedidos das específicas",
+   "ruim"
+  ],
+  [
+   "Correção",
+   "Restringir ao que só ela faz",
+   "bom"
+  ],
+  [
+   "Sem fronteira",
+   "Ordem da lista, ênfase, cópias ou ferramenta seletora",
+   "ruim"
+  ],
+  [
+   "Não resolve",
+   "tool_choice impede as certas<br>max_tokens só limita a resposta",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Caso",
+   "PDF: tem texto ou é imagem que pede OCR?",
+   ""
+  ],
+  [
+   "O modelo não vê",
+   "Description longa não ajuda; chamar as duas dobra o custo",
+   "ruim"
+  ],
+  [
+   "Solução",
+   "Uma ferramenta; o código do servidor detecta e decide",
+   "bom"
+  ]
+ ],
+ "cena-5-p-3": [
+  [
+   "Mudou algo?",
+   "Rode um conjunto de pedidos ambíguos",
+   ""
+  ],
+  [
+   "Mede",
+   "Se passou a escolher certo",
+   "bom"
+  ],
+  [
+   "Não mede",
+   "Caracteres<br>Custo<br>Opinião do modelo",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Descrições quase iguais",
+    "O que o modelo usa para escolher",
+    "Definição como documentação de API"
+   ],
+   "chave": "O modelo escolhe pelo nome, pela description e pelo schema.",
+   "fluxo": [
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Os itens de uma boa description",
+    "Custo em tokens",
+    "Um exemplo completo"
+   ],
+   "chave": "Diga quando usar, quando não usar e qual é a alternativa.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Renomear ferramenta sobreposta",
+    "Dividir ferramenta genérica",
+    "Quando consolidar"
+   ],
+   "chave": "Separe quando contratos e propósitos diferem.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Gatilho por palavra no system prompt",
+    "Reescrever por intenção",
+    "Testar pedidos ambíguos"
+   ],
+   "chave": "O system prompt também roteia: escreva por intenção.",
+   "fluxo": [
+    "cena-3-p-0",
+    "cena-3-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Formato explícito de parâmetros",
+    "enum e saída estruturada",
+    "Etapas separadas para revisar"
+   ],
+   "chave": "Entrada e saída são parte do contrato da ferramenta.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que vai na description",
+    "Descriptions amplas capturam pedidos",
+    "Quando o servidor deve decidir"
+   ],
+   "chave": "Ponha a escolha onde a informação está, e meça o resultado.",
+   "fluxo": [
+    "cena-5-p-3"
+   ]
+  }
+ ]
+}

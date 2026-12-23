@@ -1,0 +1,1 @@
+{"audio": "5c68c14fed07e3fa38b1.mp3", "marcas": [{"id": "cena-1-codigo", "inicio": 0.0, "fim": 9.79609977324263, "texto": "O laço envia a conversa ao modelo, preserva o retorno dele e acrescenta as respostas das ferramentas às mensagens. O laço termina quando o modelo para de pedir ferramentas."}], "duracao": 9.79609977324263}

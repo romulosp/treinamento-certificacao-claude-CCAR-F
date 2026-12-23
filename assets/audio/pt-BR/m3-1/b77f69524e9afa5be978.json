@@ -1,0 +1,1 @@
+{"audio": "b77f69524e9afa5be978.mp3", "marcas": [{"id": "confira-2-resposta", "inicio": 0.0, "fim": 8.635102040816326, "texto": "Não. É contexto. Para bloquear use permissions.deny ou um hook, lembrando que regra de Bash casa texto e não é fronteira absoluta."}], "duracao": 8.635102040816326}

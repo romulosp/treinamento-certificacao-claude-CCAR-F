@@ -1,0 +1,153 @@
+{
+ "cena-0-titulo": [["", "Peça os dados por ferramenta,<br>não por texto.", ""]],
+ "cena-0-p-0": [
+  ["Pedir em texto", "“Responda em JSON”<br>Funciona <u>quase</u> sempre", "ruim"],
+  ["Onde quebra", "Vírgula sobrando<br>Texto antes da chave<br>Campo ausente", "ruim"],
+  ["Tool use", "O <u>input_schema</u> da ferramenta é o formato desejado", "bom"],
+  ["Leitura", "Os dados vêm em <u>tool_use.input</u>.<br>Nada precisa ser executado.", "bom"]
+ ],
+ "cena-0-p-1": [
+  ["Ligue na definição", "<pre>\"strict\": True</pre>", "bom"],
+  ["Junto, no schema", "<pre>\"additionalProperties\":\n    False</pre>", "bom"],
+  ["Condição", "Vale em modelos que <u>suportam</u> strict", ""]
+ ],
+ "cena-0-codigo": [
+  ["Ferramenta de fatura", "<pre>\"name\": \"registrar_fatura\",\n\"strict\": True,\n\"input_schema\": {\n  \"properties\": {\n    \"numero\": {\"type\": \"string\"},\n    \"vencimento\":\n      {\"type\": [\"string\", \"null\"]}\n  }\n}</pre>", ""],
+  ["O que o strict garante", "Argumentos validados contra o schema <u>antes</u> de chegarem ao aplicativo", "bom"]
+ ],
+
+ "cena-1-titulo": [["", "auto, any ou forçado:<br>quem escolhe a ferramenta?", ""]],
+ "cena-1-p-0": [
+  ["auto", "O modelo decide.<br>Pode responder só em texto.", ""],
+  ["any", "Tem de chamar alguma ferramenta.<br>Uso: <u>tipo de documento desconhecido</u>.", ""],
+  ["Forçado", "Chama a ferramenta nomeada.<br>Uso: extract_metadata <u>antes</u> dos enriquecimentos.", ""]
+ ],
+ "cena-1-p-1": [
+  ["Vários tipos + forçado", "Você escolhe pelo modelo uma ferramenta que pode <u>não se aplicar</u>", "ruim"],
+  ["Código exige tool_use + auto", "A resposta pode vir em texto, e o código fica sem dados", "ruim"]
+ ],
+ "cena-1-codigo": [
+  ["Alguma ferramenta", "<pre>{ \"tool_choice\":\n  { \"type\": \"any\" } }</pre>", ""],
+  ["Uma ferramenta específica", "<pre>{ \"tool_choice\":\n  { \"type\": \"tool\",\n    \"name\":\n     \"extract_metadata\" } }</pre>", ""]
+ ],
+
+ "cena-2-titulo": [["", "JSON válido ainda pode<br>trazer dado errado.", ""]],
+ "cena-2-p-0": [
+  ["O schema resolve", "Erros de sintaxe<br>Erros de forma", "bom"],
+  ["O schema não resolve", "Soma que não fecha com o total<br>Emissão em vencimento<br>Valor no campo errado", "ruim"],
+  ["Quem confere", "<u>Validação em código</u><br>Tema do próximo módulo", ""]
+ ],
+ "cena-2-p-1": [
+  ["Fontes sujas", "“R$ 1.234,50”<br>“1234.5 BRL”<br>“3 de março”", "ruim"],
+  ["O schema", "Define o <u>tipo</u> do campo", ""],
+  ["Prompt ou description", "Moeda: número com ponto<br>Datas: ISO 8601<br>Unidade: campo separado", "bom"]
+ ],
+ "cena-2-codigo": [
+  ["Datas", "<pre>AAAA-MM-DD</pre>", ""],
+  ["Valores", "Número com ponto decimal, <u>sem símbolo</u>", ""],
+  ["Moeda", "Campo próprio (ISO 4217)", ""],
+  ["Data ambígua (03/04)", "Devolva <u>null</u> e marque “unclear”", "bom"]
+ ],
+
+ "cena-3-titulo": [["", "Campo sem saída<br>vira valor inventado.", ""]],
+ "cena-3-p-0": [
+  ["Armadilha", "Obrigatório e não anulável, para um dado que pode faltar: o modelo <u>precisa escrever algo</u>", "ruim"],
+  ["Saída", "Campo anulável (ou opcional)<br>+ quando usar null", "bom"],
+  ["Caso ambíguo", "Categoria “unclear”", "bom"],
+  ["Fora da lista", "“other” + campo de detalhe.<br>O conjunto cresce sem forçar encaixe.", "bom"]
+ ],
+ "cena-3-p-1": [
+  ["Distinguir as situações", "required + [\"string\",\"null\"]", "bom"],
+  ["O que se separa", "“Não existe”<br>de<br>“esqueci de preencher”", ""],
+  ["Cuidado", "O modo strict tem limites de complexidade: <u>não torne tudo opcional</u>", "ruim"]
+ ],
+ "cena-3-codigo": [
+  ["Categoria", "<pre>\"enum\": [\"hardware\",\n \"software\", \"servico\",\n \"unclear\", \"other\"]</pre>", "bom"],
+  ["Aceitam nulo", "<pre>\"categoria_detalhe\":\n [\"string\", \"null\"]\n\"desconto\":\n [\"number\", \"null\"]</pre>", "bom"],
+  ["Resultado", "Sem evidência, a resposta não precisa <u>inventar um valor</u>", ""]
+ ],
+
+ "cena-4-titulo": [["", "A API mudou:<br>confira o suporte do modelo.", ""]],
+ "cena-4-p-0": [
+  ["Structured outputs", "<u>output_config.format</u> molda a resposta em texto, sem ferramenta", "bom"],
+  ["Restrição", "Alguns modelos recentes rejeitam tool_choice any e tool: <u>erro 400</u>", "ruim"],
+  ["Nesses modelos", "auto + pedido explícito<br>strict tool use<br>ou structured outputs", "bom"],
+  ["Sempre verifique", "stop_reason<br>Presença do tool_use", ""]
+ ],
+ "cena-4-p-1": [
+  ["No exame", "Raciocine com <u>tool use</u> e <u>tool_choice</u>", ""],
+  ["No projeto real", "Confira o suporte do modelo que você usa", ""]
+ ],
+ "cena-4-codigo": [
+  ["Enviar o schema", "<pre>output_config={\"format\": {\n  \"type\": \"json_schema\",\n  \"schema\": SCHEMA}}</pre>", ""],
+  ["Checar a parada", "<pre>if resp.stop_reason \\\n   != \"end_turn\":\n    tratar_falha(resp)</pre>", ""],
+  ["Só então ler", "Uma saída interrompida pode estar <u>incompleta</u>", "bom"]
+ ],
+
+ "cena-5-titulo": [["", "O schema controla a forma,<br>não a verdade do conteúdo.", ""]],
+ "cena-5-p-0": [
+  ["O schema declara", "Nomes<br>Tipos<br>Campos obrigatórios", ""],
+  ["Enum", "Lista fechada, para outro programa decidir: <u>aprovar</u> ou <u>bloquear</u>", "bom"],
+  ["Sem enum", "O mesmo veredito chega escrito de várias maneiras, e normalizar nunca termina", "ruim"]
+ ],
+ "cena-5-p-1": [
+  ["minimum / maximum", "No modo estrito não são aceitos: <u>causam erro</u>", "ruim"],
+  ["minLength / maxLength", "São aceitos, mas <u>não são aplicados</u>", "ruim"],
+  ["Contas e campo certo", "O schema não soma itens nem confere onde o valor foi parar", "ruim"],
+  ["Aumentar max_tokens", "Muda o teto da resposta, não corrige conteúdo", "ruim"]
+ ],
+ "cena-5-p-2": [
+  ["Até o Claude 5.5", "Escreve na ordem do schema e não volta a um opcional pulado: o valor pode se perder", "ruim"],
+  ["Saída 1", "Campo obrigatório que aceita <u>null</u>", "bom"],
+  ["Saída 2", "Opcionais <u>depois</u> dos obrigatórios", "bom"],
+  ["Modelos posteriores", "Opcional ainda pode ser omitido. Obrigatório e anulável segue seguro.", ""]
+ ],
+ "cena-5-p-3": [
+  ["Forçam a escrever", "Obrigatório só com texto<br>Valor mínimo ou padrão", "ruim"],
+  ["Perde dados", "Tornar opcional e descartar o registro incompleto", "ruim"],
+  ["Extremos", "200 categorias: lacunas e difícil escolha<br>Texto livre: sem padrão", "ruim"],
+  ["Sim ou não", "Joga fora qual era a categoria", "ruim"]
+ ],
+
+ "cena-6-titulo": [["", "Atalhos não substituem<br>a configuração certa.", ""]],
+ "cena-6-p-0": [
+  ["none", "Impede o uso de qualquer ferramenta", ""],
+  ["Ordem na lista", "<u>Não define</u> qual ferramenta será chamada", "ruim"],
+  ["Forçar em todo turno", "O fluxo não avança para as etapas seguintes", "ruim"],
+  ["Mexer na description", "Muda a escolha, mas não garante a chamada", "ruim"]
+ ],
+ "cena-6-p-1": [
+  ["Saída continua livre", "JSON em texto + regex<br>XML<br>Repetir até conseguir ler", "ruim"],
+  ["Por que não basta", "Nenhum desses caminhos prende a resposta a um formato", ""],
+  ["Tudo como texto no banco", "A ambiguidade só é <u>empurrada adiante</u>", "ruim"]
+ ],
+ "cena-6-p-2": [
+  ["Prefill", "Você escreve o início da resposta, como <u>{</u>, e o modelo continua", ""],
+  ["Depois do Claude 4.5", "Prefill é rejeitado com <u>erro 400</u>", "ruim"],
+  ["Repetir não resolve", "Opção não aceita falha em toda tentativa, até o <u>pedido mudar</u>", "ruim"]
+ ],
+
+ "cenas": [
+  {"pontos": ["Por que pedir JSON em texto falha", "Tool use como formato de saída", "Como ligar o modo strict"],
+   "chave": "O input_schema define o formato; os dados chegam em tool_use.input.",
+   "fluxo": ["cena-0-p-0"]},
+  {"pontos": ["O que cada tool_choice faz", "Quando usar any ou forçado", "Os dois erros comuns"],
+   "chave": "any obriga a chamar alguma ferramenta; forçado obriga a chamar a nomeada.",
+   "fluxo": []},
+  {"pontos": ["O que o schema elimina", "Erros que passam pelo schema", "Como normalizar fontes sujas"],
+   "chave": "O schema garante a forma; o sentido se valida em código.",
+   "fluxo": []},
+  {"pontos": ["Por que campos obrigatórios inventam", "null, unclear e other", "Quando não tornar tudo opcional"],
+   "chave": "Dê ao modelo uma saída honesta para o dado que falta.",
+   "fluxo": []},
+  {"pontos": ["Structured outputs", "Modelos que recusam any e tool", "O que verificar na resposta"],
+   "chave": "Verifique stop_reason antes de usar o conteúdo.",
+   "fluxo": ["cena-4-codigo"]},
+  {"pontos": ["O que o schema declara e recusa", "A ordem dos campos", "Desenhos que perdem informação"],
+   "chave": "Prefira obrigatório e anulável; confira contas e campos em código.",
+   "fluxo": []},
+  {"pontos": ["none e o efeito de forçar", "Atalhos com saída livre", "Prefill e o erro 400"],
+   "chave": "Erro 400 por opção não aceita só passa quando o pedido muda.",
+   "fluxo": []}
+ ]
+}

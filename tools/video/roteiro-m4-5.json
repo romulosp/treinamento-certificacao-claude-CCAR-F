@@ -1,0 +1,127 @@
+{
+ "cena-0-titulo": [["", "Metade do preço, sem promessa de latência.", ""]],
+ "cena-0-p-0": [
+  ["Preço", "Metade<br>(50% de desconto)", "bom"],
+  ["Processamento", "Assíncrono<br>Janela de até <u>24 horas</u>", ""],
+  ["Menos de 1 hora?", "Acontece em muitos lotes, mas <u>não é contrato</u>", "ruim"]
+ ],
+ "cena-0-p-1": [
+  ["Vai para o lote", "Auditoria noturna<br>Relatório semanal<br>Testes de madrugada<br>Reprocessar acervo", "bom"],
+  ["Fica fora do lote", "Check de pré-merge<br>Fluxo com alguém parado esperando", "ruim"],
+  ["Nesses casos", "API <u>síncrona</u>, mesmo mais cara", ""]
+ ],
+ "cena-1-titulo": [["", "custom_id liga cada resposta ao seu pedido.", ""]],
+ "cena-1-p-0": [
+  ["Cada item", "custom_id <u>único</u><br>+ parâmetros de uma chamada Messages", ""],
+  ["Pela posição", "1º resultado = 1º pedido?<br>A ordem não é garantida", "ruim"],
+  ["Pelo custom_id", "Correlação certa em qualquer ordem", "bom"],
+  ["Tipo de resultado", "succeeded<br>errored<br>canceled<br>expired", ""]
+ ],
+ "cena-1-p-1": [
+  ["Limite do lote", "100.000 pedidos<br><u>ou</u> 256 MB", ""],
+  ["Resultados", "Disponíveis por <u>29 dias</u> após a criação do lote", ""]
+ ],
+ "cena-1-codigo": [
+  ["Na criação", "<pre>\"custom_id\":\n  f\"contrato-{c.id}\"</pre>", ""],
+  ["Na coleta", "<pre>for r in ...results(lote.id):\n  if r.result.type != \"succeeded\":\n    falhas.append(r.custom_id)</pre>", "bom"]
+ ],
+ "cena-2-titulo": [["", "Cada item é um pedido único.", ""]],
+ "cena-2-p-0": [
+  ["No meio do item", "Seu código não executa a ferramenta nem devolve o resultado", "ruim"],
+  ["Precisa decidir pelo retorno", "Consultar o banco → ler → decidir:<br>use o <u>loop síncrono</u>", "bom"],
+  ["Ou antecipe os dados", "Busque antes e coloque no prompt", "bom"]
+ ],
+ "cena-2-p-1": [
+  ["Tarefa", "Extração com schema em <u>uma única chamada</u>", ""],
+  ["Funciona bem em lote", "Ferramenta de extração<br>ou structured outputs", "bom"]
+ ],
+ "cena-3-titulo": [["", "Calcule o prazo, teste na amostra, reenvie só a falha.", ""]],
+ "cena-3-p-0": [
+  ["Pior caso", "Espera até o próximo envio<br>+ 24 h de processamento", ""],
+  ["Meta: 30 h", "Envie a cada <u>4 horas</u>", "bom"],
+  ["Conta", "4 + 24 = 28 h<br>Folga de 2 h para coletar e validar", ""]
+ ],
+ "cena-3-p-1": [
+  ["Amostra primeiro", "Ajuste o prompt em casos representativos", "bom"],
+  ["Depois o volume", "50 mil documentos", ""],
+  ["Erro sistemático tardio", "Cada um vira <u>reenvio pago</u>", "ruim"]
+ ],
+ "cena-3-p-2": [
+  ["O que reenviar", "Somente os custom_id afetados, com a causa corrigida", "bom"],
+  ["Estourou o contexto", "Dividir o documento em partes", ""],
+  ["Erro de validação", "Corrigir o pedido", ""],
+  ["Erro de servidor ou expirado", "Reenviar como está", ""]
+ ],
+ "cena-3-codigo": [
+  ["Fórmula", "<pre>pior_caso =\n  intervalo_entre_envios\n  + 24h\n  + tempo_de_pos_processamento</pre>", ""],
+  ["Exemplo com meta de 30 h", "<pre>30h &gt;= 4h + 24h + 2h</pre>", "bom"]
+ ],
+ "cena-4-titulo": [["", "Um item não enxerga o outro.", ""]],
+ "cena-4-p-0": [
+  ["Itens independentes", "Um não lê a saída de outro<br>Ordem de inclusão ≠ ordem de execução", ""],
+  ["custom_id", "Serve para correlacionar, <u>não</u> para passar dados", "ruim"],
+  ["Etapas em cadeia", "Lote 1 termina → envia o lote 2<br>Cada um leva até 24 h", ""],
+  ["Some os piores casos", "Passou da folga? Use chamadas <u>síncronas</u>", "bom"]
+ ],
+ "cena-4-p-1": [
+  ["Aceita", "Declarar ferramentas", "bom"],
+  ["Não faz", "Executar as suas, com qualquer opção de tool_choice", "ruim"],
+  ["Sem streaming", "Nada de resposta aos pedaços:<br>baixe após o lote encerrar", "ruim"]
+ ],
+ "cena-4-p-2": [
+  ["Rapidez", "Sem garantia, em qualquer horário ou tamanho", "ruim"],
+  ["Em até 24 h", "Cada item encerra:<br>concluído ou expirado", ""],
+  ["Prazo maior que 24 h", "A sobra serve para tratar falhas", "bom"],
+  ["Atenção", "Um segundo lote pode levar até <u>24 h</u> de novo", ""]
+ ],
+ "cena-5-titulo": [["", "Cada falha pede uma leitura diferente.", ""]],
+ "cena-5-p-0": [
+  ["errored", "Teve erro: pedido inválido ou falha do servidor", "ruim"],
+  ["expired", "Não chegou ao modelo em 24 h<br>Sem cobrança; pode reenviar", ""],
+  ["29 dias", "Prazo para baixar resultados; não tem relação com essas falhas", ""],
+  ["Recusa do modelo", "É outra coisa", ""]
+ ],
+ "cena-5-p-1": [
+  ["Repetir ou cortar", "Reenvio igual repete o erro<br>Cortar o fim perde conteúdo", "ruim"],
+  ["Dividir em partes", "O tratamento para o excesso de contexto", "bom"],
+  ["Juntar tudo em um pedido", "Estoura o contexto e mistura os casos", "ruim"]
+ ],
+ "cena-5-p-2": [
+  ["O que economiza", "Lote + acerto na 1ª passada, com amostra das variações", "bom"],
+  ["Reduzir max_tokens", "Corta análises; o preço por token não muda", "ruim"],
+  ["Mais paralelismo síncrono", "Só termina antes, pelo mesmo preço", "ruim"],
+  ["Enviar duas vezes", "Dobra o custo", "ruim"]
+ ],
+ "cenas": [
+  {
+   "pontos": ["O que o lote cobra e o que não promete", "Quais trabalhos toleram espera", "Quando usar a API síncrona"],
+   "chave": "Se há alguém parado esperando, use a API síncrona.",
+   "fluxo": []
+  },
+  {
+   "pontos": ["O que vai em cada item", "Como casar resposta e pedido", "Limites e prazo dos resultados"],
+   "chave": "Correlacione sempre pelo custom_id, nunca pela posição.",
+   "fluxo": []
+  },
+  {
+   "pontos": ["Por que não há ida e volta de ferramentas", "Alternativas quando há decisão no meio", "Extração com schema em lote"],
+   "chave": "O lote não executa as suas ferramentas no meio de um item.",
+   "fluxo": []
+  },
+  {
+   "pontos": ["Como calcular o pior caso do SLA", "Por que testar numa amostra", "O que fazer com cada falha"],
+   "chave": "Pior caso: intervalo entre envios + 24 h + pós-processamento.",
+   "fluxo": ["cena-3-p-1"]
+  },
+  {
+   "pontos": ["Itens não passam dados entre si", "O que o lote não faz", "Por que não contar com rapidez"],
+   "chave": "Etapa que depende da anterior exige outro lote.",
+   "fluxo": []
+  },
+  {
+   "pontos": ["errored, expired e recusa", "Excesso de contexto", "O que de fato economiza"],
+   "chave": "Economia vem do lote e do acerto na primeira passada.",
+   "fluxo": []
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "cena-0-p-0": [
+  ["O que o prompt pede", "Local<br>Problema<br>Severidade<br>Correção sugerida", ""],
+  ["O que volta", "Arquivo A: tudo preenchido<br>Arquivo B: parágrafo solto, sem linha", "ruim"],
+  ["Mais uma frase", "Reforçar a descrição <u>rende pouco</u>", "ruim"],
+  ["Formato preenchido", "Um exemplo pronto <u>mostra</u> a saída que a descrição não conseguiu fixar", "bom"]
+ ],
+ "cena-0-p-1": [
+  ["Quantidade", "<u>2 a 4</u> exemplos, variados<br>(guia do exame)", "bom"],
+  ["Onde gastar", "Nos casos <u>ambíguos</u>", "bom"],
+  ["Custo", "Cada exemplo consome tokens em <u>toda</u> chamada", ""],
+  ["Onde não gastar", "No caso óbvio que o modelo já acerta", "ruim"]
+ ],
+ "cena-0-codigo": [
+  ["O formato, já preenchido", "<pre>&lt;example&gt;\nlocal: src/pagamento/estorno.ts:42\nproblema: estorno parcial usa o valor total do pedido\nseveridade: major\ncorrecao: usar item.valorPago em vez de pedido.total\n&lt;/example&gt;</pre>", "bom"]
+ ],
+ "cena-1-p-0": [
+  ["Duas ferramentas possíveis", "“Verifique meu último pedido”<br>Cliente ou pedido?", ""],
+  ["Teste incompleto", "A função está coberta.<br>O ramo de erro, não.", ""],
+  ["O que o exemplo mostra", "A <u>escolha</u> e <u>por que</u> a alternativa foi descartada", "bom"]
+ ],
+ "cena-1-p-1": [
+  ["Com a razão", "Aprende o <u>princípio</u> e aplica a situações que você não listou", "bom"],
+  ["Sem a razão", "Tende a imitar a <u>superfície</u> do exemplo", "ruim"],
+  ["Na prática", "Todos os exemplos acusam um try/catch<br>→ todo try/catch vira problema", "ruim"]
+ ],
+ "cena-1-codigo": [
+  ["O pedido", "<pre>pedido: \"o teste de calcularFrete\npassa, falta algo?\"</pre>", ""],
+  ["A decisão", "<pre>decisao: reportar lacuna no\nramo peso &gt; 30 kg</pre>", "bom"],
+  ["A razão", "<pre>por_que: a linha é executada no\narquivo, mas nenhum caso entra no\nramo; cobertura por função\nesconderia isso</pre>", "bom"]
+ ],
+ "cena-2-p-0": [
+  ["Aceitável", "Padrão do time que <u>parece</u> suspeito", "bom"],
+  ["Defeito", "Código parecido que <u>é</u> problema", "ruim"],
+  ["Só positivos", "Ensinam o modelo a procurar", ""],
+  ["Com contraexemplo", "Ensina também <u>onde parar</u>", "bom"]
+ ],
+ "cena-2-codigo": [
+  ["Aceitável: métrica é acessória", "<pre>// falha ignorada de propósito\n// e registrada\nawait metricas.enviar(evento)\n  .catch(e =&gt;\n    log.debug('metrica', e));</pre>", "bom"],
+  ["Problema: está no pagamento", "<pre>// falha de cobrança engolida,\n// o pedido segue como pago\nawait gateway.cobrar(pedido)\n  .catch(() =&gt; {});</pre>", "ruim"]
+ ],
+ "cena-3-p-0": [
+  ["Citações e referências", "Artigo A: no texto<br>Artigo B: bibliografia numerada", ""],
+  ["Metodologia", "Artigo A: seção própria<br>Artigo B: espalhada em parágrafos", ""],
+  ["Prompt com um só layout", "Campos vazios, mesmo com a informação presente", "ruim"],
+  ["Ou pior", "Valores <u>inventados</u>", "ruim"]
+ ],
+ "cena-3-p-1": [
+  ["Variação estrutural", "Um exemplo para cada layout que importa", "bom"],
+  ["Campo que não existe", "Um exemplo em que a resposta certa é <u>null</u>", "bom"],
+  ["Efeito", "Menos alucinação em medidas como “uns dois palmos” e menos preenchimento forçado", ""]
+ ],
+ "cena-3-p-2": [
+  ["Limite do exemplo", "Não garante conformidade de formato", "ruim"],
+  ["Para o formato", "Tool use ou structured outputs", "bom"],
+  ["Para o julgamento", "Exemplos", "bom"]
+ ],
+ "cena-3-codigo": [
+  ["Informação presente", "<pre>{ \"entrada\": \"Amostra descrita no\n    3º parágrafo: 48 pacientes.\",\n  \"saida\": {\n    \"amostra\": 48,\n    \"onde\": \"corpo do texto\" } }</pre>", "bom"],
+  ["Informação ausente", "<pre>{ \"entrada\": \"Relato editorial,\n    sem estudo próprio.\",\n  \"saida\": {\n    \"amostra\": null,\n    \"onde\": null } }</pre>", ""]
+ ],
+ "cena-4-p-0": [
+  ["Fonte informal", "“um punhado”", ""],
+  ["No exemplo", "Texto mantido como está<br>Número: <u>null</u>", "bom"],
+  ["Dado criado", "Média convertida<br>Percentual padrão<br>Data de hoje", "ruim"],
+  ["Item descartado", "Perde informação que existe", "ruim"]
+ ],
+ "cena-4-p-1": [
+  ["Calcular ≠ inventar", "Vale quando todos os ingredientes estão no documento", ""],
+  ["Há data de emissão", "Emissão + prazo = vencimento<br>Formato AAAA-MM-DD (ISO 8601)", "bom"],
+  ["Sem data de emissão", "Vencimento: <u>null</u>", ""]
+ ],
+ "cena-4-p-2": [
+  ["Ramo", "Cada caminho de uma decisão, como o caminho de erro de um if", ""],
+  ["Linha coberta, ramo não", "<pre>if (erro) {\n  tratar()  // nenhum teste entra\n}</pre>", "ruim"],
+  ["Exemplo útil", "Mostra essa situação e <u>reporta a lacuna</u>", "bom"],
+  ["Exemplo que ensina pouco", "Função sem teste algum<br>Relatório de cobertura sem decisão", "ruim"]
+ ],
+ "cena-4-p-3": [
+  ["Poucos, com a razão", "Generalizam para padrões novos", "bom"],
+  ["Lista enorme ou só nomes", "Gasta tokens e incentiva a imitação", "ruim"],
+  ["Desempate fixo", "“Sempre a ação de menor impacto”<br>Pode contrariar quem pediu", "ruim"]
+ ],
+ "cena-5-p-0": [
+  ["Repetir a descrição", "Maiúsculas, vários pontos, tom imperativo: o mesmo texto que já não bastou", "ruim"],
+  ["Aumentar max_tokens", "Só ajuda se <u>stop_reason = max_tokens</u>, ou seja, resposta cortada", ""],
+  ["Campo não escrito", "Um teto maior não o cria", "ruim"],
+  ["Trocar de modelo pela janela", "Só faz sentido com sinal de que o conteúdo não coube", ""]
+ ],
+ "cena-5-p-1": [
+  ["Temperatura", "Controla quanto a escolha das palavras varia", ""],
+  ["O que não faz", "Não ensina um layout<br>Não explica falha que se repete no mesmo tipo de documento", "ruim"],
+  ["Na API atual", "A documentação recomenda não enviar; versões novas rejeitam", ""]
+ ],
+ "cena-5-p-2": [
+  ["Juntar duas execuções", "Cada execução é independente", "ruim"],
+  ["Regex depois", "Busca padrões no texto, mas não recupera o campo que não veio", "ruim"],
+  ["“Lembre o formato anterior”", "Não há memória entre execuções independentes", "ruim"]
+ ],
+ "cena-5-p-3": [
+  ["Campo obrigatório no schema", "Não diz onde procurar e pressiona a inventar quando falta", "ruim"],
+  ["Renomear ou tirar a estrutura", "Também não ensina o layout", "ruim"],
+  ["Garantir o formato", "<u>Tool use</u> ou <u>structured outputs</u>, guiados por um schema", "bom"],
+  ["Mais exemplos", "Melhoram a consistência sem virar garantia, e não a atrapalham", ""]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Instrução longa, saída irregular",
+    "Mostrar o formato preenchido",
+    "Quantos exemplos e onde gastar"
+   ],
+   "chave": "Quando descrever não basta, mostre poucos exemplos preenchidos.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Onde há duas ações plausíveis",
+    "Por que a razão importa",
+    "Exemplo: lacuna em um ramo"
+   ],
+   "chave": "Exemplo bom mostra a decisão e a razão de descartar a alternativa.",
+   "fluxo": [
+    "cena-1-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Pares para reduzir false positives",
+    "O papel do contraexemplo",
+    "Dois .catch com efeitos diferentes"
+   ],
+   "chave": "O contraexemplo ensina onde parar.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Layouts diferentes, campos vazios",
+    "Um exemplo por variação, inclusive null",
+    "O que o exemplo não garante"
+   ],
+   "chave": "Exemplos cuidam do julgamento; o formato pede tool use ou structured outputs.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Valor informal não vira número",
+    "Calcular não é inventar",
+    "Linha coberta não é ramo coberto"
+   ],
+   "chave": "Mostre o caso difícil, com a razão, sem criar dado que não existe.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Ênfase, max_tokens e outro modelo",
+    "Temperatura e remendos no texto",
+    "O papel do schema"
+   ],
+   "chave": "Exemplo melhora a consistência; schema aplicado pela API garante o formato.",
+   "fluxo": []
+  }
+ ]
+}

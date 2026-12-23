@@ -1,0 +1,1 @@
+{"audio": "a5cac216569162958ebe.mp3", "marcas": [{"id": "cena-1-codigo", "inicio": 0.0, "fim": 10.156009070294784, "texto": "O laço revisa cada arquivo alterado separadamente e salva o relatório correspondente. Depois, outra chamada usa os diffs e os relatórios para verificar interações entre arquivos."}], "duracao": 10.156009070294784}

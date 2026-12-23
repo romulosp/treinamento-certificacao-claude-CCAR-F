@@ -1,0 +1,293 @@
+{
+ "cena-0-p-0": [
+  [
+   "Gatilho 1",
+   "O cliente pede um humano",
+   ""
+  ],
+  [
+   "Gatilho 2",
+   "A política não cobre o caso ou abre exceção",
+   ""
+  ],
+  [
+   "Gatilho 3",
+   "O agente não consegue avançar",
+   ""
+  ],
+  [
+   "Não é gatilho",
+   "Caso com vários passos, todos previstos na política",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "A regra diz",
+   "Ajuste de preço do <u>próprio site</u>",
+   ""
+  ],
+  [
+   "O cliente pede",
+   "Cobrir o preço de um concorrente",
+   ""
+  ],
+  [
+   "Negar ou conceder",
+   "É inventar política",
+   "ruim"
+  ],
+  [
+   "Ação",
+   "Passar adiante com o contexto",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Pedido",
+   "“Quero falar com uma pessoa”",
+   ""
+  ],
+  [
+   "Cumpra",
+   "Na hora",
+   "bom"
+  ],
+  [
+   "Não faça",
+   "Rodar três consultas antes<br>Tentar convencer o cliente",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Frustração",
+   "“Isso é um absurdo, meu pacote veio errado”",
+   ""
+  ],
+  [
+   "Reconhecer",
+   "O incômodo do cliente",
+   ""
+  ],
+  [
+   "Resolver",
+   "Oferecer a solução concreta",
+   "bom"
+  ],
+  [
+   "Escalar",
+   "Se o cliente reiterar que prefere um humano",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Sentimento",
+   "Mede humor, <u>não dificuldade</u>",
+   "ruim"
+  ],
+  [
+   "Exemplo",
+   "Furioso com caso trivial<br>Educado pedindo exceção séria",
+   ""
+  ],
+  [
+   "Confiança autodeclarada",
+   "Não é calibrada: pode estar seguro justamente onde erra",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Classificador separado",
+   "Pode ser útil em escala",
+   ""
+  ],
+  [
+   "Exige",
+   "Dados rotulados e operação",
+   ""
+  ],
+  [
+   "Antes disso",
+   "Escreva os critérios que faltam",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "No system prompt",
+   "O que escala e o que se resolve",
+   "bom"
+  ],
+  [
+   "Exemplos de fronteira",
+   "De 2 a 4, com o motivo da decisão",
+   "bom"
+  ],
+  [
+   "Só a lista",
+   "Deixa margem",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Prompt",
+   "É orientação",
+   ""
+  ],
+  [
+   "Regra que não pode falhar",
+   "Estorno acima de um teto: bloqueie com hook ou gate na tool",
+   "bom"
+  ],
+  [
+   "Depois do bloqueio",
+   "Redirecione para a fila humana",
+   ""
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "Hook",
+   "Seu código roda em momentos definidos, como antes da tool, e pode impedir a chamada",
+   "bom"
+  ],
+  [
+   "Gate na tool",
+   "Dentro da ferramenta: confere o dado real e recusa se a regra não permitir",
+   "bom"
+  ],
+  [
+   "Não impedem o erro",
+   "Maiúsculas no alerta<br>Justificativa do modelo<br>Revisão no dia seguinte",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Critérios e um exemplo",
+   "<pre>## Escalar (use escalate_to_human)\n- Cliente pede atendente: imediatamente.\n- Política não menciona ou permite interpretar.\n## Resolver sozinho\n- Troca ou estorno dentro das regras.\n\n&lt;exemplo&gt;\nCliente: \"Vi 15% mais barato em outra loja.\"\nAção: escalar. A política trata só de preços\ndo nosso site.\n&lt;/exemplo&gt;</pre>",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Retorno",
+   "get_customer devolve três “Ana Souza”",
+   ""
+  ],
+  [
+   "Escolher por palpite",
+   "A mais recente ou a de maior gasto: acesso a dados de terceiros",
+   "ruim"
+  ],
+  [
+   "Perguntar",
+   "E-mail, número do pedido ou data, antes de seguir",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "A tool sinaliza",
+   "Um indicador de ambiguidade",
+   "bom"
+  ],
+  [
+   "E ajuda a desempatar",
+   "Devolve os campos úteis",
+   "bom"
+  ],
+  [
+   "Sem expor",
+   "Dados sensíveis dos outros registros",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "Vale para qualquer alvo",
+   "Trechos de código, branches ou normas com o mesmo apelido",
+   ""
+  ],
+  [
+   "Antes de agir",
+   "Liste as candidatas, mostre em que diferem e pergunte qual é",
+   "bom"
+  ],
+  [
+   "Ação destrutiva",
+   "Escolher por palpite ou agir sobre todas, mesmo havendo como recuperar",
+   "ruim"
+  ],
+  [
+   "Escalar ou recusar",
+   "Só quando a pergunta não basta",
+   ""
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Retorno ambíguo da tool",
+   "<pre>{ \"matches\": 3,\n  \"status\": \"ambiguous\",\n  \"disambiguate_with\": [\"email\", \"order_id\"] }</pre>",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Os três gatilhos para escalar",
+    "Complexidade não é gatilho",
+    "Quando a política silencia"
+   ],
+   "chave": "Escale por pedido, lacuna de política ou falta de avanço.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Pedido explícito por um humano",
+    "Frustração com problema solúvel",
+    "Quando escalar depois"
+   ],
+   "chave": "Pedido explícito se cumpre na hora; frustração se acolhe e resolve.",
+   "fluxo": [
+    "cena-1-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Sentimento não mede dificuldade",
+    "Confiança declarada não é calibrada",
+    "Quando pensar em classificador"
+   ],
+   "chave": "Antes de um classificador, escreva os critérios que faltam.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Critérios e exemplos no prompt",
+    "O que precisa ser garantido por código",
+    "Hook e gate na tool"
+   ],
+   "chave": "Prompt orienta; regra que não pode falhar se bloqueia por código.",
+   "fluxo": [
+    "cena-3-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Vários clientes com o mesmo nome",
+    "Como a tool pode ajudar",
+    "Outros alvos ambíguos"
+   ],
+   "chave": "Alvo ambíguo: pergunte antes de agir.",
+   "fluxo": [
+    "cena-4-p-0"
+   ]
+  }
+ ]
+}

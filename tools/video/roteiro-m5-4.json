@@ -1,0 +1,316 @@
+{
+ "cena-0-p-0": [
+  [
+   "Antes",
+   "Fala da classe que ele mesmo leu",
+   "bom"
+  ],
+  [
+   "Uma hora depois",
+   "Fala de “o padrão típico nesse tipo de projeto”",
+   "ruim"
+  ],
+  [
+   "Sinal",
+   "Achados concretos diluídos ou resumidos; respostas se contradizem",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Externalize",
+   "Os achados vão para fora da conversa",
+   "bom"
+  ],
+  [
+   "Reduza",
+   "O contexto",
+   "bom"
+  ],
+  [
+   "Reinjete",
+   "O que importa",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Pedido verboso",
+   "“Liste todos os testes que tocam pagamento”",
+   ""
+  ],
+  [
+   "Subagente",
+   "Faz dezenas de leituras no contexto dele",
+   ""
+  ],
+  [
+   "Volta um resumo",
+   "A conversa principal fica com o desenho geral e as decisões",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Explore",
+   "Subagente do Claude Code, somente leitura",
+   ""
+  ],
+  [
+   "Entre fases",
+   "Resuma o que foi descoberto",
+   "bom"
+  ],
+  [
+   "Próximos subagentes",
+   "Ponha o resumo no prompt: eles não herdam a conversa",
+   "bom"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "Embutido",
+   "Explore já vem pronto; .claude/agents é para subagentes próprios",
+   ""
+  ],
+  [
+   "O que garante",
+   "Não edita arquivos e não enche a conversa com a saída das buscas",
+   "bom"
+  ],
+  [
+   "Delegue",
+   "Tarefa que gera muita saída",
+   "bom"
+  ],
+  [
+   "Fique na conversa",
+   "Consulta trivial, edição pequena ou decisão com o usuário",
+   ""
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Pedido ao subagente",
+   "<pre>Use um subagente para mapear quem chama\nPaymentGateway.refund.\nContexto já confirmado: o módulo legado está\nem billing/v1 e não usa a fila.\nDevolva: arquivo:linha, condição de chamada\ne testes existentes.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Registrar",
+   "Achados em um arquivo de notas de investigação",
+   "bom"
+  ],
+  [
+   "Consultar",
+   "Ler o arquivo antes de responder perguntas posteriores",
+   "bom"
+  ],
+  [
+   "Sobrevive",
+   "Não sofre compaction nem se perde no /clear",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Escreva",
+   "Fatos com endereço (arquivo, classe, linha), decisões e dúvidas",
+   "bom"
+  ],
+  [
+   "Nota vaga",
+   "Não ajuda",
+   "ruim"
+  ],
+  [
+   "Nota desatualizada",
+   "Atrapalha: corrija quando o código mudar",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Scratchpad da investigação",
+   "<pre># notas/estorno.md\n- Entrada: api/refunds.py:41\n  (RefundController.create)\n- Regra de teto:\n  domain/refund_policy.py:RefundPolicy.limit\n- Em aberto: o job reconcile.py chama\n  o gateway direto?</pre>",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "/compact",
+   "Troca o histórico por um resumo; o foco pode ser orientado",
+   ""
+  ],
+  [
+   "Quando",
+   "Antes de fase nova, com muita saída de descoberta",
+   "bom"
+  ],
+  [
+   "/clear",
+   "Zera: para trocar de assunto",
+   ""
+  ],
+  [
+   "/context",
+   "Mostra o que ocupa espaço",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Recarregados",
+   "CLAUDE.md da raiz e regras sem paths",
+   "bom"
+  ],
+  [
+   "Só ao tocar o arquivo",
+   "Regras com paths e CLAUDE.md de subdiretório",
+   ""
+  ],
+  [
+   "Só na conversa",
+   "Pode se perder no resumo: ponha no scratchpad antes",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "Regra com paths",
+   "Arquivo em .claude/rules que declara para quais caminhos vale",
+   ""
+  ],
+  [
+   "Entra no contexto",
+   "Quando o Claude lê ou edita um arquivo correspondente",
+   ""
+  ],
+  [
+   "Após a compaction",
+   "O disco não muda: volta no próximo acesso, na mesma sessão",
+   "bom"
+  ]
+ ],
+ "cena-3-p-3": [
+  [
+   "/memory",
+   "Lista e abre os arquivos de memória para editar",
+   ""
+  ],
+  [
+   "/init",
+   "Analisa o projeto e gera um CLAUDE.md inicial",
+   ""
+  ],
+  [
+   "Nenhum dos dois",
+   "Reduz o histórico",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Ver e compactar com foco",
+   "<pre>/context\n/compact preserve o mapa do fluxo de estorno e as perguntas em aberto</pre>",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Cada agente exporta",
+   "Concluído, parcial, pendente e achados, em local conhecido",
+   ""
+  ],
+  [
+   "Na retomada",
+   "O coordenador lê o manifesto",
+   ""
+  ],
+  [
+   "Injeta nos prompts",
+   "Só o que cada agente precisa",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "--resume",
+   "Reaproveita a conversa",
+   ""
+  ],
+  [
+   "Manifesto",
+   "Funciona mesmo sem a conversa, ou com ela velha",
+   "bom"
+  ],
+  [
+   "Para pessoas",
+   "É legível por humanos",
+   "bom"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Manifesto de estado",
+   "<pre>{ \"run\": \"2026-12-20-a\",\n  \"agents\": [\n    { \"id\": \"mapear-apis\", \"status\": \"done\",\n      \"state\": \"state/apis.json\" },\n    { \"id\": \"rastrear-jobs\", \"status\": \"partial\",\n      \"state\": \"state/jobs.json\",\n      \"next\": \"jobs/nightly\" }\n  ] }</pre>",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Como a degradação aparece",
+    "O que ela indica",
+    "O que fazer em vez de insistir"
+   ],
+   "chave": "Resposta genérica sobre código já lido é sinal de diluição.",
+   "fluxo": [
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Buscas que geram muita saída",
+    "O subagente Explore",
+    "Quando delegar compensa"
+   ],
+   "chave": "O subagente gasta o contexto dele e devolve um resumo.",
+   "fluxo": [
+    "cena-1-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Achados em arquivo",
+    "O que vale a pena anotar",
+    "Manter a nota atualizada"
+   ],
+   "chave": "O que está no arquivo não depende do histórico.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "compact, clear e context",
+    "O que volta após a compaction",
+    "Comandos que não reduzem o histórico"
+   ],
+   "chave": "Antes de compactar, ponha no scratchpad o que não pode sumir.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Estado exportado por cada agente",
+    "O manifesto na retomada",
+    "Diferença para o --resume"
+   ],
+   "chave": "O manifesto de estado permite retomar sem a conversa.",
+   "fluxo": [
+    "cena-4-p-0"
+   ]
+  }
+ ]
+}

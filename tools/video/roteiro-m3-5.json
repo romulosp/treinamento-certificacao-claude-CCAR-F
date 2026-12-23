@@ -1,0 +1,304 @@
+{
+ "cena-0-p-0": [
+  [
+   "Só prosa",
+   "“Normalize os telefones”: cada leitura dá um resultado",
+   "ruim"
+  ],
+  [
+   "Pares entrada → saída",
+   "Dois ou três exemplos fixam a regra",
+   "bom"
+  ],
+  [
+   "Inclua",
+   "Um caso difícil",
+   ""
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Caso comum",
+   "<pre>\"(11) 9 8765-4321\"\n-&gt; \"+5511987654321\"</pre>",
+   ""
+  ],
+  [
+   "Caso difícil: ramal",
+   "<pre>\"011 3333-4444 r.12\"\n-&gt; \"+551133334444;ext=12\"</pre>",
+   ""
+  ],
+  [
+   "Vazio",
+   "<pre>\"\"\n-&gt; null</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "1. Antes do código",
+   "Testes: comportamento, bordas e desempenho",
+   ""
+  ],
+  [
+   "2. Implementar",
+   "O Claude escreve o código",
+   ""
+  ],
+  [
+   "3. Ciclo",
+   "Rodar, colar a falha, corrigir",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Vago",
+   "“Ainda não está bom”",
+   "ruim"
+  ],
+  [
+   "Concreto",
+   "A saída da falha, com esperado e obtido",
+   "bom"
+  ],
+  [
+   "Contrato",
+   "Diga que o teste não se ajusta para passar",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Rodar e colar a falha",
+   "<pre>pytest tests/test_importacao.py -q</pre>",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Domínio novo",
+   "Peça para ser entrevistado antes do código",
+   ""
+  ],
+  [
+   "Perguntas sobre",
+   "Invalidação de cache<br>Concorrência",
+   ""
+  ],
+  [
+   "E também",
+   "Modos de falha<br>Quem pode ver o quê",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Entrevista",
+   "Você responde",
+   ""
+  ],
+  [
+   "Spec",
+   "As respostas ficam registradas",
+   ""
+  ],
+  [
+   "Implementação",
+   "A partir da spec, de preferência em sessão nova",
+   "bom"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "O pedido",
+   "<pre>Quero adicionar cache às consultas de preço. Antes de codar, me entreviste\nsobre invalidação, consistência e falhas, uma pergunta por vez.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Vago",
+   "“Trate os nulos”",
+   "ruim"
+  ],
+  [
+   "Concreto",
+   "Linha de entrada<br>Saída esperada<br>Erro atual",
+   "bom"
+  ],
+  [
+   "Decisão que fica clara",
+   "Nulo vira vazio, vira default ou a linha é rejeitada?",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Interagem: uma mensagem",
+   "Schema mudou → afeta validação e mapeamento",
+   ""
+  ],
+  [
+   "Independentes: um por vez",
+   "Typo no log<br>Índice faltando",
+   ""
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Sinal",
+   "Duas correções seguidas falham no mesmo ponto",
+   "ruim"
+  ],
+  [
+   "Pare",
+   "Limpe o contexto",
+   ""
+  ],
+  [
+   "Recomece",
+   "Reescreva o pedido com o que aprendeu",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Continua ambíguo",
+   "Texto longo, enfático ou cheio de adjetivos",
+   "ruim"
+  ],
+  [
+   "Também não dá sinal",
+   "Repetir, trocar de modelo, mais turnos, muito dado sem saída esperada",
+   "ruim"
+  ],
+  [
+   "Poucos e variados",
+   "Um caso comum, um ambíguo e um inválido, com o resultado de cada",
+   "bom"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Não informa",
+   "“Quebrou de novo”<br>Impressão visual<br>Pedir garantia",
+   "ruim"
+  ],
+  [
+   "try/catch sozinho",
+   "O programa não para, mas o erro fica escondido",
+   "ruim"
+  ],
+  [
+   "Contorno em produção",
+   "Só transfere o defeito",
+   "ruim"
+  ],
+  [
+   "Verificável",
+   "Diz o que está errado e qual é o resultado correto",
+   "bom"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Testes depois",
+   "Tendem a confirmar os erros do código",
+   "ruim"
+  ],
+  [
+   "Testes antes",
+   "Seguram regressões: o que funcionava e parou",
+   "bom"
+  ],
+  [
+   "Asserção",
+   "Compara o obtido com o esperado",
+   ""
+  ],
+  [
+   "Teste parece errado?",
+   "O modelo aponta e discute; não remove nem enfraquece",
+   "bom"
+  ]
+ ],
+ "cena-5-p-3": [
+  [
+   "Pergunte também",
+   "Ordem de processamento<br>Idempotência: repetir sem duplicar efeito",
+   ""
+  ],
+  [
+   "A spec faz",
+   "Guia a implementação e a revisão; pode ser revisada",
+   "bom"
+  ],
+  [
+   "A spec não faz",
+   "Não executa verificação nem substitui testes ou CLAUDE.md",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Quando a prosa é ambígua",
+    "Pares de entrada e saída",
+    "Um caso difícil"
+   ],
+   "chave": "Exemplos concretos fixam a regra melhor que um parágrafo.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Testes antes do código",
+    "Rodar, colar, corrigir",
+    "O teste é o contrato"
+   ],
+   "chave": "A falha concreta é o melhor retorno.",
+   "fluxo": [
+    "cena-1-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Entrevista antes de codar",
+    "O que as perguntas revelam",
+    "Spec e sessão nova"
+   ],
+   "chave": "Em domínio novo, deixe o Claude perguntar primeiro.",
+   "fluxo": [
+    "cena-2-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "O pedido vago",
+    "O dado concreto",
+    "A semântica sem adivinhação"
+   ],
+   "chave": "Mostre entrada, saída esperada e erro atual.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Problemas que interagem",
+    "Problemas independentes",
+    "Quando recomeçar"
+   ],
+   "chave": "Juntos se interagem; um de cada vez se são independentes.",
+   "fluxo": [
+    "cena-4-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "O que não dá sinal",
+    "Retorno verificável",
+    "Testes e especificação"
+   ],
+   "chave": "O modelo precisa de um resultado que se possa conferir.",
+   "fluxo": []
+  }
+ ]
+}

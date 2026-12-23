@@ -1,0 +1,267 @@
+{
+ "cena-0-p-0": [
+  [
+   "Grep: conteúdo",
+   "Quem chama calcularFrete<br>Onde nasce “saldo insuficiente”",
+   "bom"
+  ],
+  [
+   "Glob: caminho e nome",
+   "**/*.test.tsx<br>Arquivos de migração",
+   "bom"
+  ],
+  [
+   "Erro clássico",
+   "Glob para achar chamadas; Grep para listar por extensão",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Read",
+   "Abre um caminho que você já conhece",
+   ""
+  ],
+  [
+   "Read não faz",
+   "Listar pastas nem procurar",
+   "ruim"
+  ],
+  [
+   "Grep e Glob",
+   "Só localizam; não alteram nada",
+   "bom"
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Versões atuais",
+   "Linux, macOS e WSL: Grep e Glob fora do conjunto padrão",
+   ""
+  ],
+  [
+   "Não é defeito",
+   "Nem exige servidor MCP",
+   "bom"
+  ],
+  [
+   "Como busca",
+   "grep e find pelo Bash",
+   ""
+  ],
+  [
+   "Continua valendo",
+   "Conteúdo x nome",
+   "bom"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Grep: chamadas",
+   "<pre>pattern: \"calcularFrete\\(\"\nglob: \"src/**/*.ts\"</pre>",
+   ""
+  ],
+  [
+   "Grep: mensagem",
+   "<pre>pattern:\n \"saldo insuficiente\"</pre>",
+   ""
+  ],
+  [
+   "Glob: testes",
+   "<pre>pattern:\n \"**/*.test.tsx\"</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Edit",
+   "Troca um trecho exato e <u>único</u>; não toca no resto",
+   "bom"
+  ],
+  [
+   "Trecho repetido",
+   "Amplie com contexto vizinho",
+   ""
+  ],
+  [
+   "Sem âncora única",
+   "Read do arquivo inteiro → Write",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Write: arquivo novo",
+   "Ótimo",
+   "bom"
+  ],
+  [
+   "Write sem ler",
+   "Perigoso: substitui o arquivo todo",
+   "ruim"
+  ],
+  [
+   "Bash",
+   "Executar: testes, build, git",
+   ""
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "replace_all",
+   "Quando <u>todas</u> as ocorrências devem mudar",
+   "bom"
+  ],
+  [
+   "Só uma deve mudar",
+   "replace_all estraga as demais",
+   "ruim"
+  ],
+  [
+   "Repetir o Edit ambíguo",
+   "Dá a mesma falha",
+   "ruim"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Ambíguo",
+   "<pre>old_string:\n \"timeout: 30\"\naparece 4 vezes</pre>",
+   "ruim"
+  ],
+  [
+   "Único",
+   "<pre>old_string:\n \"pagamento:\\n\n  timeout: 30\"</pre>",
+   "bom"
+  ],
+  [
+   "Fallback",
+   "<pre>Read + Write</pre>",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Ler 50 arquivos",
+   "Gasta o contexto antes da primeira conclusão",
+   "ruim"
+  ],
+  [
+   "Comece",
+   "Grep: rotas, handlers, texto do erro",
+   "bom"
+  ],
+  [
+   "Siga",
+   "Leia, siga os imports e repita",
+   "bom"
+  ],
+  [
+   "Critério",
+   "Cada leitura responde a uma pergunta",
+   ""
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Rota",
+   "<pre>Grep \"POST /estornos\"\n-&gt; routes.ts</pre>",
+   ""
+  ],
+  [
+   "Controller",
+   "<pre>Read routes.ts\n-&gt; EstornoController</pre>",
+   ""
+  ],
+  [
+   "Serviço",
+   "<pre>Grep \"class\n EstornoController\"\n-&gt; Read\n-&gt; RefundService</pre>",
+   ""
+  ],
+  [
+   "Quem mais usa",
+   "<pre>Grep \"RefundService\"</pre>",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Só o nome original",
+   "Subestima o uso: há barrel ou wrapper",
+   "ruim"
+  ],
+  [
+   "1. Liste os nomes",
+   "Exportados no módulo e nos reexports",
+   "bom"
+  ],
+  [
+   "2. Busque cada um",
+   "Na base inteira",
+   "bom"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Original",
+   "<pre>cobrar</pre>",
+   ""
+  ],
+  [
+   "Renomeado",
+   "<pre>export { cobrar as\n chargeCustomer }</pre>",
+   ""
+  ],
+  [
+   "Envolvido",
+   "<pre>cobrarComRetry =\n comRetry(cobrar)</pre>",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Grep busca conteúdo, Glob busca nomes",
+    "O papel do Read",
+    "Versões sem Grep e Glob"
+   ],
+   "chave": "Conteúdo: Grep. Nome e caminho: Glob.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Edit com trecho único",
+    "Quando usar Write e Bash",
+    "replace_all"
+   ],
+   "chave": "Edit primeiro; sem âncora única, Read e Write.",
+   "fluxo": [
+    "cena-1-p-0",
+    "cena-1-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Não ler tudo de uma vez",
+    "Partir dos pontos de entrada",
+    "Seguir o fluxo"
+   ],
+   "chave": "Cada leitura responde a uma pergunta.",
+   "fluxo": [
+    "cena-2-p-0",
+    "cena-2-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Barrels e wrappers",
+    "Levantar todos os nomes",
+    "Buscar um por um"
+   ],
+   "chave": "Procure todos os nomes, não só o original.",
+   "fluxo": [
+    "cena-3-p-0"
+   ]
+  }
+ ]
+}

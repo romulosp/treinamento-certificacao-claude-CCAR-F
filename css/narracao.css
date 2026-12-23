@@ -1,0 +1,28 @@
+.narracao-entrada { margin-block: 1rem; }
+.narracao-player {
+  position: fixed;
+  z-index: 45;
+  bottom: max(.6rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(48rem, calc(100% - 1.2rem));
+  padding: .8rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  max-height: 50vh;
+  overflow: auto;
+}
+.narracao-player p { margin: 0 auto 0 0; }
+.narracao-player .linha { gap: .4rem; }
+.narracao-player button { padding: .45rem .6rem; }
+.narracao-aberta { padding-bottom: 55vh; }
+.narracao-linha-tempo { display: flex; align-items: center; gap: .6rem; margin: .4rem 0; }
+.narracao-linha-tempo input { flex: 1; min-width: 3rem; }
+.narracao-tempo { font-variant-numeric: tabular-nums; }
+.narracao-compacto .narracao-linha-tempo,
+.narracao-compacto .narracao-config { display: none; }
+.narracao-config label { display: block; margin: .35rem 0; }
+.narracao-config select { margin-inline-start: .4rem; }
+.narracao-trecho { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: .3rem; }
+.narracao-daqui { margin-bottom: .65rem; }
+@media print { .narracao-player, .narracao-entrada, .narracao-daqui { display: none !important; } }

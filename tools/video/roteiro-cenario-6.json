@@ -1,0 +1,172 @@
+{
+ "cena-0-p-0": [
+  [
+   "Tool use + JSON Schema",
+   "Elimina erro de sintaxe",
+   "bom"
+  ],
+  [
+   "tool_choice livre",
+   "O modelo decide",
+   ""
+  ],
+  [
+   "Alguma ferramenta",
+   "Obriga o uso de uma delas",
+   ""
+  ],
+  [
+   "Uma específica",
+   "Força aquela ferramenta",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Campo pode não existir",
+   "Aceite nulo, para o modelo não inventar",
+   "bom"
+  ],
+  [
+   "Classificação incerta",
+   "Enum com opção “outro” ou “incerto”",
+   "bom"
+  ],
+  [
+   "Sem essa saída",
+   "Classificação forçada",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Schema não garante",
+   "Soma correta nem valor no campo certo",
+   "ruim"
+  ],
+  [
+   "Valide",
+   "O significado, em código",
+   "bom"
+  ],
+  [
+   "Nova tentativa",
+   "Devolva o erro específico",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Informação ausente",
+   "Não está no documento",
+   ""
+  ],
+  [
+   "Repetir",
+   "Não ajuda",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Antes do lote",
+   "Teste o prompt em uma amostra",
+   "bom"
+  ],
+  [
+   "No lote",
+   "custom_id liga cada resposta ao documento",
+   ""
+  ],
+  [
+   "Depois",
+   "Reenvie só os que falharam",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Problema",
+   "Documento grande demais",
+   "ruim"
+  ],
+  [
+   "Saída possível",
+   "Dividir o documento",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Acurácia média",
+   "Esconde o segmento ruim",
+   "ruim"
+  ],
+  [
+   "Meça",
+   "Por tipo de documento e por campo",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Calibrar",
+   "Confiança por campo, com conjunto rotulado",
+   ""
+  ],
+  [
+   "Encaminhar",
+   "O incerto vai para revisão",
+   "bom"
+  ],
+  [
+   "Amostrar",
+   "Também o que parece certo",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Schema elimina erro de sintaxe",
+    "As opções de tool_choice",
+    "Nulo e enum com saída"
+   ],
+   "chave": "O schema deve permitir dizer que o dado não existe.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que o schema não garante",
+    "Validar o significado em código",
+    "Quando repetir não ajuda"
+   ],
+   "chave": "Forma válida não é informação correta.",
+   "fluxo": [
+    "cena-1-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Amostra antes do lote",
+    "custom_id e reenvio das falhas",
+    "Documento grande demais"
+   ],
+   "chave": "Teste em amostra, identifique com custom_id e reenvie falhas.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Métrica por segmento",
+    "Confiança calibrada por campo",
+    "Amostra do que parece certo"
+   ],
+   "chave": "Encaminhe o incerto e audite também o que parece certo.",
+   "fluxo": [
+    "cena-3-p-1"
+   ]
+  }
+ ]
+}

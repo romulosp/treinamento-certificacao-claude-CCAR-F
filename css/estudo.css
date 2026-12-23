@@ -1,0 +1,66 @@
+/* Aulas em cenas, cartões de revisão, trilhas e certificado (adaptado do treinamento-qa, MIT). */
+.trilha{margin:0 0 22px}
+.modulos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.modulos li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--sutil)}
+.cena{margin:0}
+.cena h2{display:flex;align-items:baseline;gap:10px}
+.cena-n{font:600 .7rem/1 var(--mono);color:var(--acento);text-transform:uppercase;white-space:nowrap}
+.cenas-acoes{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 26px}
+pre{background:var(--fundo);border:1px solid var(--linha);border-radius:8px;padding:12px;overflow:auto;font-size:.8rem;line-height:1.5;white-space:pre;overflow-wrap:normal;max-width:100%}
+.nota-exame{border-left:4px solid var(--ambar)}
+.cartoes-virar{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cartoes-virar>li{display:flex}
+.virar{display:grid;width:100%;min-height:150px;text-align:left;cursor:pointer;perspective:900px;color:inherit}
+.virar>span{grid-area:1/1;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--linha);border-radius:12px;background:var(--superficie);backface-visibility:hidden;transition:transform .5s cubic-bezier(.2,0,0,1),visibility 0s .25s}
+.virar-verso{transform:rotateY(180deg);visibility:hidden}
+.virar[aria-pressed=true] .virar-frente{transform:rotateY(-180deg);visibility:hidden}
+.virar[aria-pressed=true] .virar-verso{transform:rotateY(0);visibility:visible}
+.virar-rotulo{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}
+.virar-dica{margin-top:auto;font-size:.74rem;color:var(--muted)}
+.certificado{padding:32px;border:3px double var(--borda);text-align:center;margin:18px 0}
+.certificado .nome{font-size:1.6rem;color:var(--texto)}
+.tabela{width:100%;border-collapse:collapse;margin:0 0 16px}
+.tabela td,.tabela th{border:1px solid var(--linha);padding:8px;text-align:left;vertical-align:top}
+.certa{color:var(--verde)}
+.explicacao{padding-left:18px}
+.explicacao li{margin-bottom:10px;color:var(--texto-suave)}
+.revisar-item{margin-bottom:14px}
+.opcao{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;cursor:pointer;background:var(--sutil);border:1px solid var(--borda);border-radius:8px;padding:13px 15px}
+@media(max-width:600px){.cartoes-virar{grid-template-columns:1fr}.virar{min-height:0}.certificado{padding:18px}}
+@media (prefers-reduced-motion:reduce){.virar>span{transition:none}}
+@media print{.virar>span{position:static;transform:none!important;visibility:visible!important}}
+
+/* Trilha e recursos da aula. */
+progress{width:100%;height:6px;accent-color:var(--acao);margin:0 0 14px}
+.grade.trilhas{align-items:start}
+.linha-tempo{list-style:none;margin:0 0 20px;padding:0 0 0 22px;border-left:2px solid var(--linha);display:grid;gap:12px}
+.etapa{position:relative}
+.etapa::before{content:'';position:absolute;left:-30px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--superficie);border:2px solid var(--muted)}
+.etapa.atual::before{border-color:var(--acento);background:var(--acento)}
+.etapa.feita::before{border-color:var(--verde);background:var(--verde)}
+.sumario{margin-bottom:20px}
+.sumario ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:8px 0 0;padding:0}
+.secao{margin:0 0 24px}
+.destaque-ideia,.destaque-pratica,.destaque-alerta{border-left:4px solid var(--acento);padding-left:16px}
+.destaque-pratica{border-color:var(--verde)}
+.destaque-alerta{border-color:var(--ambar)}
+.campos dt{font-weight:650;margin-top:8px}
+.campos dd{margin:2px 0 0;color:var(--texto-suave)}
+.confira{margin-top:12px;border:1px dashed var(--borda);border-radius:8px;padding:10px 14px}
+.confira p{margin:8px 0 0}
+.esquema{margin:0}
+.fluxo{list-style:none;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.no{flex:1 1 150px;display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--linha);border-radius:10px;background:var(--sutil);transition:opacity .4s,transform .4s}
+.no[data-visivel=nao]{opacity:.12;transform:translateY(8px)}
+.no-n{font:600 .7rem/1 var(--mono);color:var(--acento)}
+@media(max-width:600px){.fluxo{flex-direction:column}.no{flex-basis:auto}}
+@media(prefers-reduced-motion:reduce){.no{transition:none}}
+@media print{.no{opacity:1!important}.passos>[hidden]{display:block!important}}
+.grade.trilhas{margin-top:20px}
+.grade.trilhas .trilha{margin:0}
+.passos .cartoes-virar{display:block;margin:0}
+
+/* video explicativo da cena */
+.video-cena { margin: 0 0 1rem; }
+.video-cena video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b1222; }
+.video-cena figcaption { margin-top: .35rem; font-size: .9rem; }

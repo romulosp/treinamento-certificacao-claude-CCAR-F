@@ -1,0 +1,364 @@
+{
+ "cena-0-p-0": [
+  [
+   "Enviar",
+   "Histórico e definições de ferramentas vão para a Messages API",
+   ""
+  ],
+  [
+   "Responder",
+   "O Claude responde com um stop_reason",
+   ""
+  ],
+  [
+   "\"tool_use\"",
+   "Seu código executa as ferramentas e devolve os resultados",
+   "bom"
+  ],
+  [
+   "\"end_turn\"",
+   "O turno acabou",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "O modelo",
+   "Só <u>descreve</u> a chamada: um bloco tool_use",
+   ""
+  ],
+  [
+   "O bloco",
+   "<pre>tool_use\n  id\n  name\n  input</pre>",
+   ""
+  ],
+  [
+   "Seu código",
+   "Executa, autoriza e registra",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Continuar",
+   "Enquanto stop_reason for <u>\"tool_use\"</u>",
+   ""
+  ],
+  [
+   "Cada resultado",
+   "Um bloco tool_result com o tool_use_id correspondente",
+   ""
+  ],
+  [
+   "Devolver",
+   "Todos juntos em uma única mensagem de usuário, sem texto antes",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "O laço",
+   "<pre>while True:\n    r = client.messages.create(..., tools=TOOLS,\n                               messages=messages)\n    messages.append({\"role\": \"assistant\",\n                     \"content\": r.content})\n    if r.stop_reason != \"tool_use\":\n        break\n    results = [...]  # um tool_result por tool_use\n    messages.append({\"role\": \"user\",\n                     \"content\": results})</pre>",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Sem estado",
+   "A API não guarda nada entre requisições",
+   ""
+  ],
+  [
+   "Anexar, nesta ordem",
+   "1) resposta do assistant, com tool_use<br>2) tool_result",
+   ""
+  ],
+  [
+   "Se faltar um",
+   "O modelo repete chamadas ou a API rejeita a requisição",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "A ferramenta falhou",
+   "Devolva o tool_result mesmo assim",
+   ""
+  ],
+  [
+   "Como marcar",
+   "<pre>{\"type\": \"tool_result\",\n \"is_error\": true,\n \"content\": \"&lt;erro útil&gt;\"}</pre>",
+   "bom"
+  ],
+  [
+   "Por quê",
+   "Erro também é informação para a próxima decisão",
+   ""
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "Resultado vazio",
+   "O modelo conclui que não existe registro",
+   "ruim"
+  ],
+  [
+   "Mesma chamada de novo",
+   "Não corrige uma entrada inválida",
+   "ruim"
+  ],
+  [
+   "Abortar com stack trace",
+   "Encerra tarefa recuperável e expõe detalhes internos",
+   "ruim"
+  ],
+  [
+   "Comunicar",
+   "A falha se informa ao modelo, não se esconde",
+   "bom"
+  ]
+ ],
+ "cena-2-p-3": [
+  [
+   "tool_result",
+   "É o canal que responde a uma chamada",
+   "bom"
+  ],
+  [
+   "System prompt ou texto solto",
+   "O tool_use fica sem resposta e dados se misturam com instruções",
+   "ruim"
+  ],
+  [
+   "Aumentar max_tokens",
+   "Só limita o tamanho da resposta gerada",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Loop agêntico",
+   "O Claude escolhe a próxima ferramenta pelo que acabou de observar",
+   "bom"
+  ],
+  [
+   "Fluxo fixo",
+   "Árvore de decisão ou sequência no código escolhe de antemão",
+   ""
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Decisão do modelo",
+   "O caminho depende do que se descobre:<br>diagnóstico, investigação, atendimento variado",
+   ""
+  ],
+  [
+   "Sequência fixa",
+   "Passos sempre iguais ou ordem exigida pelo negócio",
+   ""
+  ],
+  [
+   "Operação regulada",
+   "Deixar o modelo decidir a ordem",
+   "ruim"
+  ],
+  [
+   "Juntos",
+   "O modelo decide, o código impõe limites",
+   "bom"
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "A diferença",
+   "Ambos chamam ferramentas. Muda <u>quem escolhe</u> o próximo passo.",
+   ""
+  ],
+  [
+   "Ganho do loop",
+   "Flexibilidade",
+   "bom"
+  ],
+  [
+   "Preço do loop",
+   "Menos previsibilidade e mais tokens: o histórico é reenviado a cada volta",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-3": [
+  [
+   "Tudo de uma vez",
+   "Enche o contexto e não permite consultar o que só depois se mostrou necessário",
+   "ruim"
+  ],
+  [
+   "Plano completo, sem retorno",
+   "O modelo perde a chance de se adaptar",
+   "ruim"
+  ],
+  [
+   "Loop",
+   "Cada resultado volta ao modelo antes do próximo passo",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Procurar \"tarefa concluída\"",
+   "A redação varia e pode vir antes de outra ferramenta",
+   "ruim"
+  ],
+  [
+   "\"Veio texto, acabou\"",
+   "Texto e tool_use aparecem na mesma resposta",
+   "ruim"
+  ],
+  [
+   "Sinal de controle",
+   "stop_reason",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Teto de iterações",
+   "Rede de segurança contra custo, não o critério normal de parada",
+   ""
+  ],
+  [
+   "Se disparar",
+   "Trate como falha e registre",
+   "ruim"
+  ],
+  [
+   "No Agent SDK",
+   "max_turns → error_max_turns<br>max_budget_usd → error_max_budget_usd",
+   ""
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "\"max_tokens\"",
+   "Resposta cortada: repita com limite maior",
+   ""
+  ],
+  [
+   "\"pause_turn\"",
+   "Ferramenta no servidor: reenvie o conteúdo para continuar",
+   ""
+  ],
+  [
+   "\"refusal\" · \"stop_sequence\"",
+   "Recusa<br>Uma sequência sua apareceu",
+   ""
+  ],
+  [
+   "Loop frágil",
+   "Trata tudo que não é tool_use como sucesso",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "max_tokens",
+   "Teto do tamanho da resposta, definido na requisição",
+   ""
+  ],
+  [
+   "tool_use cortado",
+   "Não execute nem complete campos com valores padrão",
+   "ruim"
+  ],
+  [
+   "Refaça",
+   "Nova requisição com max_tokens maior",
+   "bom"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "No servidor",
+   "Roda na Anthropic (ex.: busca na web): você não executa nem devolve tool_result",
+   ""
+  ],
+  [
+   "\"pause_turn\"",
+   "O ciclo interno atingiu o limite de iterações antes de terminar",
+   ""
+  ],
+  [
+   "Para continuar",
+   "Anexe o conteúdo como assistant e reenvie: mesmas ferramentas, sem nova mensagem de usuário",
+   "bom"
+  ],
+  [
+   "Atenção",
+   "A resposta pausada ainda não é a final",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O ciclo em torno da Messages API",
+    "O que o stop_reason decide",
+    "Quem de fato executa a ferramenta"
+   ],
+   "chave": "O modelo descreve a chamada; o seu código executa.",
+   "fluxo": [
+    "cena-0-p-0",
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Quando o loop continua",
+    "Como devolver os resultados",
+    "O laço em Python"
+   ],
+   "chave": "Continue enquanto stop_reason for \"tool_use\".",
+   "fluxo": [
+    "cena-1-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "A API não guarda estado",
+    "Como comunicar uma falha",
+    "Onde vai o resultado"
+   ],
+   "chave": "Anexe o tool_use e o tool_result ao histórico, inclusive nos erros.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Modelo decide ou fluxo fixo",
+    "Quando usar cada um",
+    "O custo da flexibilidade"
+   ],
+   "chave": "O modelo decide o caminho; o código impõe limites.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Sinais frágeis de término",
+    "O papel do teto de iterações",
+    "Limites no Agent SDK"
+   ],
+   "chave": "Quem encerra o loop é o stop_reason, não o texto.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Os outros valores de stop_reason",
+    "Resposta cortada no tool_use",
+    "Como tratar o pause_turn"
+   ],
+   "chave": "Nem tudo que não é tool_use significa sucesso.",
+   "fluxo": [
+    "cena-5-p-1"
+   ]
+  }
+ ]
+}

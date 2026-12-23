@@ -1,0 +1,337 @@
+{
+ "cena-0-p-0": [
+  [
+   "Retorno",
+   "“Operation failed” no pagamento",
+   "ruim"
+  ],
+  [
+   "Dúvidas do agente",
+   "Repetir?<br>Corrigir o valor?<br>Explicar a política?",
+   "ruim"
+  ],
+  [
+   "Chute 1",
+   "Insiste numa regra de negócio que nunca vai passar",
+   "ruim"
+  ],
+  [
+   "Chute 2",
+   "Desiste de um timeout que passaria na segunda vez",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Falha de execução",
+   "<pre>isError: true\ndentro do resultado;\no modelo lê e reage</pre>",
+   "bom"
+  ],
+  [
+   "Erro de protocolo",
+   "Erro JSON-RPC: ferramenta desconhecida ou requisição malformada",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Antes",
+   "<pre>Operation failed</pre>",
+   "ruim"
+  ],
+  [
+   "Depois",
+   "<pre>isError: true\n\"Data de retirada no passado.\nEnvie uma data futura\n(AAAA-MM-DD).\"</pre>",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Transient",
+   "Timeout, serviço fora<br><u>Repetir</u> costuma ajudar",
+   "bom"
+  ],
+  [
+   "Validation",
+   "Entrada inválida<br><u>Corrigir</u> e chamar de novo",
+   ""
+  ],
+  [
+   "Business",
+   "Viola regra<br>Não repetir: explicar ou escalar",
+   "ruim"
+  ],
+  [
+   "Permission",
+   "Sem autorização<br>Não repetir: pedir acesso",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Convenção sua",
+   "errorCategory<br>isRetryable",
+   ""
+  ],
+  [
+   "Não é",
+   "Parte do protocolo MCP",
+   "ruim"
+  ],
+  [
+   "O que importa",
+   "Os mesmos nomes em todas as ferramentas",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Para o agente",
+   "<pre>errorCategory: 'business'\nisRetryable: false</pre>",
+   ""
+  ],
+  [
+   "Para o modelo",
+   "<pre>message: 'Estorno acima de\nR$ 500 exige aprovação.'</pre>",
+   ""
+  ],
+  [
+   "Para o cliente",
+   "<pre>customerMessage: 'Vou\nencaminhar seu estorno\npara aprovação.'</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "isRetryable: false",
+   "Sem três chamadas numa regra que não muda",
+   "bom"
+  ],
+  [
+   "Um nome só",
+   "isRetryable ou retriable: escolha e mantenha",
+   ""
+  ],
+  [
+   "Texto ao cliente",
+   "Pode ser repassado",
+   "bom"
+  ],
+  [
+   "Fora do texto",
+   "Códigos internos e detalhes de infraestrutura",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Nada encontrado",
+   "Sucesso com lista vazia",
+   "bom"
+  ],
+  [
+   "Banco fora do ar",
+   "Falha",
+   "ruim"
+  ],
+  [
+   "Falha como []",
+   "“O cliente não tem pedidos”",
+   "ruim"
+  ],
+  [
+   "Vazio como erro",
+   "Repete uma consulta correta",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Busca concluída",
+   "<pre>isError: false\nmatches: []\nsearched:\n  \"email=ana@ex.com\"</pre>",
+   "bom"
+  ],
+  [
+   "Leitura",
+   "Zero correspondências é um resultado válido",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Subagente",
+   "Timeout: repete localmente, com limite e backoff",
+   ""
+  ],
+  [
+   "Sobe o que restar",
+   "Categoria<br>O que foi tentado<br>Resultados parciais",
+   ""
+  ],
+  [
+   "Subir tudo",
+   "Polui o coordenador",
+   "ruim"
+  ],
+  [
+   "Engolir a falha",
+   "Esconde lacuna no relatório",
+   "ruim"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "Falha",
+   "<pre>errorCategory:\n  \"transient\"\nisRetryable: true</pre>",
+   ""
+  ],
+  [
+   "Tentado",
+   "<pre>\"busca 'mercado\n  2025'\n(3 tentativas)\"</pre>",
+   ""
+  ],
+  [
+   "Parcial",
+   "<pre>partialResults:\n  url, title</pre>",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Envelope único",
+   "Categoria<br>Pode repetir?<br>Descrição legível<br>Texto ao cliente",
+   "bom"
+  ],
+  [
+   "Não basta",
+   "Só código, só o idioma ou mensagem educada sem esses dados",
+   "ruim"
+  ],
+  [
+   "Em validação",
+   "Campo errado<br>Formato esperado<br>Data de hoje, se ajudar",
+   "bom"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Permissão",
+   "Credencial vencida ou sem autorização<br>Pedir acesso",
+   "ruim"
+  ],
+  [
+   "Negócio",
+   "Horário, limite, turma lotada<br>Explicar; não contornar",
+   ""
+  ],
+  [
+   "Transitório",
+   "Indisponível, arquivo bloqueado, tempo esgotado",
+   "bom"
+  ],
+  [
+   "Backoff",
+   "1 s → 2 s → 4 s<br>com máximo de tentativas",
+   ""
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Falhas disfarçadas",
+   "Sucesso vazio<br>Registro em branco<br>Valor trocado",
+   "ruim"
+  ],
+  [
+   "O agente conclui",
+   "Que deu certo",
+   "ruim"
+  ],
+  [
+   "Verificação não rodou",
+   "Diga “não realizada”, na resposta e não só no log",
+   "bom"
+  ]
+ ],
+ "cena-5-p-3": [
+  [
+   "Limite no prompt",
+   "Corta retentativas úteis",
+   "ruim"
+  ],
+  [
+   "Encerrar a sessão",
+   "O modelo não consegue reagir",
+   "ruim"
+  ],
+  [
+   "Falha parcial",
+   "Entregue o obtido e descreva: fonte, pedido, tipo",
+   "bom"
+  ],
+  [
+   "Nunca",
+   "Descartar o obtido ou estimar o que faltou",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "O erro genérico",
+    "Falha de execução x protocolo",
+    "Mensagem que orienta"
+   ],
+   "chave": "Falha de execução volta no resultado, com isError: true.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "As quatro categorias",
+    "Quando repetir",
+    "Campos consistentes"
+   ],
+   "chave": "A categoria decide a próxima ação.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Evitar retentativas inúteis",
+    "Texto seguro para o cliente",
+    "Um nome de campo só"
+   ],
+   "chave": "isRetryable poupa tentativas; o texto ao cliente evita exposição.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Vazio é sucesso",
+    "Banco fora é falha",
+    "O risco de confundir"
+   ],
+   "chave": "Lista vazia e falha não podem parecer iguais.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Tratar localmente primeiro",
+    "O que propagar",
+    "Resultados parciais"
+   ],
+   "chave": "Recupere onde der; propague o resto com contexto.",
+   "fluxo": [
+    "cena-4-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Envelope padrão de erro",
+    "Categoria segue a causa",
+    "Nunca disfarçar a falha"
+   ],
+   "chave": "O erro deve dizer o que houve e o que fazer agora.",
+   "fluxo": []
+  }
+ ]
+}

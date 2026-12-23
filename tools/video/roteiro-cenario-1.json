@@ -1,0 +1,183 @@
+{
+ "cena-0-p-0": [
+  [
+   "Resolver",
+   "Sozinho, o que dá para resolver",
+   "bom"
+  ],
+  [
+   "Passar adiante",
+   "O que não dá",
+   "bom"
+  ],
+  [
+   "Escalar demais",
+   "Sobrecarrega a equipe humana",
+   "ruim"
+  ],
+  [
+   "Resolver demais",
+   "Mexe em dinheiro e conta sem base",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Ordem das operações",
+   "O que precisa vir antes?",
+   ""
+  ],
+  [
+   "Escolha de ferramenta",
+   "Qual consulta é a certa?",
+   ""
+  ],
+  [
+   "Critério de escalada",
+   "Quando passar para um humano?",
+   ""
+  ],
+  [
+   "Contexto perdido",
+   "O que sumiu no caminho?",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Regra crítica",
+   "Verificar identidade antes de movimentar dinheiro; limitar valor",
+   ""
+  ],
+  [
+   "Só no prompt",
+   "Reduz a falha, mas não elimina",
+   "ruim"
+  ],
+  [
+   "Em código",
+   "Pré-requisito programático ou hook que intercepta a chamada",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Caso",
+   "Tom de voz<br>Julgamento em casos ambíguos",
+   ""
+  ],
+  [
+   "Mecanismo",
+   "Instrução clara e poucos exemplos",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Sintoma",
+   "Escolha errada entre ferramentas parecidas",
+   "ruim"
+  ],
+  [
+   "Primeiro",
+   "Corrigir a descrição",
+   "bom"
+  ],
+  [
+   "O que dizer",
+   "Formato de entrada<br>Quando usar<br>Quando não usar",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "O erro informa",
+   "Categoria<br>Se vale repetir",
+   ""
+  ],
+  [
+   "Tentar de novo",
+   "Ou pedir outro dado",
+   "bom"
+  ],
+  [
+   "Explicar",
+   "A política",
+   "bom"
+  ],
+  [
+   "Escalar",
+   "Para um humano",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Justificam escalar",
+   "Pedido explícito por humano<br>Lacuna de política<br>Falta de progresso",
+   "bom"
+  ],
+  [
+   "Sinais fracos",
+   "Sentimento negativo<br>Confiança autodeclarada",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Histórico resumido",
+   "Onde valores e datas não podem ficar sozinhos",
+   "ruim"
+  ],
+  [
+   "Bloco de fatos",
+   "Valores, datas e números de pedido, à parte",
+   "bom"
+  ],
+  [
+   "Passagem ao humano",
+   "Resumo que se entende sem a conversa",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Resolver x passar adiante",
+    "O custo de errar para cada lado",
+    "Identificar o tipo de problema"
+   ],
+   "chave": "Primeiro identifique qual é o problema do enunciado.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Regra que não pode falhar",
+    "Código x instrução",
+    "Tom e casos ambíguos"
+   ],
+   "chave": "O que não pode falhar vai em código.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Ferramentas parecidas",
+    "O que a descrição diz",
+    "O que o erro devolve"
+   ],
+   "chave": "Descrição orienta a escolha; o erro orienta a próxima ação.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Quando escalar",
+    "Sinais que enganam",
+    "Fatos e passagem ao humano"
+   ],
+   "chave": "Guarde os fatos à parte e entregue um resumo autônomo.",
+   "fluxo": []
+  }
+ ]
+}

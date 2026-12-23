@@ -1,0 +1,334 @@
+{
+ "cena-0-p-0": [
+  [
+   "A ideia",
+   "Tudo para todos parece flexível",
+   ""
+  ],
+  [
+   "18 ferramentas",
+   "Mais opções a distinguir: a seleção degrada",
+   "ruim"
+  ],
+  [
+   "4 ou 5 por papel",
+   "Algo perto disso por especialidade",
+   "bom"
+  ],
+  [
+   "Fora do papel",
+   "O sintetizador “confere” na web e vira um pesquisador ruim",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "pesquisa: \"Busca fontes\"",
+   "<pre>tools=[\n  \"WebSearch\",\n  \"WebFetch\"]</pre>",
+   ""
+  ],
+  [
+   "sintese: \"Consolida achados\"",
+   "<pre>tools=[\n  \"mcp__fatos__verify_fact\"]</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "fetch_url",
+   "Aceita qualquer endereço: o agente de documentos acaba navegando",
+   "ruim"
+  ],
+  [
+   "load_document",
+   "Só URLs do repositório documental, validadas no servidor",
+   "bom"
+  ],
+  [
+   "Garantia",
+   "De código, não pedido no prompt",
+   "bom"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Verifica",
+   "<pre>url.startswith(\n \"https://docs.empresa.com/\")</pre>",
+   ""
+  ],
+  [
+   "Falhou",
+   "<pre>ToolError(\n \"validation: ...\")</pre>",
+   "ruim"
+  ],
+  [
+   "Passou",
+   "<pre>return baixar(url)</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Problema",
+   "Conferir datas e nomes toda hora via coordenador custa latência",
+   "ruim"
+  ],
+  [
+   "Exceção estreita",
+   "verify_fact, para o caso frequente e simples",
+   "bom"
+  ],
+  [
+   "Várias buscas",
+   "Continuam pelo coordenador",
+   ""
+  ],
+  [
+   "Necessidade rara",
+   "Não crie a exceção",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "auto",
+   "Pode responder em texto",
+   ""
+  ],
+  [
+   "any",
+   "Chama alguma ferramenta; evita resposta conversacional",
+   ""
+  ],
+  [
+   "tool + name",
+   "{\"type\":\"tool\",<br>\"name\":\"extract_metadata\"}<br>garante o 1º passo",
+   ""
+  ],
+  [
+   "Depois",
+   "Volte a auto, senão fica preso na mesma ferramenta",
+   "bom"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "1ª chamada",
+   "<pre>tool_choice={\n \"type\": \"tool\",\n \"name\":\n \"extract_metadata\"}</pre>",
+   ""
+  ],
+  [
+   "No meio",
+   "<pre>executa e anexa\no tool_result</pre>",
+   ""
+  ],
+  [
+   "2ª chamada",
+   "<pre>tool_choice={\n \"type\": \"auto\"}</pre>",
+   "bom"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Modelos recentes",
+   "Vários rejeitam any e tool: <u>erro 400</u>",
+   "ruim"
+  ],
+  [
+   "Então",
+   "Peça na mensagem<br>strict: true<br>Verifique no código se veio tool_use",
+   "bom"
+  ],
+  [
+   "Ordem com consequência",
+   "Pré-requisito no código, com qualquer tool_choice",
+   ""
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "tools em AgentDefinition",
+   "Lista o que o subagente pode usar",
+   ""
+  ],
+  [
+   "Campo omitido",
+   "Herda as disponíveis, inclusive as que alteram",
+   "ruim"
+  ],
+  [
+   "Ler e buscar",
+   "Read, Grep, Glob",
+   "bom"
+  ],
+  [
+   "Alterar e executar",
+   "Edit, Write<br>Bash",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Quem analisa",
+   "Recebe leitura; sem ferramenta não há como examinar",
+   "bom"
+  ],
+  [
+   "Não retira",
+   "Conferir depois ou pedir contenção no prompt",
+   "ruim"
+  ],
+  [
+   "Restrinja",
+   "Quem não precisa, sem tirar de quem precisa",
+   ""
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Injeção de prompt",
+   "Texto malicioso no material lido tenta passar por instrução",
+   "ruim"
+  ],
+  [
+   "Só lê e comenta",
+   "Não consegue executar o que o texto manda",
+   "bom"
+  ],
+  [
+   "Frágil",
+   "Exigir justificativa ou filtrar palavras",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-0": [
+  [
+   "Cada definição",
+   "Ocupa contexto e concorre, mesmo sem uso",
+   ""
+  ],
+  [
+   "Limite do MCP",
+   "Não há máximo fixo: o limite é prático",
+   ""
+  ],
+  [
+   "Não reduz",
+   "Repetir descrições, listar o que evitar, só renomear",
+   "ruim"
+  ],
+  [
+   "Nem restringe",
+   "Fundir com ação em texto livre ou filtrar no final",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-1": [
+  [
+   "Não obrigam chamada",
+   "Ordem da lista<br>Temperatura<br>max_tokens",
+   "ruim"
+  ],
+  [
+   "none",
+   "Não pode chamar ferramentas",
+   ""
+  ],
+  [
+   "any",
+   "A escolha continua do modelo",
+   ""
+  ],
+  [
+   "Nome fixo sempre",
+   "Mesmo formato para documentos diferentes",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-2": [
+  [
+   "Forçado não aceito",
+   "Repetir a requisição devolve o mesmo erro",
+   "ruim"
+  ],
+  [
+   "Pedido no texto",
+   "Não dispensa verificar no código",
+   ""
+  ],
+  [
+   "Mantenha",
+   "O schema: contrato dos argumentos",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Muitas ferramentas degradam a escolha",
+    "Ferramentas fora do papel",
+    "Conjuntos separados por agente"
+   ],
+   "chave": "Cada papel recebe só as ferramentas da sua especialidade.",
+   "fluxo": [
+    "cena-0-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "O risco da ferramenta genérica",
+    "load_document restrito",
+    "Validação no servidor"
+   ],
+   "chave": "Restrição em código é garantia; no prompt é pedido.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Custo de passar pelo coordenador",
+    "Uma ferramenta estreita",
+    "Quando não abrir exceção"
+   ],
+   "chave": "Exceção só para o caso frequente e simples.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "auto, any e forçado",
+    "Primeiro passo garantido",
+    "Voltar a auto depois"
+   ],
+   "chave": "Force o primeiro passo e depois volte a auto.",
+   "fluxo": [
+    "cena-3-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Modelos que rejeitam any e tool",
+    "Alternativas",
+    "Ordem obrigatória no código"
+   ],
+   "chave": "Verifique no código se o tool_use realmente veio.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O campo tools do subagente",
+    "Lista conforme o papel",
+    "Menos risco com injeção de prompt"
+   ],
+   "chave": "Capacidade sobrando é risco de segurança.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O custo de cada definição",
+    "O que não obriga chamada",
+    "Forçado não aceito"
+   ],
+   "chave": "Só a lista de ferramentas e o código impõem restrição.",
+   "fluxo": []
+  }
+ ]
+}

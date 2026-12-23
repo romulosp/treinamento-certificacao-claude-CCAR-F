@@ -1,0 +1,427 @@
+{
+ "cena-0-titulo": [
+  [
+   "",
+   "Pedido vago gera ruído.<br>Critério observável gera achado útil.",
+   ""
+  ]
+ ],
+ "cena-0-p-0": [
+  [
+   "A instrução",
+   "“Verifique se os comentários estão corretos.”",
+   "ruim"
+  ],
+  [
+   "O que voltou",
+   "Comentário incompleto<br>Redação fraca<br>Poderia detalhar mais",
+   "ruim"
+  ],
+  [
+   "Conclusão",
+   "O modelo cumpriu o pedido. O pedido não definia o que é problema.",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Critério explícito",
+   "Sinalize <u>somente quando</u> o comentário contradiz o que o código faz.",
+   "bom"
+  ],
+  [
+   "Teste",
+   "Duas pessoas olham o mesmo trecho e chegam à <u>mesma decisão</u>.",
+   ""
+  ],
+  [
+   "Não testáveis",
+   "Correto<br>Relevante<br>De qualidade",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Antes",
+   "<pre>Verifique se os comentários\nestão corretos.</pre>",
+   "ruim"
+  ],
+  [
+   "Depois",
+   "<pre>Sinalize um comentário somente se o comportamento afirmado por ele contradiz o comportamento do código.\nNão sinalize comentário ausente, incompleto ou mal redigido.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-1-titulo": [
+  [
+   "",
+   "“Seja conservador” não é um critério",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Reação comum",
+   "“Seja conservador”<br>“Só alta confiança”",
+   "ruim"
+  ],
+  [
+   "Efeito",
+   "O volume cai, mas o corte é arbitrário",
+   "ruim"
+  ],
+  [
+   "Risco",
+   "Bugs reais são cortados junto",
+   "ruim"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Reportar",
+   "Bugs de lógica<br>Falhas de segurança<br>Perda de dados",
+   "bom"
+  ],
+  [
+   "Ignorar",
+   "Estilo menor<br>O que o linter cobre<br>Padrões aceitos pelo time",
+   ""
+  ],
+  [
+   "Cobertura total?",
+   "Peça tudo nesta etapa e filtre <u>na etapa seguinte</u>",
+   ""
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Reportar",
+   "<pre>- bug de lógica que altera o resultado\n- injeção, segredo no código, falha de autorização\n- recurso não liberado em caminho de erro</pre>",
+   "bom"
+  ],
+  [
+   "Ignorar",
+   "<pre>- nomes, ordem de imports, formatação\n- convenções locais: Result&lt;T&gt; no lugar de exceções</pre>",
+   ""
+  ]
+ ],
+ "cena-2-titulo": [
+  [
+   "",
+   "Falso positivo custa confiança",
+   ""
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Documentação desatualizada",
+   "Erra na maioria das vezes",
+   "ruim"
+  ],
+  [
+   "Desenvolvedor",
+   "Passa a ignorar o bot inteiro",
+   "ruim"
+  ],
+  [
+   "Segurança",
+   "Achados certos também são ignorados",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Desligar",
+   "As categorias com muito falso positivo",
+   ""
+  ],
+  [
+   "Melhorar",
+   "O prompt delas, fora do caminho crítico",
+   ""
+  ],
+  [
+   "Medir e religar",
+   "Contra PRs já julgados pelo time",
+   "bom"
+  ]
+ ],
+ "cena-3-titulo": [
+  [
+   "",
+   "Severidade com exemplos de código",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Só o rótulo",
+   "“Alta” e “média” variam entre execuções",
+   "ruim"
+  ],
+  [
+   "Pelo efeito",
+   "Defina o que cada nível causa",
+   "bom"
+  ],
+  [
+   "Com exemplo",
+   "Um trecho de código ancora a fronteira",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Rodar de novo",
+   "O mesmo conjunto de PRs, algumas vezes",
+   ""
+  ],
+  [
+   "Sinal de alerta",
+   "O mesmo trecho muda de nível",
+   "ruim"
+  ],
+  [
+   "Ação",
+   "Reforçar a definição daquela fronteira",
+   "bom"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "critical: perda de dados ou acesso indevido",
+   "<pre>db.query(\"SELECT * FROM u WHERE id = \"\n  + req.params.id)</pre>",
+   "ruim"
+  ],
+  [
+   "major: resultado errado",
+   "<pre>total = itens.reduce((s, i)\n  =&gt; s + i.preco, 0)\n// ignora i.quantidade</pre>",
+   ""
+  ],
+  [
+   "minor: só dificulta manter",
+   "<pre>if (ativo == true)\n  { return true }\nreturn false</pre>",
+   ""
+  ]
+ ],
+ "cena-4-titulo": [
+  [
+   "",
+   "Atalhos que parecem solução e não são",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Palavras vagas",
+   "Criterioso, relevante, rigoroso, equilibrado, bom senso, persona",
+   "ruim"
+  ],
+  [
+   "Mais ênfase",
+   "Repetir, escrever mais, mandar mais contexto",
+   "ruim"
+  ],
+  [
+   "Modelo maior",
+   "Pode seguir a restrição vaga ao pé da letra e reportar menos",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Teto ou sorteio",
+   "Descarta problema real e mantém o ruído",
+   "ruim"
+  ],
+  [
+   "Fim do comentário",
+   "Com aviso de baixa certeza, o ruído continua publicado",
+   "ruim"
+  ],
+  [
+   "Nota de confiança",
+   "Número declarado pelo próprio modelo, sem medição",
+   "ruim"
+  ],
+  [
+   "Segundo passo",
+   "Apagar o que pareça estilo repete a ambiguidade",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-2": [
+  [
+   "Sem memória",
+   "Cada revisão começa do zero, sem histórico enviado",
+   ""
+  ],
+  [
+   "Escala menor",
+   "A fronteira continua em aberto",
+   "ruim"
+  ],
+  [
+   "Rodar várias vezes",
+   "Multiplica o custo e infla a severidade",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-3": [
+  [
+   "Meça",
+   "Em casos já julgados",
+   "bom"
+  ],
+  [
+   "Não substituem",
+   "Opinião do modelo<br>Tamanho do prompt<br>Reclamações em produção",
+   "ruim"
+  ]
+ ],
+ "cena-5-titulo": [
+  [
+   "",
+   "Convenções locais e critérios para testes",
+   ""
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Result",
+   "A função devolve sucesso ou erro; quem chama verifica",
+   ""
+  ],
+  [
+   "Aceito",
+   "Devolver Result",
+   "bom"
+  ],
+  [
+   "Defeito",
+   "Descartar o erro devolvido sem olhar",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Estilo: ignorar",
+   "Nomes e ordem de imports",
+   ""
+  ],
+  [
+   "Muda o resultado: reportar",
+   "Sempre",
+   "bom"
+  ],
+  [
+   "Variável sombreada",
+   "<pre>let total = 0\nfor (...) {\n  let total = preco\n  // esconde a de fora\n}</pre>",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Reflexão",
+   "Classes e métodos chamados em tempo de execução, a partir de um texto",
+   ""
+  ],
+  [
+   "Revisor",
+   "Aponta como sem uso algo que é usado",
+   "ruim"
+  ],
+  [
+   "Ação",
+   "Categoria que erra assim: desligar e refazer",
+   "bom"
+  ]
+ ],
+ "cena-5-p-3": [
+  [
+   "Opinião",
+   "“O teste é bom?”",
+   "ruim"
+  ],
+  [
+   "Sem asserção",
+   "Executa e não confere nada",
+   "bom"
+  ],
+  [
+   "Só repete o mock",
+   "Devolve o que o substituto foi programado para devolver",
+   "bom"
+  ],
+  [
+   "Passa com código errado",
+   "Não detecta o defeito",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Por que um pedido vago gera ruído",
+    "O que é um critério explícito",
+    "Antes e depois da instrução"
+   ],
+   "chave": "Um critério explícito descreve a condição observável que gera o achado.",
+   "fluxo": [
+    "cena-0-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "Por que “seja conservador” falha",
+    "Decidir por categoria",
+    "O que reportar e o que ignorar"
+   ],
+   "chave": "Defina categorias: o que reportar e o que ignorar.",
+   "fluxo": [
+    "cena-1-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "O efeito de uma categoria imprecisa",
+    "O que fazer no curto prazo",
+    "Quando religar"
+   ],
+   "chave": "A precisão percebida é a da pior categoria barulhenta.",
+   "fluxo": [
+    "cena-2-p-0",
+    "cena-2-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Rótulos sem definição variam",
+    "Severidade definida pelo efeito",
+    "Um exemplo de código por nível"
+   ],
+   "chave": "Cada nível de severidade precisa de definição e exemplo.",
+   "fluxo": [
+    "cena-3-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Palavras vagas e mais ênfase",
+    "Cortar volume não é precisão",
+    "Como medir se melhorou"
+   ],
+   "chave": "Meça o prompt em casos já julgados.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Convenção local: Result",
+    "Estilo contra efeito no resultado",
+    "Critérios observáveis para testes"
+   ],
+   "chave": "Troque opinião por condição observável.",
+   "fluxo": []
+  }
+ ]
+}

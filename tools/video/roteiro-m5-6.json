@@ -1,0 +1,309 @@
+{
+ "cena-0-p-0": [
+  [
+   "Fontes",
+   "Frases de documentos diferentes",
+   ""
+  ],
+  [
+   "Resumos sucessivos",
+   "Viram um parágrafo liso",
+   "ruim"
+  ],
+  [
+   "Na ponta",
+   "Ninguém consegue verificar o número",
+   "ruim"
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Vínculo é dado",
+   "Claim e fonte juntos, não diluídos no texto",
+   "bom"
+  ],
+  [
+   "Subagentes",
+   "Devolvem claims com documento ou URL, trecho e localização",
+   ""
+  ],
+  [
+   "Síntese",
+   "Preserva e funde essa lista",
+   "bom"
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "Mesmo fato, duas fontes",
+   "Um único claim com as duas fontes",
+   "bom"
+  ],
+  [
+   "Manter só uma",
+   "Perde a corroboração",
+   "ruim"
+  ],
+  [
+   "Repetir o fato",
+   "Sugere achados distintos",
+   "ruim"
+  ],
+  [
+   "Tirar a fonte",
+   "Impede a verificação, mesmo havendo consenso",
+   "ruim"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Claim com a sua fonte",
+   "<pre>{ \"claim\": \"O mercado cresceu 12% em 2025\",\n  \"sources\": [ { \"doc\": \"anuario-2026.pdf\", \"page\": 8,\n                 \"excerpt\": \"...\", \"published\": \"2026-02\" } ],\n  \"method\": \"faturamento declarado\" }</pre>",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Conflito",
+   "Duas fontes respeitáveis: 12% e 7%",
+   ""
+  ],
+  [
+   "Não faça",
+   "Escolher a que soa melhor<br>Tirar a média",
+   "ruim"
+  ],
+  [
+   "Faça",
+   "Levar os dois valores e anotar a causa: base, período ou método",
+   "bom"
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Análise",
+   "Entrega os dois valores, cada um com sua atribuição",
+   ""
+  ],
+  [
+   "Coordenador",
+   "Reconcilia antes da síntese",
+   "bom"
+  ],
+  [
+   "Ou o leitor",
+   "Reconcilia vendo as duas atribuições",
+   "bom"
+  ]
+ ],
+ "cena-1-p-2": [
+  [
+   "No mesmo documento",
+   "Divergência entre páginas é dado a registrar, não interrompe",
+   ""
+  ],
+  [
+   "Duas versões",
+   "Apresente ambas, com fonte e data",
+   "bom"
+  ],
+  [
+   "Sem regra e com consequência",
+   "Encaminhe a um humano",
+   "bom"
+  ],
+  [
+   "Repetição não prova",
+   "Mais documentos não tornam uma versão vigente",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "2023",
+   "Um número",
+   ""
+  ],
+  [
+   "2026",
+   "Outro número: pode ser tendência, não contradição",
+   ""
+  ],
+  [
+   "Exija",
+   "Data de publicação ou coleta em toda saída estruturada",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "A fonte não tem data",
+   "Diga que não existe",
+   "bom"
+  ],
+  [
+   "Não deixe",
+   "O modelo preencher",
+   "ruim"
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "São diferentes",
+   "Data de publicação e data de coleta: não troque uma pela outra",
+   ""
+  ],
+  [
+   "No schema",
+   "Publicação aceita nulo: o desconhecido aparece como tal",
+   "bom"
+  ],
+  [
+   "Obrigatório sem saída",
+   "Empurra o modelo a inventar",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Separe",
+   "O bem estabelecido do contestado",
+   "bom"
+  ],
+  [
+   "Mantenha",
+   "A caracterização da fonte e o contexto de método",
+   "bom"
+  ],
+  [
+   "Não promova",
+   "“Estimativa preliminar” não vira fato",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Sem base",
+   "Permitir que o modelo diga isso reduz alucinação",
+   "bom"
+  ],
+  [
+   "Trecho citado",
+   "Um por afirmação: a revisão fica objetiva",
+   "bom"
+  ],
+  [
+   "Na API",
+   "Há o recurso de citations para documentos fornecidos",
+   ""
+  ]
+ ],
+ "cena-3-p-2": [
+  [
+   "Há trecho?",
+   "A afirmação fica",
+   "bom"
+  ],
+  [
+   "Não há trecho?",
+   "Retire ou marque como sem base",
+   "ruim"
+  ],
+  [
+   "Não substituem",
+   "Perguntar se está seguro<br>Encurtar<br>Escolher a mais longa",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Três graus de certeza",
+   "<pre>## Bem estabelecido\n## Contestado\n- Crescimento em 2025: 12% (anuário, faturamento)\n  x 7% (instituto, volume)\n## Sem base suficiente</pre>",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Dados financeiros",
+   "Tabela",
+   "bom"
+  ],
+  [
+   "Notícias",
+   "Prosa",
+   "bom"
+  ],
+  [
+   "Achados técnicos",
+   "Lista estruturada",
+   "bom"
+  ],
+  [
+   "Formato único",
+   "Esconde comparações ou destrói a narrativa",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Onde definir",
+   "No prompt de síntese",
+   ""
+  ],
+  [
+   "Como",
+   "Um exemplo curto por tipo de conteúdo",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Onde o vínculo se perde",
+    "Claims com fonte estruturada",
+    "Como fundir o mesmo fato"
+   ],
+   "chave": "O vínculo entre afirmação e fonte é dado, não texto.",
+   "fluxo": [
+    "cena-0-p-0",
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Fontes que discordam",
+    "Quem reconcilia",
+    "Conflito dentro de um documento"
+   ],
+   "chave": "Conflito se anota com as duas fontes; não se escolhe no escuro.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Tendência ou contradição",
+    "Quando a fonte não tem data",
+    "Publicação não é coleta"
+   ],
+   "chave": "Exija data, e aceite que ela pode ser desconhecida.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Estabelecido e contestado",
+    "Evidência por afirmação",
+    "O que fazer sem trecho"
+   ],
+   "chave": "Sem trecho que sustente: retire ou marque como sem base.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Cada conteúdo com seu formato",
+    "O risco do formato único",
+    "Onde definir o formato"
+   ],
+   "chave": "Deixe o conteúdo decidir o formato.",
+   "fluxo": []
+  }
+ ]
+}

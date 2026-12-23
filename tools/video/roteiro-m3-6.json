@@ -1,0 +1,474 @@
+{
+ "cena-0-p-0": [
+  [
+   "Com -p",
+   "Executa, imprime e encerra",
+   "bom"
+  ],
+  [
+   "Sem -p",
+   "O job fica esperando uma entrada que não chega",
+   "ruim"
+  ],
+  [
+   "Sem aprovador",
+   "O que pediria permissão é negado",
+   "ruim"
+  ],
+  [
+   "Libere",
+   "--allowedTools com o necessário",
+   "bom"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "1. Entrada",
+   "<pre>git diff origin/main |</pre>",
+   ""
+  ],
+  [
+   "2. Revisão",
+   "<pre>claude -p \"Revise este diff;\n  reporte apenas bugs e\n  riscos de segurança\"</pre>",
+   ""
+  ],
+  [
+   "3. Só leitura",
+   "<pre>--allowedTools\n  \"Read,Grep,Glob\"</pre>",
+   "bom"
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "--output-format json",
+   "Envelope: resultado, id da sessão e custo",
+   ""
+  ],
+  [
+   "--json-schema",
+   "Dado validado em structured_output",
+   "bom"
+  ],
+  [
+   "Uso",
+   "Um script publica comentários inline",
+   ""
+  ],
+  [
+   "Antes de usar",
+   "Cheque is_error e se o campo existe",
+   "ruim"
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "1. Pedir",
+   "<pre>claude -p \"Revise o diff\" \\\n  --output-format json \\\n  --json-schema …</pre>",
+   ""
+  ],
+  [
+   "2. Extrair",
+   "<pre>jq '.structured_output'</pre>",
+   ""
+  ],
+  [
+   "3. Achado",
+   "<pre>{ \"file\": \"...\",\n  \"line\": 42,\n  \"severity\": \"high\",\n  \"issue\": \"...\",\n  \"fix\": \"...\" }</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "--max-turns",
+   "Limita os turnos agênticos",
+   ""
+  ],
+  [
+   "--max-budget-usd",
+   "Para quando o gasto estimado atinge o teto",
+   ""
+  ],
+  [
+   "Só em print mode",
+   "São o freio do próprio Claude Code",
+   ""
+  ],
+  [
+   "Outra camada",
+   "O timeout do job continua valendo",
+   ""
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Teto",
+   "Baseado em estimativa",
+   ""
+  ],
+  [
+   "Pode passar",
+   "Um pouco acima",
+   "ruim"
+  ],
+  [
+   "Então",
+   "Deixe folga",
+   "bom"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Geração de testes com limites",
+   "<pre>claude -p \"Gere testes para src/pricing\" \\\n  --max-turns 15 --max-budget-usd 2.00</pre>",
+   ""
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "--append-system-prompt",
+   "Acrescenta instruções e <u>mantém</u> o comportamento de agente de código",
+   "bom"
+  ],
+  [
+   "--system-prompt",
+   "Troca tudo, inclusive as orientações de uso de ferramentas",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "No CI",
+   "O Claude lê o CLAUDE.md do projeto",
+   ""
+  ],
+  [
+   "Documente",
+   "Padrão de testes, teste de valor, fixtures, critérios de review",
+   "bom"
+  ],
+  [
+   "Sem isso",
+   "Testes triviais que recriam dados de apoio",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Gerar testes",
+   "Ponha os testes atuais no contexto",
+   "bom"
+  ],
+  [
+   "Peça",
+   "Só cenários não cobertos",
+   "bom"
+  ],
+  [
+   "--bare",
+   "Pula o CLAUDE.md: passe o contexto por flags",
+   "ruim"
+  ]
+ ],
+ "cena-4-codigo": [
+  [
+   "No CLAUDE.md",
+   "<pre>## Testes\n- Use as fixtures de tests/fixtures/ (ex.: make_order).\n- Valem: regras de preço, limites, erros. Não testar getters.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Mesma sessão",
+   "Carrega as próprias justificativas e tende a confirmá-las",
+   "ruim"
+  ],
+  [
+   "Instância nova",
+   "Vê só o diff e os critérios",
+   "bom"
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Novos commits",
+   "A revisão roda de novo",
+   ""
+  ],
+  [
+   "Inclua",
+   "Os achados anteriores",
+   ""
+  ],
+  [
+   "Peça",
+   "Só o que é novo ou continua aberto",
+   "bom"
+  ]
+ ],
+ "cena-5-codigo": [
+  [
+   "Revisão incremental",
+   "<pre>claude -p \"Achados anteriores em prior.json.\n  Reporte apenas problemas novos ou ainda abertos.\" \\\n  --output-format json &lt; diff.patch</pre>",
+   "bom"
+  ]
+ ],
+ "cena-6-p-0": [
+  [
+   "REVIEW.md (raiz)",
+   "Só code review",
+   ""
+  ],
+  [
+   "Define",
+   "O que é severo, o que ignorar, teto de nits, checagens",
+   "bom"
+  ],
+  [
+   "CLAUDE.md",
+   "Continua sendo o contexto geral",
+   ""
+  ]
+ ],
+ "cena-6-p-1": [
+  [
+   "Lido de",
+   "Branch base ou padrão",
+   "bom"
+  ],
+  [
+   "Nunca de",
+   "Mudanças do próprio PR",
+   "ruim"
+  ]
+ ],
+ "cena-6-codigo": [
+  [
+   "REVIEW.md",
+   "<pre># Review instructions\nImportant: só o que quebra comportamento ou vaza dados.\nNo máximo 5 nits. Ignore src/gen/.</pre>",
+   ""
+  ]
+ ],
+ "cena-7-p-0": [
+  [
+   "text (padrão)",
+   "Texto livre",
+   ""
+  ],
+  [
+   "json / stream-json",
+   "Envelope com metadados / eventos em sequência",
+   ""
+  ],
+  [
+   "Só o formato",
+   "Não limita gasto nem muda o que o modelo sabe",
+   "ruim"
+  ],
+  [
+   "--verbose",
+   "Serve para depurar, não é contrato para script",
+   "ruim"
+  ]
+ ],
+ "cena-7-p-1": [
+  [
+   "Saída com código 0",
+   "Não garante que os campos vieram",
+   "ruim"
+  ],
+  [
+   "Campo result",
+   "É texto, não o dado validado pelo schema",
+   "ruim"
+  ],
+  [
+   "Pedido no prompt",
+   "Formato, economia ou pressa: só um pedido",
+   "ruim"
+  ]
+ ],
+ "cena-7-p-2": [
+  [
+   "--permission-mode",
+   "Como aprovar ações. Não acrescenta instruções",
+   ""
+  ],
+  [
+   "Pular permissões",
+   "--dangerously-skip-permissions libera muito além do job",
+   "ruim"
+  ],
+  [
+   "Prefira",
+   "--allowedTools só com o comando necessário",
+   "bom"
+  ],
+  [
+   "Não resolvem",
+   "Menos turnos não dá permissão; sem -p, o job espera",
+   "ruim"
+  ]
+ ],
+ "cena-8-p-0": [
+  [
+   "Pasta de usuário",
+   "O runner não a tem",
+   "ruim"
+  ],
+  [
+   "Fora do repositório",
+   "Nome de job e wiki sem referência não chegam ao modelo",
+   "ruim"
+  ],
+  [
+   "Lugar errado",
+   "settings.json pessoal; .mcp.json (só servidores externos)",
+   "ruim"
+  ],
+  [
+   "Proibir no CLAUDE.md",
+   "Proibir leitura afetaria todas as tarefas",
+   "ruim"
+  ]
+ ],
+ "cena-8-p-1": [
+  [
+   "Mesma sessão",
+   "Gerou e agora revisa",
+   "ruim"
+  ],
+  [
+   "Insistir",
+   "Postura crítica, repetir, mais raciocínio estendido",
+   "ruim"
+  ],
+  [
+   "Resultado",
+   "As mesmas premissas continuam",
+   "ruim"
+  ]
+ ],
+ "cena-8-p-2": [
+  [
+   "Informe os achados",
+   "Evita repetição",
+   "bom"
+  ],
+  [
+   "Só o último commit",
+   "Perde efeitos sobre o conjunto",
+   "ruim"
+  ],
+  [
+   "Apagar comentários",
+   "Destrói a discussão",
+   "ruim"
+  ],
+  [
+   "Só no primeiro envio",
+   "O resto fica sem revisão",
+   "ruim"
+  ]
+ ],
+ "cena-8-p-3": [
+  [
+   "Mostre",
+   "Os testes existentes: só assim evita duplicar",
+   "bom"
+  ],
+  [
+   "Não mostram",
+   "Mais turnos<br>Pedir criatividade",
+   "ruim"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Rodar sem interação com -p",
+    "Permissões sem aprovador",
+    "Revisão de diff no pipeline"
+   ],
+   "chave": "No CI use -p e libere só o necessário com --allowedTools.",
+   "fluxo": [
+    "cena-0-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Envelope JSON",
+    "Saída validada por schema",
+    "Conferir antes de usar"
+   ],
+   "chave": "Para script, leia structured_output e cheque is_error.",
+   "fluxo": [
+    "cena-1-codigo"
+   ]
+  },
+  {
+   "pontos": [
+    "Freio de turnos",
+    "Freio de gasto",
+    "Folga no teto"
+   ],
+   "chave": "Os limites do Claude Code somam-se ao timeout do job.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Acrescentar instruções",
+    "Substituir o prompt inteiro",
+    "O que se perde"
+   ],
+   "chave": "Na dúvida, estenda: --append-system-prompt.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que o CI lê",
+    "O que documentar",
+    "Gerar só o que falta"
+   ],
+   "chave": "CLAUDE.md bem escrito evita testes triviais.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Autor não revisa bem",
+    "Instância nova",
+    "Reexecução sem duplicar"
+   ],
+   "chave": "Revise em instância nova, com o diff e os critérios.",
+   "fluxo": [
+    "cena-5-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Instruções só para review",
+    "O que colocar",
+    "De qual branch é lido"
+   ],
+   "chave": "REVIEW.md é para revisão; CLAUDE.md é contexto geral.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Formatos de saída",
+    "Sucesso não é dado válido",
+    "Permissão na medida"
+   ],
+   "chave": "Flag e prompt não substituem validação nem permissão certa.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que o runner não vê",
+    "Revisão independente",
+    "Reexecução e testes"
+   ],
+   "chave": "O modelo só usa o que chega até ele.",
+   "fluxo": []
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "cena-0-p-0": [
+  [
+   "Para criar subagentes",
+   "Libere a ferramenta de delegação em <u>allowedTools</u>",
+   ""
+  ],
+  [
+   "No guia",
+   "Task",
+   ""
+  ],
+  [
+   "Nas versões atuais",
+   "Agent",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "allowedTools",
+   "Lista de <u>aprovação automática</u>",
+   ""
+  ],
+  [
+   "Não é",
+   "A lista do que existe",
+   "ruim"
+  ],
+  [
+   "Para tirar do alcance",
+   "disallowedTools ou restringir tools",
+   "bom"
+  ]
+ ],
+ "cena-0-p-2": [
+  [
+   "permissionMode",
+   "Define o que ocorre com chamada não pré-aprovada<br>\"dontAsk\": é negada, sem perguntar",
+   ""
+  ],
+  [
+   "O que pré-aprovar",
+   "A ferramenta de delegação, não o nome de cada subagente",
+   ""
+  ],
+  [
+   "Não passa por",
+   "Bash nem Read",
+   "ruim"
+  ],
+  [
+   "No exame",
+   "Incluir Task em allowedTools, mesmo que hoje rode sem estar na lista",
+   "bom"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   "Delegação liberada e um analista definido",
+   "<pre>options = ClaudeAgentOptions(\n    allowed_tools=[\"Read\", \"Grep\", \"Glob\", \"Task\"],  # ou \"Agent\"\n    agents={\n        \"analista-docs\": AgentDefinition(\n            description=\"Extrai afirmações e fontes\",\n            prompt=\"Devolva achados com claim, ...\",\n            tools=[\"Read\", \"Grep\", \"Glob\"],\n        )\n    },\n)</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "description",
+   "Quando usar o subagente: escreva como descrição de ferramenta",
+   ""
+  ],
+  [
+   "prompt",
+   "O system prompt dele",
+   ""
+  ],
+  [
+   "tools",
+   "O que pode usar; se omitido, herda as disponíveis",
+   ""
+  ],
+  [
+   "Outros",
+   "model, maxTurns e mais campos",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "Exemplo",
+   "Analista somente leitura",
+   ""
+  ],
+  [
+   "Não precisa",
+   "Write<br>Bash",
+   "ruim"
+  ],
+  [
+   "Menos ferramentas",
+   "Menos erro de escolha e menor raio de dano",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Entre invocações",
+   "Sem memória compartilhada nem herança do histórico",
+   ""
+  ],
+  [
+   "Vago",
+   "“Use o que já foi encontrado”",
+   "ruim"
+  ],
+  [
+   "Explícito",
+   "Os achados da busca e da análise dentro do prompt",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Separe",
+   "Conteúdo de um lado, metadados do outro, em formato estruturado",
+   ""
+  ],
+  [
+   "Por quê",
+   "A atribuição sobrevive até o relatório",
+   "bom"
+  ]
+ ],
+ "cena-2-p-2": [
+  [
+   "Não transfere informação",
+   "Nomear a sessão<br>“Lembre-se de tudo”<br>Mais max_tokens",
+   "ruim"
+  ],
+  [
+   "Perde a origem",
+   "Parágrafo corrido ou lista de endereços no fim",
+   "ruim"
+  ],
+  [
+   "Passe o pertinente",
+   "Erros, caminhos suspeitos, hipóteses descartadas, formato",
+   "bom"
+  ],
+  [
+   "Excesso",
+   "A transcrição inteira só consome contexto",
+   "ruim"
+  ]
+ ],
+ "cena-2-codigo": [
+  [
+   "Um achado com atribuição",
+   "<pre>{\n  \"claim\": \"A latência caiu 18% após o cache\",\n  \"evidencia\": \"trecho literal curto\",\n  \"fonte\": {\"tipo\": \"relatorio\",\n            \"nome\": \"perf-q3.pdf\", \"pagina\": 7},\n  \"data\": \"2026-09\"\n}</pre>",
+   "bom"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "Na mesma resposta",
+   "Várias chamadas de delegação para subtarefas independentes",
+   "bom"
+  ],
+  [
+   "Tempo total",
+   "Tende ao do mais lento",
+   ""
+  ],
+  [
+   "Uma por turno",
+   "Serializa sem necessidade",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "Há dependência",
+   "Uma subtarefa precisa do resultado de outra",
+   "ruim"
+  ],
+  [
+   "Mesmos arquivos",
+   "Agentes vão editar os mesmos arquivos",
+   "ruim"
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Dê ao subagente",
+   "Objetivo, escopo, critérios, formato de retorno e o que já se sabe",
+   "bom"
+  ],
+  [
+   "Roteiro passo a passo",
+   "Impede adaptação quando a primeira estratégia falha",
+   "ruim"
+  ],
+  [
+   "Ordem obrigatória",
+   "Melhor impor por código",
+   ""
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "Base comum",
+   "Uma análise cara já feita",
+   ""
+  ],
+  [
+   "Ramificar",
+   "Cada ramo parte do mesmo histórico, sem contaminar o outro",
+   "bom"
+  ],
+  [
+   "Como",
+   "SDK: resume + fork_session<br>CLI: --resume --fork-session",
+   ""
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Ramifica",
+   "A conversa",
+   "bom"
+  ],
+  [
+   "Não ramifica",
+   "Os arquivos: no mesmo diretório, um ramo vê as edições do outro",
+   "ruim"
+  ]
+ ],
+ "cena-5-p-2": [
+  [
+   "Compactar",
+   "Troca o histórico antigo por um resumo, na mesma sessão",
+   ""
+  ],
+  [
+   "Serve para",
+   "Liberar contexto",
+   "bom"
+  ],
+  [
+   "Não serve para",
+   "Separar abordagens: a primeira ainda pode influenciar a segunda",
+   "ruim"
+  ]
+ ],
+ "cena-5-codigo": [
+  [
+   "Ramificar a partir da análise",
+   "<pre>options = ClaudeAgentOptions(\n    resume=sessao_da_analise,\n    fork_session=True)</pre>",
+   ""
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Liberar a ferramenta de delegação",
+    "O que allowedTools significa",
+    "Permissões e a resposta do exame"
+   ],
+   "chave": "allowedTools aprova automaticamente; não limita o que existe.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Campos do AgentDefinition",
+    "Quando herdar ferramentas",
+    "Dar só o necessário"
+   ],
+   "chave": "Menos ferramentas: menos erro de escolha e menor raio de dano.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Passar os achados no prompt",
+    "Preservar a atribuição",
+    "Incluir só o pertinente"
+   ],
+   "chave": "O que não está no prompt não chega ao subagente.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Várias delegações de uma vez",
+    "O ganho de tempo",
+    "Quando não paralelizar"
+   ],
+   "chave": "Paralelize só o que é independente.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que o prompt deve conter",
+    "O risco do roteiro rígido",
+    "Onde impor a ordem"
+   ],
+   "chave": "Peça um objetivo, não um passo a passo.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Ramificar a sessão",
+    "Arquivos não são ramificados",
+    "Fork não é compactação"
+   ],
+   "chave": "O fork separa a conversa, não os arquivos.",
+   "fluxo": []
+  }
+ ]
+}

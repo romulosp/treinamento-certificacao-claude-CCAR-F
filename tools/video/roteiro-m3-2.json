@@ -1,0 +1,418 @@
+{
+ "cena-0-p-0": [
+  [
+   "Do time",
+   ".claude/commands/release-notes.md<br>→ /release-notes, via git",
+   "bom"
+  ],
+  [
+   "Só seu",
+   "~/.claude/commands/",
+   ""
+  ]
+ ],
+ "cena-0-p-1": [
+  [
+   "Conteúdo",
+   "O texto do arquivo <u>é o prompt</u>",
+   ""
+  ],
+  [
+   "Você digita",
+   "/release-notes v2.3.0",
+   ""
+  ],
+  [
+   "O Claude recebe",
+   "“… commits desde v2.3.0”<br>$ARGUMENTS foi substituído",
+   "bom"
+  ]
+ ],
+ "cena-0-codigo": [
+  [
+   ".claude/commands/release-notes.md",
+   "<pre>Gere as notas de versão a partir dos commits desde $ARGUMENTS.</pre>",
+   ""
+  ]
+ ],
+ "cena-1-p-0": [
+  [
+   "Estrutura",
+   ".claude/skills/&lt;nome&gt;/<br>SKILL.md + apoio e scripts",
+   ""
+  ],
+  [
+   "Corpo",
+   "Só entra no contexto <u>quando invocada</u>",
+   "bom"
+  ],
+  [
+   "Quem invoca",
+   "Você, com /nome<br>ou o Claude, pela descrição",
+   ""
+  ]
+ ],
+ "cena-1-p-1": [
+  [
+   "argument-hint",
+   "Mostra no autocomplete o que informar",
+   ""
+  ],
+  [
+   "allowed-tools",
+   "Ferramentas usadas sem pedir confirmação",
+   ""
+  ],
+  [
+   "context: fork",
+   "Executa a skill em um subagente",
+   ""
+  ]
+ ],
+ "cena-1-codigo": [
+  [
+   "Quando usar",
+   "<pre>name: mapa-modulo\ndescription: Mapeia\n  dependências de um\n  módulo.\nargument-hint:\n  \"[caminho-do-modulo]\"</pre>",
+   ""
+  ],
+  [
+   "Como roda",
+   "<pre>context: fork\nagent: Explore\nallowed-tools:\n  Read Grep Glob</pre>",
+   ""
+  ],
+  [
+   "A tarefa",
+   "<pre>Mapeie quem depende de\n$ARGUMENTS e devolva um\nresumo com arquivo:linha.</pre>",
+   "bom"
+  ]
+ ],
+ "cena-2-p-0": [
+  [
+   "Sem fork",
+   "Leituras e alternativas descartadas enchem a sua conversa",
+   "ruim"
+  ],
+  [
+   "context: fork",
+   "A skill trabalha em um contexto separado",
+   ""
+  ],
+  [
+   "De volta",
+   "Só o <u>resultado</u> chega à conversa",
+   "bom"
+  ]
+ ],
+ "cena-2-p-1": [
+  [
+   "Sem histórico",
+   "O subagente não sabe o que vocês conversaram: a skill precisa ser autossuficiente",
+   "ruim"
+  ],
+  [
+   "Sem tarefa",
+   "Só “use nomes claros” em fork não produz nada útil",
+   "ruim"
+  ]
+ ],
+ "cena-3-p-0": [
+  [
+   "No exame",
+   "allowed-tools <u>limita</u> o que a skill usa",
+   ""
+  ],
+  [
+   "Exemplo",
+   "Só escrita de arquivo, sem comandos destrutivos",
+   "bom"
+  ]
+ ],
+ "cena-3-p-1": [
+  [
+   "allowed-tools",
+   "Hoje apenas <u>pré-aprova</u>",
+   ""
+  ],
+  [
+   "disallowed-tools",
+   "Remove a ferramenta",
+   "bom"
+  ],
+  [
+   "permissions.deny",
+   "Proibição firme",
+   "bom"
+  ],
+  [
+   "Não pode apagar?",
+   "Lista de permitidas sozinha não garante",
+   "ruim"
+  ]
+ ],
+ "cena-3-codigo": [
+  [
+   "Frontmatter",
+   "<pre>allowed-tools: Write Read\ndisallowed-tools: Bash</pre>",
+   ""
+  ]
+ ],
+ "cena-4-p-0": [
+  [
+   "Do time",
+   "/commit assistido, no repositório<br><u>Não muda</u> para os colegas",
+   ""
+  ],
+  [
+   "Sua variante",
+   "~/.claude/skills/<br>com outro nome: /meu-commit",
+   "bom"
+  ]
+ ],
+ "cena-4-p-1": [
+  [
+   "Mesmo nome",
+   "A pessoal vence a do projeto, só para você. Confunde",
+   "ruim"
+  ],
+  [
+   "Nome diferente",
+   "As duas ficam disponíveis, sem surpresa",
+   "bom"
+  ]
+ ],
+ "cena-5-p-0": [
+  [
+   "CLAUDE.md: sempre",
+   "Padrões universais<br>Comandos de build<br>Arquitetura",
+   ""
+  ],
+  [
+   "Skill: sob demanda",
+   "Preparar release<br>Revisar migração<br>Gerar scaffold",
+   ""
+  ]
+ ],
+ "cena-5-p-1": [
+  [
+   "Procedimento no CLAUDE.md",
+   "Ocupa contexto em <u>toda</u> sessão",
+   "ruim"
+  ],
+  [
+   "Padrão obrigatório na skill",
+   "Pode nem carregar",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-0": [
+  [
+   "Padrão",
+   "Você e o Claude podem acionar",
+   ""
+  ],
+  [
+   "disable-model-invocation: true",
+   "Só roda quando alguém digita o nome",
+   "bom"
+  ],
+  [
+   "Indicado para",
+   "Ações com efeito, como um deploy",
+   ""
+  ]
+ ],
+ "cena-6-p-1": [
+  [
+   "user-invocable: false",
+   "Some do menu de barra<br>Só o Claude a usa",
+   ""
+  ],
+  [
+   "Não controlam quem aciona",
+   "allowed-tools<br>context: fork",
+   "ruim"
+  ]
+ ],
+ "cena-6-p-2": [
+  [
+   "model",
+   "Modelo do turno em que a skill é chamada",
+   ""
+  ],
+  [
+   "argument-hint",
+   "Orientação na tela sobre o argumento",
+   ""
+  ],
+  [
+   "description",
+   "O Claude decide quando usar. Não controla o tamanho da resposta",
+   ""
+  ]
+ ],
+ "cena-6-p-3": [
+  [
+   "disallowed-tools",
+   "Nega as ferramentas enquanto a skill está ativa",
+   "bom"
+  ],
+  [
+   "Frase no corpo",
+   "“Não use o terminal” é apenas um pedido",
+   "ruim"
+  ]
+ ],
+ "cena-6-codigo": [
+  [
+   "Deploy só por nome",
+   "<pre>---\nname: publicar-homologacao\ndescription: Publica a versão atual em homologação.\ndisable-model-invocation: true\n---</pre>",
+   "bom"
+  ]
+ ],
+ "cena-7-p-0": [
+  [
+   "CLAUDE.md",
+   "Linguagem, versão, testes, nomes: vale para todo código",
+   "bom"
+  ],
+  [
+   "Rule sem paths",
+   "Também carrega em toda sessão",
+   ""
+  ],
+  [
+   "Arquivo com @",
+   "Também carrega",
+   ""
+  ],
+  [
+   "README comum",
+   "Não é carregado como instrução",
+   "ruim"
+  ]
+ ],
+ "cena-7-p-1": [
+  [
+   "Pede uma skill",
+   "Fluxo específico, com passos e modelo próprios",
+   "bom"
+  ],
+  [
+   "Exemplo: gerar um ADR",
+   "Registro de decisão de arquitetura",
+   ""
+  ],
+  [
+   "O ADR traz",
+   "Contexto<br>Decisão<br>Consequências",
+   ""
+  ]
+ ],
+ "cena-7-p-2": [
+  [
+   "Servidor MCP",
+   "Conecta o Claude a sistemas externos",
+   ""
+  ],
+  [
+   "Só para devolver um texto",
+   "Peça a mais",
+   "ruim"
+  ],
+  [
+   "Basta",
+   "Uma skill no repositório, sob demanda",
+   "bom"
+  ]
+ ],
+ "cena-7-p-3": [
+  [
+   "Editar ou apagar no repo",
+   "A alteração local pode ir parar em um commit",
+   "ruim"
+  ],
+  [
+   "Criar a variante",
+   "Na sua pasta de usuário, com outro nome",
+   "bom"
+  ]
+ ],
+ "cenas": [
+  {
+   "pontos": [
+    "Comando do time e comando pessoal",
+    "O arquivo é o prompt",
+    "$ARGUMENTS recebe o texto digitado"
+   ],
+   "chave": "Onde o arquivo está define quem tem o comando.",
+   "fluxo": [
+    "cena-0-p-1"
+   ]
+  },
+  {
+   "pontos": [
+    "Pasta com SKILL.md",
+    "Carga só na invocação",
+    "Frontmatter na prática"
+   ],
+   "chave": "Skill é um procedimento empacotado, carregado sob demanda.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Saída que polui a conversa",
+    "Rodar em contexto separado",
+    "Os dois cuidados do fork"
+   ],
+   "chave": "context: fork isola a saída; a skill precisa se explicar sozinha.",
+   "fluxo": [
+    "cena-2-p-0"
+   ]
+  },
+  {
+   "pontos": [
+    "A leitura do exame",
+    "O comportamento atual",
+    "Como proibir de verdade"
+   ],
+   "chave": "Para proibir, use disallowed-tools ou permissions.deny.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Sua versão sem afetar o time",
+    "Onde criar",
+    "O risco do nome igual"
+   ],
+   "chave": "Variante pessoal: ~/.claude/skills/ com outro nome.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Carga sempre ou sob demanda",
+    "O que vai em cada um",
+    "O custo de inverter"
+   ],
+   "chave": "Padrão universal no CLAUDE.md; procedimento em skill.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "Quem pode acionar a skill",
+    "O papel de cada campo",
+    "Negar ferramentas"
+   ],
+   "chave": "O frontmatter controla; frase no corpo apenas pede.",
+   "fluxo": []
+  },
+  {
+   "pontos": [
+    "O que vale para todo código",
+    "Quando usar skill ou MCP",
+    "Personalizar sem afetar ninguém"
+   ],
+   "chave": "Escolha o lugar pelo quando e por quem o conteúdo é usado.",
+   "fluxo": []
+  }
+ ]
+}

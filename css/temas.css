@@ -1,0 +1,29 @@
+/* Cinco temas por variáveis. Componentes só usam estas variáveis. */
+:root,
+[data-tema="dark-saas"] {
+  --fundo: #0b0f19; --superficie: #111827; --texto: #f8fafc; --texto-suave: #cbd5e1;
+  --borda: #64748b; --acento: #60a5fa; --acento-texto: #0f172a;
+  --desfoque: none; --fundo-imagem: none;
+}
+[data-tema="light-suave"] {
+  --fundo: #f8fafc; --superficie: #ffffff; --texto: #0f172a; --texto-suave: #475569;
+  --borda: #64748b; --acento: #1d4ed8; --acento-texto: #ffffff;
+  --desfoque: none; --fundo-imagem: none;
+}
+[data-tema="dark-glass"] {
+  --fundo: #0b1020; --superficie: #1a2238; --texto: #f8fafc; --texto-suave: #cbd5e1;
+  --borda: #7c8db5; --acento: #a78bfa; --acento-texto: #0b1020;
+  --desfoque: blur(10px);
+  --fundo-imagem: radial-gradient(circle at 20% 10%, #2a1f5c 0, transparent 45%), radial-gradient(circle at 80% 0%, #0f3b5f 0, transparent 40%);
+}
+[data-tema="dark-blueprint"] {
+  --fundo: #0a2540; --superficie: #0e3358; --texto: #e6f1ff; --texto-suave: #b8d4f0;
+  --borda: #6fa3d8; --acento: #ffd166; --acento-texto: #0a2540;
+  --desfoque: none;
+  --fundo-imagem: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+}
+[data-tema="neon"] {
+  --fundo: #0a0a12; --superficie: #14141f; --texto: #f5f5ff; --texto-suave: #c9c9e0;
+  --borda: #7a7aa8; --acento: #39ff14; --acento-texto: #0a0a12;
+  --desfoque: none; --fundo-imagem: none;
+}
